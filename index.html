@@ -47,6 +47,7 @@ h2{font-size:1.5rem;font-weight:800}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px}
 .links a{color:#111;font-weight:700}
+.links span{color:#444}
 #secilen{margin-bottom:18px;padding:12px 16px;background:#f3f3f3;border-left:4px solid #111}
 footer{max-width:1150px;margin:auto;padding:0 20px 60px;font-size:.9rem;color:#666}
 @media(prefers-reduced-motion:reduce){.ph img{transition:none}}
@@ -100,7 +101,7 @@ footer{max-width:1150px;margin:auto;padding:0 20px 60px;font-size:.9rem;color:#6
 // İletişim bilgilerin. Boş bıraktığın buton sayfada görünmez.
 const ILETISIM = {
   whatsapp: "", // ülke koduyla, boşluksuz, örnek: 905xxxxxxxxx
-  eposta: "",   // örnek: ad@ornek.com
+  eposta: "efedemiral726@gmail.com",
   bionluk: "",  // Bionluk profil adresinin tamamı, https:// ile
   linkedin: ""  // LinkedIn profil adresinin tamamı, https:// ile
 };
@@ -126,7 +127,11 @@ if (secili) {
 }
 const cta = [], links = [];
 if (ILETISIM.whatsapp) cta.push(`<a class="btn" href="https://wa.me/${ILETISIM.whatsapp}?text=${encodeURIComponent(mesaj)}" target="_blank" rel="noopener">WhatsApp'tan yaz</a>`);
-if (ILETISIM.eposta) cta.push(`<a class="btn ghost" href="mailto:${ILETISIM.eposta}?subject=${encodeURIComponent("Web sitesi teklifi")}&body=${encodeURIComponent(mesaj)}">E-posta gönder</a>`);
+if (ILETISIM.eposta) {
+  const konu = "Web sitesi teklifi" + (secili ? ` (${secili[1]} örneği)` : "");
+  cta.push(`<a class="btn${ILETISIM.whatsapp ? " ghost" : ""}" href="mailto:${ILETISIM.eposta}?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(mesaj)}">E-posta gönder</a>`);
+  links.push(`<span>E-posta: ${ILETISIM.eposta}</span>`);
+}
 if (ILETISIM.bionluk) links.push(`<a href="${ILETISIM.bionluk}" target="_blank" rel="noopener">Bionluk profilim</a>`);
 if (ILETISIM.linkedin) links.push(`<a href="${ILETISIM.linkedin}" target="_blank" rel="noopener">LinkedIn profilim</a>`);
 document.getElementById("cta").innerHTML = cta.join("") || "<p>İletişim bilgileri yakında burada olacak.</p>";
