@@ -83,7 +83,7 @@ h1 em{font-weight:500;color:var(--caramel)}
 .light{background:var(--milk);color:var(--ink)}
 .menu{padding:clamp(64px,9vw,110px) 0;border-radius:40px 40px 0 0;margin-top:-1px}
 .menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:28px}
-.menu-head p{max-width:42ch;color:var(--muted)}
+.menu-head p{max-width:22rem;color:var(--muted)}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
 .tabs button{min-height:46px;padding:8px 22px;border-radius:99px;border:2px solid var(--bark);background:none;color:var(--bark);font-weight:700;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--bark);color:var(--milk)}
@@ -140,7 +140,7 @@ details p{padding:0 0 20px;color:var(--muted);max-width:62ch}
 
 footer{padding:48px 0 28px;color:#f2e4ccb3;font-size:.92rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
-.demo-note{border:1px dashed #f2e4cc59;border-radius:14px;padding:12px 16px;max-width:60ch}
+.demo-note{border:1px dashed #f2e4cc59;border-radius:14px;padding:12px 16px;max-width:31rem}
 
 /* cart */
 .cartbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:660px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--caramel);color:var(--espresso);padding:10px 10px 10px 22px;border-radius:99px;font-weight:700;box-shadow:0 14px 40px #0008}
@@ -544,10 +544,8 @@ $("co-form").addEventListener("submit", e => {
     "Toplam: " + tl(cartTotal() + milkExtra())
   ].filter(Boolean).join("\n");
   const url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines);
-  window.open(url, "_blank", "noopener");
-  const done = $("done");
-  done.innerHTML = `WhatsApp açıldı. Mesajı gönderdiğinde siparişin hazırlanmaya başlar. Açılmadıysa <a href="${url}" target="_blank" rel="noopener">buraya dokun</a>.`;
-  done.hidden = false;
+  previewRequest(url);
+
 });
 $("wa-q").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("Merhaba, bir sorum var:");
 </script>
@@ -601,5 +599,6 @@ $("wa-q").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("Merha
   new MutationObserver(mark).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script src="../preview.js"></script>
 </body>
 </html>

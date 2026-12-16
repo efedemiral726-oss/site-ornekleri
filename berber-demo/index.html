@@ -344,7 +344,7 @@ form.addEventListener("submit", e => {
   if (!valid()) return;
   const b = booking();
   const msg = `Merhaba, randevu almak istiyorum.\nAd: ${$("name").value.trim()}\nHizmet: ${b.names}\nGün: ${label(b.day)} ${DAYS[b.day.getDay()]}\nSaat: ${clock(b.time)}\nSüre: ${b.mins} dk, toplam: ${b.total} TL`;
-  window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  previewRequest("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg));
 });
 $("ics").addEventListener("click", () => {
   if (!valid()) return;
@@ -410,5 +410,6 @@ $("call").href = "tel:+" + PHONE;
   new MutationObserver(mark).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script src="../preview.js"></script>
 </body>
 </html>

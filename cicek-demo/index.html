@@ -474,7 +474,7 @@ form.addEventListener("submit", e => {
     v.note.trim() && `Kart notu: ${v.note.trim()}`,
     `Toplam: ${tl(current.price + a[1])}`
   ].filter(Boolean);
-  window.open(wa(lines.join("\n")), "_blank", "noopener");
+  previewRequest(wa(lines.join("\n")));
 });
 </script>
 <style id="xt-demo-css">
@@ -527,5 +527,6 @@ form.addEventListener("submit", e => {
   new MutationObserver(mark).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script src="../preview.js"></script>
 </body>
 </html>
