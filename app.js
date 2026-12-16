@@ -1,4 +1,7 @@
 const projects=[
+ ['eksen', 'Eksen Studio', 'Kurumsal ajans sitesi, proje galerisi ve proje talebi.', 4],
+ ['rota', 'Rota CRM', 'Müşteri kaydı, teklif aşamaları ve satış grafiği.', 4],
+ ['atlas', 'Atlas Akademi', 'Üye kütüphanesi, rol seçimi ve kayıtlı dersler.', 4],
  ['berber','Kuzey Berber','Saç kesimi ve bakım için saat seçimi.',1],
  ['kafe','Kumru Kahve','Dijital menü, sepet ve gel-al sipariş.',2],
  ['guzellik','Lale Güzellik','Hizmet listesi ve randevu talebi.',1],
@@ -8,7 +11,7 @@ const projects=[
 ]
 const get=id=>document.getElementById(id)
 const choice=get('choice'),quote=get('quote')
-let index=1
+let index=2
 function show(step){
  index=(index+step+projects.length)%projects.length
  const [dir,name]=projects[index]
@@ -25,13 +28,13 @@ for(const [dir,name,desc,category] of projects){
  choice.add(new Option(name,id))
  const item=document.createElement('article')
  item.dataset.category=category
- item.innerHTML='<a href="'+id+'/index.html"><img width="1100" height="720" loading="lazy" src="img/'+id+'.jpg" alt=""><h3>'+name+' <span>→</span></h3></a><p>'+desc+'</p><a class="ask" href="#teklif">Benzerini iste</a>'
+ item.innerHTML='<a href="'+id+'/index.html"><img width="1280" height="840" loading="lazy" src="img/'+id+'.jpg" alt=""><h3>'+name+' <span>→</span></h3></a><p>'+desc+'</p><a class="ask" href="#teklif">Benzerini iste</a>'
  item.querySelector('.ask').onclick=()=>{choice.value=id;quote.oninput()}
  get('cards').append(item)
 }
 if(new URLSearchParams(location.search).has('ornek'))choice.value=new URLSearchParams(location.search).get('ornek')
 if(choice.selectedIndex<0)choice.selectedIndex=0
-;['Tümü','Randevu ve üyelik','Sipariş','Rezervasyon'].forEach((label,i)=>{
+;['Tümü','Randevu ve üyelik','Sipariş','Rezervasyon','Web uygulamaları ve ajans'].forEach((label,i)=>{
  const btn=document.createElement('button')
  btn.textContent=label
  btn.setAttribute('aria-pressed',i===0)

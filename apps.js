@@ -1,0 +1,82 @@
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
+const dlg=$('dialog')
+function modal(title,body){
+ $('#detail').innerHTML='<h2 id="dt">'+esc(title)+'</h2>'+body
+ if(!dlg.open)dlg.showModal()
+}
+$('#close').onclick=()=>dlg.close()
+for(const d of all('.sculpt,.art'))for(let i=0;i<14;i++)d.insertAdjacentHTML('beforeend','<i style="--i:'+i+'"></i>')
+function activate(b){for(let el of b.parentElement.children){el.classList.toggle('on',b===el);el.setAttribute('aria-pressed',el===b)}}
+if($('#library')){
+ const data=[
+ ['İlk prototip','Ders',0,'Kâğıda üç ekran çiz. İlk ekrana bir ürün, ikincisine ayrıntılar, sonuncuya sepet ekle. Geçişleri oklarla bağla ve bir arkadaşından ürünü bulup sepete eklemesini iste. Nerede takıldığını not al.'],
+ ['Renk ve kontrast','Rehber',0,'Arka plan ve yazı rengini seç. Arayüzü gri tonlarda da incele. Bir hata için renk değişiminin yanında neyin yanlış olduğunu söyleyen kısa bir açıklama kullan.'],
+ ['Tasarım sistemleri','Ders',1,'Tek bir düğme bileşeni oluştur. Normal, odaklanmış ve devre dışı durumları tanımla. Renk, boşluk ve köşe değerlerini ortak değişkenlerle yönet.'],
+ ['Mobil navigasyon','Rehber',0,'En sık kullanılan işlemleri listele. Her biri için kullanıcıya anlamlı bir isim ver. Menüyü tek elle dene ve geri dönüşün kolay olduğunu kontrol et.'],
+ ['Tipografi atölyesi','Ders',1,'Aynı metni iki farklı satır uzunluğuyla dene. Başlık, alt başlık ve paragraf için tutarlı boyutlar belirle. Türkçe harflerin görüntülenmesini kontrol et.'],
+ ['Yayın kontrolü','Rehber',0,'Mobil taşmaları, klavye sırasını, görsel alternatiflerini ve form uyarılarını dene. Boş sayfa ve bağlantı hatalarını kontrol et.']]
+ const saved=new Set(),colors=['#5743c8','#136d68','#c14d32','#4b5796','#862e72','#2c6987']
+ let type='Tümü',tab='all'
+ function read(i){
+  const [name,t,plus,txt]=data[i]
+  if(plus&&!$('#role').selectedIndex){modal('Plus içeriği','<p>Bu kaynak Plus üyelerine açık. Demo üyeliğini değiştirerek içeriği inceleyebilirsin.</p><button class="action" id="upgrade">Plus görünümünü dene</button>');$('#upgrade').onclick=()=>{$('#role').selectedIndex=1;render();read(i)};return}
+  modal(name,'<p>'+esc(txt)+'</p><button class="action" id="finish">Okumayı bitir</button>');$('#finish').onclick=()=>dlg.close()
+ }
+ function render(){
+  $('#publish').hidden=$('#role').selectedIndex!==2
+  $('#heading').textContent=tab==='all'?'Kaynaklar':'Kaydettiklerim'
+  $('#library').innerHTML=data.map(([n,t,p],i)=>{
+   if((tab==='saved'&&!saved.has(i))||(type!=='Tümü'&&t!==type)||!n.toLocaleLowerCase('tr').includes($('#q').value.toLocaleLowerCase('tr')))return ''
+   return '<article><div class="poster" style="--bg:'+colors[i%6]+'">'+t+(p?' · Plus':'')+'<button data-save="'+i+'" aria-label="'+(saved.has(i)?'Kaydı kaldır':'Kaydet')+'" aria-pressed="'+saved.has(i)+'">'+(saved.has(i)?'★':'☆')+'</button></div><h3>'+esc(n)+'</h3><button data-open="'+i+'">'+(p&&!$('#role').selectedIndex?'Erişimi incele':'Kaynağı aç')+' →</button></article>'
+  }).join('')||'<p>Kaynak bulunamadı. Filtreleri değiştir veya yıldızla bir kaynak kaydet.</p>'
+  all('[data-open]').forEach(b=>b.onclick=()=>read(+b.dataset.open))
+  all('[data-save]').forEach(b=>b.onclick=()=>{let i=+b.dataset.save;saved.has(i)?saved.delete(i):saved.add(i);render()})
+ }
+ $('#role').onchange=$('#q').oninput=render
+ all('#types button').forEach(b=>b.onclick=()=>{type=b.textContent;activate(b);render()})
+ all('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;activate(b);render()})
+ $('#start').onclick=()=>read(0)
+ $('#publish').onclick=()=>{
+  modal('Kaynak ekle','<form><label>Başlık<input required maxlength="50" name="title"></label><label>Rehber metni<textarea required name="text"></textarea></label><label>Erişim<select name="access"><option>Tüm üyeler</option><option>Plus üyeler</option></select></label><button class="action">Ekle</button></form>')
+  $('form').onsubmit=e=>{e.preventDefault();let a=e.target.elements;data.push([a.title.value,'Rehber',a.access.selectedIndex,a.text.value]);dlg.close();$('#q').value='';$('[data-tab=all]').click();$('#types button').click();$('#library article:last-child').scrollIntoView()}
+ }
+ render()
+}
+if($('#rows')){
+ const states=['Bekliyor','Kazanıldı','Kapatıldı'],colors=['#fac477','#18856c','#b7c8c6'],months=['Tem','Ağu','Eyl','Eki','Kas','Ara']
+ const rows=[['Kumru Kahve',8500,0,5],['Kuzey Berber',6500,1,5],['Papatya Çiçek',7500,1,5],['Lale Güzellik',9000,0,5],['Demir Spor',12000,1,4],['Mira Mobilya',5500,2,4],['Eksen Studio',8200,1,3],['Kent Teknik',4800,1,2],['Yaka Tasarım',9700,1,1],['Nova Ofis',6000,1,0]]
+ const money=n=>n.toLocaleString('tr-TR')+' ₺'
+ function render(){
+ const start=$('#period').selectedIndex*3,display=rows.filter(r=>r[3]>=start)
+ const totals=months.map((m,i)=>display.reduce((s,r)=>s+(r[2]===1&&r[3]===i?r[1]:0),0))
+ const counts=states.map((_,i)=>display.filter(r=>r[2]===i).length)
+ $('#metrics').innerHTML=['Kazanılan tutar','Açık teklif','Müşteri'].map((t,i)=>'<article><span>'+t+'</span><b>'+[money(totals.reduce((a,b)=>a+b)),counts[0],display.length][i]+'</b></article>').join('')
+ $('#bars').innerHTML=months.map((m,i)=>i<start?'':'<div title="'+money(totals[i])+'">'+(totals[i]/1000).toLocaleString('tr-TR')+' bin<i style="height:'+totals[i]/Math.max(1,...totals)*68+'%"></i>'+m+'</div>').join('')
+ let x=counts[0]/display.length*100,y=x+counts[1]/display.length*100
+ $('#donut').innerHTML='<i style="background:conic-gradient('+colors[0]+' '+x+'%,'+colors[1]+' 0 '+y+'%,'+colors[2]+' 0)"><span>'+display.length+'</span></i><div>'+states.map((t,i)=>'<p><u style="background:'+colors[i]+'"></u>'+t+' · '+counts[i]+'</p>').join('')+'</div>'
+ list()
+ }
+ function list(){
+ $('#rows').innerHTML=rows.map(([name,n,status,m],i)=>m<$('#period').selectedIndex*3||!name.toLocaleLowerCase('tr').includes($('#q').value.toLocaleLowerCase('tr'))?'':'<div class="row"><b>'+esc(name)+'</b><span>'+money(n)+'</span><select aria-label="Teklif durumu" data-i="'+i+'">'+states.map((s,j)=>'<option '+(status===j?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('')||'<p>Müşteri bulunamadı.</p>'
+ all('[data-i]').forEach(s=>s.onchange=()=>{rows[s.dataset.i][2]=s.selectedIndex;render()})
+ }
+ $('#q').oninput=list;$('#period').onchange=render
+ $('#add').onclick=()=>{
+  modal('Örnek müşteri ekle','<form><label>İşletme adı<input required name="company" maxlength="44"></label><label>Teklif tutarı (TL)<input type="number" required min="1" max="999999" name="amount"></label><button class="action">Listeye ekle</button></form>')
+  $('form').onsubmit=e=>{e.preventDefault();let f=e.target.elements;rows.unshift([f.company.value,+f.amount.value,0,5]);$('#q').value='';dlg.close();render();$('#customers').scrollIntoView()}
+ }
+ render()
+}
+if($('#works')){
+ const projects=[['kafe','Kumru Kahve','Web'],['cicek','Papatya Çiçek','Kimlik'],['berber','Kuzey Berber','Web']]
+ all('#types button').forEach(b=>b.onclick=()=>{
+  activate(b)
+  $('#works').innerHTML=projects.map(([n,t,k])=>b.textContent==='Tümü'||b.textContent===k?'<a href="../'+n+'-demo/index.html"><img alt="" src="../img/'+n+'-demo.jpg">'+t+' · '+k+' →</a>':'').join('')
+ })
+ $('#types button').click()
+ all('.brief').forEach(b=>b.onclick=()=>{
+  modal('Proje talebi','<form><label>Proje türü<select name="kind"><option>Web tasarımı</option><option>Görsel kimlik</option></select></label><label>Projenizi anlatın<textarea name="note" required maxlength="450"></textarea></label><button class="action">Talebi önizle</button></form>')
+  $('form').onsubmit=e=>{e.preventDefault();let f=e.target.elements;modal(f.kind.value,'<p>'+esc(f.note.value)+'</p>Bu bir demodur. Talep gönderilmedi.')}
+ })
+}
