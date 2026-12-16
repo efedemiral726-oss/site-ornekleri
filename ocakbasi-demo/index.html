@@ -238,17 +238,17 @@ img[data-xt]:focus-visible{outline:3px solid var(--coal);outline-offset:-3px}
         <p class="meta"><span><b>Her gün</b> 12:00 – 00:00</span><span><b>Mutfak</b> 23:00'e kadar</span><span><b>Ocak başı</b> 14 kişilik</span></p>
       </div>
       <div class="mosaic">
-        <figure class="a"><img src="https://images.unsplash.com/photo-1632158929962-a929c9e87570?auto=format&fit=crop&w=1000&q=75" alt="Kömür ateşinin üzerinde pişen etler" fetchpriority="high"></figure>
-        <figure class="b"><img src="https://images.unsplash.com/photo-1626323109697-df55d20f06a8?auto=format&fit=crop&w=600&q=75" alt="Tabakta servis edilmiş ızgara et"></figure>
-        <figure class="c"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=75" alt="Izgarada et ve sebzeler"></figure>
-        <p class="stamp" aria-hidden="true"><span>Meşe<br>kömürü<small>Odun ateşi</small></span></p>
+        <figure class="a"><img src="https://images.unsplash.com/photo-1628294896516-344152572ee8?auto=format&fit=crop&w=1000&q=75" alt="Şişe dizilmiş, biber ve soğanla marine edilmiş etler" fetchpriority="high"></figure>
+        <figure class="b"><img src="https://images.unsplash.com/photo-1626323109697-df55d20f06a8?auto=format&fit=crop&w=600&q=75" alt="Izgarada sebzeli şişler"></figure>
+        <figure class="c"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=75" alt="Közlenmiş biber ve patlıcanla karışık ızgara tabağı"></figure>
+        <p class="stamp" aria-hidden="true"><span>Meşe<br>kömürü<small>Gün boyu yanar</small></span></p>
       </div>
     </div>
   </section>
 
   <section class="sec ocak" id="ocak" aria-labelledby="h-ocak">
     <div class="wrap">
-      <figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=75" alt="Kömür ızgarasında şişler ve közlenen sebzeler" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=75" alt="Közlenmiş biber ve patlıcanla karışık ızgara tabağı" loading="lazy"></figure>
       <div>
         <p class="eyebrow">Ocak</p>
         <h2 id="h-ocak">Ateşin başında, <i>usulünce</i></h2>
@@ -380,9 +380,9 @@ img[data-xt]:focus-visible{outline:3px solid var(--coal);outline-offset:-3px}
         </div>
       </div>
       <div class="strip">
-        <figure><img src="https://images.unsplash.com/photo-1628294896516-344152572ee8?auto=format&fit=crop&w=1200&q=75" alt="Çelik tepside servis edilen yemekler" loading="lazy"></figure>
-        <figure><img src="https://images.unsplash.com/photo-1626323109697-df55d20f06a8?auto=format&fit=crop&w=700&q=75" alt="Tabakta ızgara et" loading="lazy"></figure>
-        <figure><img src="https://images.unsplash.com/photo-1632158929962-a929c9e87570?auto=format&fit=crop&w=700&q=75" alt="Izgarada pişen etler" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=75" alt="Közlenmiş sebzelerle karışık ızgara tabağı" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1626323109697-df55d20f06a8?auto=format&fit=crop&w=700&q=75" alt="Izgarada sebzeli şişler" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1628294896516-344152572ee8?auto=format&fit=crop&w=700&q=75" alt="Şişe dizilmiş, marine edilmiş etler" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -404,7 +404,7 @@ const waUrl = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
 
 // ---- Menü verisi: [ad, fiyat (TL), açıklama, etiket?]
 const MENU = [
-  { id: "m-baslangic", t: "Başlangıçlar", d: "Masaya ilk gelenler. Paylaşmak için ideal.", img: "1628294896516-344152572ee8", alt: "Çelik tepside mezeler", items: [
+  { id: "m-baslangic", t: "Başlangıçlar", d: "Masaya ilk gelenler. Paylaşmak için ideal.", items: [
     ["Acılı ezme", 140, "Domates, biber, soğan, nar ekşisi; bıçakla doğranır.", "Acılı"],
     ["Haydari", 150, "Süzme yoğurt, sarımsak, dereotu ve nane."],
     ["Közlenmiş patlıcan salatası", 170, "Közde patlıcan, biber, sarımsak ve zeytinyağı."],
@@ -412,7 +412,7 @@ const MENU = [
     ["İçli köfte (2 adet)", 220, "Bulgur kabuğu, cevizli kıyma iç."],
     ["Çoban salata", 150, "Domates, salatalık, biber, maydanoz."]
   ]},
-  { id: "m-kebap", t: "Ocaktan kebaplar", d: "Lavaş, közlenmiş domates, biber ve soğan salatası ile.", img: "1632158929962-a929c9e87570", alt: "Kömür ateşinde pişen şişler", items: [
+  { id: "m-kebap", t: "Ocaktan kebaplar", d: "Lavaş, közlenmiş domates, biber ve soğan salatası ile.", img: "1626323109697-df55d20f06a8", alt: "Izgarada sebzeli şişler", items: [
     ["Adana kebap", 690, "Zırh kıyması, kuyruk yağı ve pul biber.", "Acılı"],
     ["Urfa kebap", 690, "Adana'nın acısız hali; isot ile."],
     ["Patlıcan kebabı", 760, "Patlıcan ve köfte sırayla şişte.", "Mevsiminde"],
@@ -422,14 +422,14 @@ const MENU = [
     ["Beyti", 780, "Lavaşa sarılır, domates sos ve yoğurtla gelir."],
     ["Ali Nazik", 790, "Közlenmiş patlıcanlı yoğurt üstünde kuzu şiş."]
   ]},
-  { id: "m-izgara", t: "Izgaralar", d: "Ateşin en harlı yerinde, kısa ve sert pişirme.", img: "1555939594-58d7cb561ad1", alt: "Izgarada et ve sebzeler", items: [
+  { id: "m-izgara", t: "Izgaralar", d: "Ateşin en harlı yerinde, kısa ve sert pişirme.", img: "1555939594-58d7cb561ad1", alt: "Közlenmiş sebzelerle karışık ızgara tabağı", items: [
     ["Kuzu pirzola", 980, "4 parça; kekik ve tuz ile."],
     ["Dana antrikot", 1150, "250 g; tereyağı ve közde biberle."],
     ["Izgara köfte", 560, "Dana-kuzu karışık; piyaz ile."],
     ["Tavuk kanat", 480, "Közde, hafif acılı sos ile.", "Acılı"],
     ["Karışık ızgara (2 kişilik)", 1950, "Adana, kuzu şiş, pirzola, tavuk ve köfte."]
   ]},
-  { id: "m-firin", t: "Lahmacun ve pide", d: "Taş fırından, ince hamurla.", img: "1626323109697-df55d20f06a8", alt: "Tabakta servis edilmiş yemek", items: [
+  { id: "m-firin", t: "Lahmacun ve pide", d: "Taş fırından, ince hamurla.", items: [
     ["Lahmacun", 160, "İnce hamur, elde kıyılmış iç."],
     ["Acılı lahmacun", 170, "Bol isot ve sivri biber.", "Acılı"],
     ["Kıymalı pide", 380, "Kıyma, domates, biber."],
@@ -568,6 +568,14 @@ const openEl = document.getElementById("open-now");
 openEl.classList.add(on ? "on" : "off");
 openEl.querySelector("span").textContent = on ? "Şu an açık · mutfak 23:00'e kadar" : "Şu an kapalı · bugün 12:00'de açılıyor";
 </script>
+<style id="xt-demo-css">
+#xt-demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:18px 16px;background:#fff;color:#111;border-top:1px solid #ddd;font:400 15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+#xt-demo p{margin:0}
+#xt-demo a{color:#111;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#xt-demo a.xt-ask{background:#111;color:#fff;text-decoration:none;padding:9px 16px;border-radius:4px}
+#xt-demo a:focus-visible{outline:3px solid #111;outline-offset:3px}
+</style>
+<div id="xt-demo"><p><b>Bu bir örnek site.</b> Efe hazırladı.</p><a href="../index.html">Tüm örnekler</a><a class="xt-ask" href="../index.html?ornek=ocakbasi-demo#teklif">Benzerini iste</a></div>
 <div id="xt-gap"></div>
 <div id="xt-bar" role="navigation" aria-label="Hızlı iletişim"><a href="tel:+905000000000">Ara</a><a href="https://wa.me/905000000000" target="_blank" rel="noopener">WhatsApp</a><a id="xt-map" target="_blank" rel="noopener">Yol tarifi</a></div>
 <dialog id="xt-lb" aria-label="Büyük fotoğraf"><img alt=""><button type="button" id="xt-x" aria-label="Kapat">×</button><button type="button" id="xt-p" aria-label="Önceki fotoğraf">‹</button><button type="button" id="xt-n" aria-label="Sonraki fotoğraf">›</button></dialog>

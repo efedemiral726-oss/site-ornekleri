@@ -160,6 +160,9 @@ footer p{margin-top:8px}
 footer .btn{margin:22px 0;background:var(--petal);border-color:var(--petal);color:var(--plum)}
 footer .btn:hover{background:var(--white);border-color:var(--white)}
 footer :focus-visible{outline-color:var(--pink)}
+.kvkk{max-width:62ch;margin:18px auto 0;text-align:left;font-size:.9rem}
+.kvkk summary{cursor:pointer;text-align:center;text-decoration:underline}
+.check a{color:inherit;text-decoration:underline}
 .demo-note{display:inline-block;border:1px dashed #fbe3ea80;border-radius:14px;padding:10px 16px;font-size:.9rem;max-width:62ch}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -283,7 +286,7 @@ img[data-xt]:focus-visible{outline:3px solid var(--berry);outline-offset:-3px}
             <label for="f-note">Not <small>(isteğe bağlı)</small></label>
             <textarea id="f-note" maxlength="300" placeholder="Örn. saç boyum omuz hizasında, hassas cildim var"></textarea>
           </div>
-          <label class="check"><input type="checkbox" id="f-ok" aria-describedby="e-ok"> <span>Bilgilerimin yalnızca randevu için kullanılmasını kabul ediyorum.</span></label>
+          <label class="check"><input type="checkbox" id="f-ok" aria-describedby="e-ok"> <span><a href="#aydinlatma">Aydınlatma metnini</a> okudum; bilgilerimin yalnızca randevu için kullanılmasını kabul ediyorum.</span></label>
           <span class="err" id="e-ok"></span>
           <button class="btn" type="submit">Randevu talebini WhatsApp'ta gönder</button>
           <p class="done" id="done" role="status" hidden></p>
@@ -371,9 +374,11 @@ img[data-xt]:focus-visible{outline:3px solid var(--berry);outline-offset:-3px}
     <a class="logo" href="#">Lale Güzellik</a>
     <p>Salı – Pazar, 10:00 – 20:00 · Nişantaşı, İstanbul</p>
     <a class="btn wa" data-msg="Merhaba, randevu almak istiyorum.">WhatsApp'tan yaz</a><br>
+    <details class="kvkk" id="aydinlatma"><summary>Kişisel verilerin korunması aydınlatma metni</summary><p>Randevu formuna yazdığın ad, telefon ve not yalnızca randevunu ayarlamak ve seninle iletişim kurmak için kullanılır. Form bilgileri bu sayfada saklanmaz; WhatsApp mesajı olarak salona iletilir. Bilgilerinin silinmesini istediğinde salona yazman yeterli. (Örnek metindir; gerçek işletme kendi aydınlatma metnini koyar.)</p></details>
     <p class="demo-note">Örnek sitedir: isim, fiyat, adres ve telefon gerçek değildir. Fotoğraflar temsilidir (Unsplash).</p>
   </div>
 </footer>
+<script>document.querySelector('a[href="#aydinlatma"]').addEventListener("click", () => { document.getElementById("aydinlatma").open = true; });</script>
 
 <script>
 const PHONE = "905000000000";
@@ -572,6 +577,14 @@ $("form").addEventListener("submit", e => {
 });
 update();
 </script>
+<style id="xt-demo-css">
+#xt-demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:18px 16px;background:#fff;color:#111;border-top:1px solid #ddd;font:400 15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+#xt-demo p{margin:0}
+#xt-demo a{color:#111;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#xt-demo a.xt-ask{background:#111;color:#fff;text-decoration:none;padding:9px 16px;border-radius:4px}
+#xt-demo a:focus-visible{outline:3px solid #111;outline-offset:3px}
+</style>
+<div id="xt-demo"><p><b>Bu bir örnek site.</b> Efe hazırladı.</p><a href="../index.html">Tüm örnekler</a><a class="xt-ask" href="../index.html?ornek=guzellik-demo#teklif">Benzerini iste</a></div>
 <div id="xt-gap"></div>
 <div id="xt-bar" role="navigation" aria-label="Hızlı iletişim"><a href="tel:+905000000000">Ara</a><a href="https://wa.me/905000000000" target="_blank" rel="noopener">WhatsApp</a><a id="xt-map" target="_blank" rel="noopener">Yol tarifi</a></div>
 <dialog id="xt-lb" aria-label="Büyük fotoğraf"><img alt=""><button type="button" id="xt-x" aria-label="Kapat">×</button><button type="button" id="xt-p" aria-label="Önceki fotoğraf">‹</button><button type="button" id="xt-n" aria-label="Sonraki fotoğraf">›</button></dialog>

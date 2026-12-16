@@ -214,7 +214,7 @@ img[data-xt]:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
     <h2>Ne zaman, nereye?</h2>
     <p class="lead">Siparişi verirken gün ve 2 saatlik bir aralık seçersin. Kurye o aralıkta kapıda olur.</p>
     <div class="steps">
-      <article><h3>Aynı gün</h3><p>Teslimat aralığının başlangıcından en az 2 saat önce verilen siparişler aynı gün çıkar. Pazartesi - Cumartesi 10:00 - 20:00, Pazar 12:00 - 18:00.</p></article>
+      <article><h3>Aynı gün</h3><p>Teslimat aralığının başlangıcından en az 2 saat önce verilen siparişler aynı gün çıkar. Kurye Pazartesi - Cumartesi 10:00 - 20:00, Pazar 12:00 - 18:00 arası çıkar. Dükkân saatleri farklıdır, aşağıda.</p></article>
       <article><h3>Bölge ve ücret</h3><ul><li>Beşiktaş içi: ücretsiz</li><li>Şişli, Sarıyer, Kağıthane, Üsküdar: 150 TL</li><li>Diğer semtler: WhatsApp'tan sor</li></ul></article>
       <article><h3>Kart notu</h3><p>Notunu el yazısıyla karta yazıp buketin üstüne iliştiririz. İsim yazmazsan kart imzasız gider.</p></article>
       <article><h3>Alıcı yoksa</h3><p>Kurye adreste kimseyi bulamazsa sana WhatsApp'tan yazar. Senin onayınla komşuya, görevliye bırakır ya da aynı gün yeniden dener.</p></article>
@@ -224,8 +224,8 @@ img[data-xt]:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
 
 <section class="wrap about" id="bakim">
   <figure>
-    <img loading="lazy" src="https://images.unsplash.com/photo-1762969217496-32d784e7e557?auto=format&fit=crop&w=800&q=75" alt="Toprak bir vazoda papatya, peygamber çiçeği ve kırmızı kır çiçekleri; yağlı boya tablo">
-    <figcaption>Vazoda kır çiçekleri, yağlı boya tablo.</figcaption>
+    <img loading="lazy" src="https://images.unsplash.com/photo-1572454591674-2739f30d8c40?auto=format&fit=crop&w=800&q=75" alt="Cam vazoda şeftali rengi güller, mercan karanfiller ve küçük pembe çiçeklerden aranjman">
+    <figcaption>Taze suda, serin bir köşede.</figcaption>
   </figure>
   <div>
     <p class="eyebrow">Papatya Çiçek</p>
@@ -477,6 +477,14 @@ form.addEventListener("submit", e => {
   window.open(wa(lines.join("\n")), "_blank", "noopener");
 });
 </script>
+<style id="xt-demo-css">
+#xt-demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:18px 16px;background:#fff;color:#111;border-top:1px solid #ddd;font:400 15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+#xt-demo p{margin:0}
+#xt-demo a{color:#111;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#xt-demo a.xt-ask{background:#111;color:#fff;text-decoration:none;padding:9px 16px;border-radius:4px}
+#xt-demo a:focus-visible{outline:3px solid #111;outline-offset:3px}
+</style>
+<div id="xt-demo"><p><b>Bu bir örnek site.</b> Efe hazırladı.</p><a href="../index.html">Tüm örnekler</a><a class="xt-ask" href="../index.html?ornek=cicek-demo#teklif">Benzerini iste</a></div>
 <div id="xt-gap"></div>
 <div id="xt-bar" role="navigation" aria-label="Hızlı iletişim"><a href="tel:+905000000000">Ara</a><a href="https://wa.me/905000000000" target="_blank" rel="noopener">WhatsApp</a><a id="xt-map" target="_blank" rel="noopener">Yol tarifi</a></div>
 <dialog id="xt-lb" aria-label="Büyük fotoğraf"><img alt=""><button type="button" id="xt-x" aria-label="Kapat">×</button><button type="button" id="xt-p" aria-label="Önceki fotoğraf">‹</button><button type="button" id="xt-n" aria-label="Sonraki fotoğraf">›</button></dialog>

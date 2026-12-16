@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Efe Berber (örnek site)</title>
-<meta name="description" content="Efe Berber: saç, sakal ve bakım. Fiyatlar ve WhatsApp ile randevu.">
+<title>Kuzey Berber (örnek site)</title>
+<meta name="description" content="Kuzey Berber: saç, sakal ve bakım. Fiyatlar ve WhatsApp ile randevu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -38,6 +38,7 @@ h1 span+span{animation-delay:.12s;color:#8d8d8d}
 .photo{min-height:56svh}
 @media(min-width:900px){.hero{grid-template-columns:1fr 1fr}h1{font-size:clamp(3.8rem,7.6vw,8rem)}}
 .hero>div{min-width:0}
+@media(max-width:480px){.hero nav{gap:8px 16px;font-size:.9rem}}
 
 .gallery{position:relative}
 .strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;background:var(--ink);padding:6px}
@@ -154,7 +155,7 @@ img[data-xt]:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
   <div>
     <nav aria-label="Menü"><a href="#kareler">Kareler</a><a href="#hakkinda">Dükkân</a><a href="#randevu">Fiyat ve randevu</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a></nav>
     <div>
-      <h1><span>Efe</span><span>Berber</span></h1>
+      <h1><span>Kuzey</span><span>Berber</span></h1>
       <p>Kadıköy'de saç, sakal ve bakım. Hizmetini seç, saatini ayır, geldiğinde koltuk senin.</p>
       <a class="btn" href="#randevu">Randevu al</a>
     </div>
@@ -180,7 +181,7 @@ img[data-xt]:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
     <h2>Tek koltuk, acele yok.</h2>
   </div>
   <div>
-    <p>Efe Berber, Kadıköy'de küçük bir mahalle dükkânı. Randevulu çalışıyoruz; böylece her müşteriye ayrılan süre gerçekten onun oluyor. Ne istediğini kesimden önce konuşuruz, sonra aynada birlikte bakarız.</p>
+    <p>Kuzey Berber, Kadıköy'de küçük bir mahalle dükkânı. Randevulu çalışıyoruz; böylece her müşteriye ayrılan süre gerçekten onun oluyor. Ne istediğini kesimden önce konuşuruz, sonra aynada birlikte bakarız.</p>
     <ul>
       <li><b>Randevulu çalışma</b>Saatini buradan seçersin, geldiğinde sıra beklemezsin.</li>
       <li><b>Temizlik</b>Her müşteriye yeni jilet ve temiz havlu. Tarak ve makas her kullanımdan sonra dezenfekte edilir.</li>
@@ -351,7 +352,7 @@ $("ics").addEventListener("click", () => {
   // İstanbul UTC+3 (yaz saati yok): UTC'ye çevir ki telefon hangi saat diliminde olursa olsun doğru saat çıksın
   const at = m => new Date(Date.UTC(b.day.getFullYear(), b.day.getMonth(), b.day.getDate(), 0, m - 180)).toISOString().replace(/[-:]|\.\d{3}/g, "");
   const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "");
-  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//efeberber//TR","BEGIN:VEVENT",`UID:${Date.now()}@efeberber`,`DTSTAMP:${stamp}`,`DTSTART:${at(b.time)}`,`DTEND:${at(b.time + b.mins)}`,`SUMMARY:Efe Berber: ${b.names.replaceAll(",", "\\,")}`,"LOCATION:Örnek Mahallesi Çınar Sokak No: 1\\, Kadıköy\\, İstanbul","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//kuzeyberber//TR","BEGIN:VEVENT",`UID:${Date.now()}@kuzeyberber`,`DTSTAMP:${stamp}`,`DTSTART:${at(b.time)}`,`DTEND:${at(b.time + b.mins)}`,`SUMMARY:Kuzey Berber: ${b.names.replaceAll(",", "\\,")}`,"LOCATION:Örnek Mahallesi Çınar Sokak No: 1\\, Kadıköy\\, İstanbul","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"}));
   a.download = "randevu.ics"; document.body.append(a); a.click(); a.remove();
@@ -359,6 +360,14 @@ $("ics").addEventListener("click", () => {
 });
 $("call").href = "tel:+" + PHONE;
 </script>
+<style id="xt-demo-css">
+#xt-demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:18px 16px;background:#fff;color:#111;border-top:1px solid #ddd;font:400 15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+#xt-demo p{margin:0}
+#xt-demo a{color:#111;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#xt-demo a.xt-ask{background:#111;color:#fff;text-decoration:none;padding:9px 16px;border-radius:4px}
+#xt-demo a:focus-visible{outline:3px solid #111;outline-offset:3px}
+</style>
+<div id="xt-demo"><p><b>Bu bir örnek site.</b> Efe hazırladı.</p><a href="../index.html">Tüm örnekler</a><a class="xt-ask" href="../index.html?ornek=berber-demo#teklif">Benzerini iste</a></div>
 <div id="xt-gap"></div>
 <div id="xt-bar" role="navigation" aria-label="Hızlı iletişim"><a href="tel:+905000000000">Ara</a><a href="https://wa.me/905000000000" target="_blank" rel="noopener">WhatsApp</a><a id="xt-map" target="_blank" rel="noopener">Yol tarifi</a></div>
 <dialog id="xt-lb" aria-label="Büyük fotoğraf"><img alt=""><button type="button" id="xt-x" aria-label="Kapat">×</button><button type="button" id="xt-p" aria-label="Önceki fotoğraf">‹</button><button type="button" id="xt-n" aria-label="Sonraki fotoğraf">›</button></dialog>

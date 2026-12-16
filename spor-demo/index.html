@@ -303,7 +303,7 @@ img[data-xt]:focus-visible{outline:3px solid var(--bg);outline-offset:-3px}
   </section>
 
   <div class="band" aria-hidden="true">
-    <ul><li>Kuvvet</li><li>Kondisyon</li><li>Bisiklet</li><li>Boks</li><li>Pilates</li><li>Mobilite</li></ul>
+    <ul><li>Kuvvet</li><li>Kettlebell</li><li>HIIT</li><li>Kondisyon</li><li>Bisiklet</li><li>Boks</li><li>Pilates</li><li>Mobilite</li></ul>
   </div>
 
   <section class="sec" id="alanlar" aria-labelledby="h-alan">
@@ -387,6 +387,7 @@ img[data-xt]:focus-visible{outline:3px solid var(--bg);outline-offset:-3px}
           <p class="alt">12 ay peşin: aylık 2.450 TL</p>
           <ul>
             <li>Plus paketteki her şey</li>
+            <li>Ayda 4 misafir girişi</li>
             <li>Ayda 4 birebir eğitmen seansı</li>
             <li>Kişisel beslenme önerileri</li>
             <li>Havlu hizmeti</li>
@@ -654,6 +655,14 @@ const header = document.getElementById("top"), fab = document.getElementById("fa
 const onScroll = () => { const y = scrollY > 40; header.classList.toggle("solid", y); fab.classList.toggle("show", scrollY > innerHeight * .8); };
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 </script>
+<style id="xt-demo-css">
+#xt-demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:18px 16px;background:#fff;color:#111;border-top:1px solid #ddd;font:400 15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+#xt-demo p{margin:0}
+#xt-demo a{color:#111;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#xt-demo a.xt-ask{background:#111;color:#fff;text-decoration:none;padding:9px 16px;border-radius:4px}
+#xt-demo a:focus-visible{outline:3px solid #111;outline-offset:3px}
+</style>
+<div id="xt-demo"><p><b>Bu bir örnek site.</b> Efe hazırladı.</p><a href="../index.html">Tüm örnekler</a><a class="xt-ask" href="../index.html?ornek=spor-demo#teklif">Benzerini iste</a></div>
 <div id="xt-gap"></div>
 <div id="xt-bar" role="navigation" aria-label="Hızlı iletişim"><a href="tel:+905000000000">Ara</a><a href="https://wa.me/905000000000" target="_blank" rel="noopener">WhatsApp</a><a id="xt-map" target="_blank" rel="noopener">Yol tarifi</a></div>
 <dialog id="xt-lb" aria-label="Büyük fotoğraf"><img alt=""><button type="button" id="xt-x" aria-label="Kapat">×</button><button type="button" id="xt-p" aria-label="Önceki fotoğraf">‹</button><button type="button" id="xt-n" aria-label="Sonraki fotoğraf">›</button></dialog>
