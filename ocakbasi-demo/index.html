@@ -549,8 +549,8 @@ form.addEventListener("submit", e => {
   const msg = "Merhaba, masa rezervasyonu yapmak istiyorum.\n" +
     "Ad: " + name + "\nKişi sayısı: " + fSize.selectedOptions[0].text + "\nTarih: " + trDate(fDate.value) +
     "\nSaat: " + fTime.value + "\nOturma: " + f.seat.value + (note ? "\nNot: " + note : "");
-  const w = window.open(waUrl(msg), "_blank", "noopener");
-  if (!w) location.href = waUrl(msg);
+  previewRequest(waUrl(msg));
+
 });
 
 // Sabit başlık yüksekliği (mobilde menü iki satır olur)
@@ -618,5 +618,6 @@ openEl.querySelector("span").textContent = on ? "Şu an açık · mutfak 23:00'e
   new MutationObserver(mark).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script src="../preview.js"></script>
 </body>
 </html>

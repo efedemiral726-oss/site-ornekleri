@@ -544,10 +544,8 @@ $("co-form").addEventListener("submit", e => {
     "Toplam: " + tl(cartTotal() + milkExtra())
   ].filter(Boolean).join("\n");
   const url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines);
-  window.open(url, "_blank", "noopener");
-  const done = $("done");
-  done.innerHTML = `WhatsApp açıldı. Mesajı gönderdiğinde siparişin hazırlanmaya başlar. Açılmadıysa <a href="${url}" target="_blank" rel="noopener">buraya dokun</a>.`;
-  done.hidden = false;
+  previewRequest(url);
+
 });
 $("wa-q").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("Merhaba, bir sorum var:");
 </script>
@@ -601,5 +599,6 @@ $("wa-q").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("Merha
   new MutationObserver(mark).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script src="../preview.js"></script>
 </body>
 </html>

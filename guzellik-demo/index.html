@@ -570,10 +570,8 @@ $("form").addEventListener("submit", e => {
     note ? `Not: ${note}` : ""
   ].filter(Boolean).join("\n");
   const url = waLink(msg);
-  window.open(url, "_blank", "noopener");
-  const done = $("done");
-  done.innerHTML = `Talebin WhatsApp'ta hazır. Mesajı gönderdiğinde salon uygunluğu onaylayacak. Açılmadıysa <a href="${url}" target="_blank" rel="noopener">buraya dokun</a>.`;
-  done.hidden = false;
+  previewRequest(url);
+
 });
 update();
 </script>
@@ -627,5 +625,6 @@ update();
   new MutationObserver(mark).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script src="../preview.js"></script>
 </body>
 </html>

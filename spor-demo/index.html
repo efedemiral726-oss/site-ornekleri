@@ -641,8 +641,8 @@ form.addEventListener("submit", e => {
   const msg = "Merhaba, ücretsiz deneme dersi almak istiyorum.\n" +
     "Ad: " + name + "\nDers: " + f.cls.value + "\nGün: " + f.day.value + "\nSaat: " + f.time.value +
     (note ? "\nNot: " + note : "");
-  const w = window.open(waUrl(msg), "_blank", "noopener");
-  if (!w) location.href = waUrl(msg);
+  previewRequest(waUrl(msg));
+
 });
 
 // Menü ve başlık
@@ -705,5 +705,6 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
   new MutationObserver(mark).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script src="../preview.js"></script>
 </body>
 </html>
