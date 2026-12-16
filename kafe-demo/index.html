@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumru Kahve · Moda (örnek site)</title>
+<meta name="description" content="Kumru Kahve: Moda'da kahve ve fırın. Menüye bak, gel-al siparişini WhatsApp'tan ver. (Örnek site)">
+<meta name="theme-color" content="#1f130d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#1f130d;--roast:#2e1c13;--bark:#4a2e1f;--cocoa:#7a4a2a;
+  --caramel:#d9a066;--crema:#f2e4cc;--milk:#faf5ee;--ink:#2a1a12;--muted:#6e5646;
+  --line:#2a1a1226;--radius:22px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;background:var(--espresso);color:var(--crema);padding-bottom:96px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.02;letter-spacing:-.015em;overflow-wrap:break-word}
+h2{font-size:clamp(2.2rem,6.5vw,4.6rem);margin-bottom:18px}
+h3{font-size:1.25rem;font-weight:500;letter-spacing:0}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:3px;border-radius:6px}
+.light :focus-visible,dialog :focus-visible{outline-color:var(--cocoa)}
+.wrap{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,32px)}
+.eyebrow{font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel)}
+.light .eyebrow{color:var(--cocoa)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--caramel);color:var(--espresso);padding:10px 16px;border-radius:99px;z-index:50;font-weight:700}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:99px;border:2px solid var(--caramel);background:var(--caramel);color:var(--espresso);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:none;color:var(--crema)}
+.light .btn{background:var(--bark);border-color:var(--bark);color:var(--milk)}
+.light .btn.ghost{background:none;color:var(--bark)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:#1f130df0;backdrop-filter:blur(8px);border-bottom:1px solid #f2e4cc1f}
+.top .wrap{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;min-height:68px;padding-top:8px;padding-bottom:8px}
+.logo{font:700 1.45rem Fraunces,serif;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo svg{width:28px;height:28px}
+.top nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:600;padding:6px 2px;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--caramel)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;padding:6px 14px;border-radius:99px;background:#f2e4cc14;border:1px solid #f2e4cc33}
+.pill i{width:9px;height:9px;border-radius:50%;background:#e0705a;flex:none}
+.pill.open i{background:#8fd48a}
+@media(max-width:700px){.top nav{order:3;width:100%;justify-content:space-between;font-size:.95rem}.top .pill{font-size:.8rem}}
+
+/* hero */
+.hero{display:grid;gap:40px;padding-top:clamp(36px,7vw,80px);padding-bottom:clamp(48px,8vw,100px);align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr 1fr}}
+h1{font-size:clamp(3.4rem,13vw,9.5rem);line-height:.88;margin:14px 0 22px}
+h1 em{font-weight:500;color:var(--caramel)}
+.lede{font-size:clamp(1.1rem,2.2vw,1.35rem);max-width:34ch;color:#f2e4ccd9}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;max-width:480px}
+.facts li{border-top:1px solid #f2e4cc40;padding-top:10px;font-size:.88rem;color:#f2e4ccbf}
+.facts b{display:block;font:700 1.6rem Fraunces,serif;color:var(--crema)}
+.collage{display:grid;gap:12px;grid-template-columns:1fr 1fr;grid-template-rows:minmax(220px,38vw) 200px}
+.collage figure{overflow:hidden;border-radius:var(--radius)}
+.collage figure:first-child{grid-column:1/-1;border-radius:200px 200px var(--radius) var(--radius)}
+@media(min-width:900px){.collage{grid-template-rows:320px 240px}}
+@media(prefers-reduced-motion:no-preference){
+  .hero>div:first-child{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .collage figure{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .collage figure:nth-child(2){animation-delay:.12s}.collage figure:nth-child(3){animation-delay:.22s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+/* steps */
+.steps{background:var(--roast);padding:56px 0;border-block:1px solid #f2e4cc14}
+.steps ol{list-style:none;padding:0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.steps li::before{content:counter(s);grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--caramel);color:var(--espresso);font:700 1.2rem Fraunces,serif}
+.steps p{color:#f2e4ccc4;font-size:.96rem}
+
+/* menu */
+.light{background:var(--milk);color:var(--ink)}
+.menu{padding:clamp(64px,9vw,110px) 0;border-radius:40px 40px 0 0;margin-top:-1px}
+.menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:28px}
+.menu-head p{max-width:42ch;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.tabs button{min-height:46px;padding:8px 22px;border-radius:99px;border:2px solid var(--bark);background:none;color:var(--bark);font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--bark);color:var(--milk)}
+.items{list-style:none;padding:0;display:grid;gap:0 48px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:20px 0;border-bottom:1px dashed #4a2e1f4d}
+.item h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.item .price{font:700 1.05rem "Bricolage Grotesque",sans-serif;color:var(--cocoa);white-space:nowrap}
+.item p{color:var(--muted);font-size:.95rem;grid-column:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;grid-column:1}
+.tags span{font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--crema);color:var(--bark)}
+.qty{grid-column:2;grid-row:1/span 3;align-self:center;display:flex;align-items:center;gap:6px;font-weight:700}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--bark);background:none;color:var(--bark);font-size:1.35rem;line-height:1;cursor:pointer}
+.qty button.add{background:var(--bark);color:var(--milk)}
+.qty button:disabled{opacity:.3;cursor:default}
+.qty output{min-width:1.6ch;text-align:center}
+.menu-note{margin-top:26px;padding:16px 20px;border-radius:16px;background:var(--crema);color:var(--bark);font-size:.95rem}
+
+/* about */
+.about{padding:clamp(64px,9vw,110px) 0;display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.about{grid-template-columns:1fr 1.1fr}}
+.about-pics{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;height:clamp(300px,48vw,480px)}
+.about-pics figure{border-radius:var(--radius);overflow:hidden}
+.about-pics figure:last-child{margin-top:48px;border-radius:var(--radius) var(--radius) 160px 160px}
+.about p{color:var(--muted);max-width:56ch;margin-bottom:14px}
+.perks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:22px}
+.perks li{padding:14px 16px;border-radius:14px;border:1px solid var(--line);font-weight:600}
+.perks small{display:block;font-weight:400;color:var(--muted)}
+
+/* visit */
+.visit{padding:clamp(64px,9vw,110px) 0;display:grid;gap:40px}
+@media(min-width:900px){.visit{grid-template-columns:1fr 1fr}}
+.card{background:var(--roast);border:1px solid #f2e4cc1f;border-radius:var(--radius);padding:clamp(22px,4vw,36px)}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #f2e4cc1a;font-weight:400}
+td{text-align:right;font-variant-numeric:tabular-nums}
+tr.today{background:#d9a0661f}
+tr.today th,tr.today td{font-weight:700;color:var(--caramel)}
+tr.today th::after{content:" · bugün";font-weight:600;font-size:.85rem}
+.status-line{margin-top:16px;font-weight:600}
+.addr{font-size:1.15rem;margin:10px 0 18px}
+.how{list-style:none;padding:0;display:grid;gap:12px;margin:18px 0 24px}
+.how li{padding-left:28px;position:relative;color:#f2e4ccd1}
+.how li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;border:2px solid var(--caramel)}
+
+/* faq */
+.faq{padding:clamp(64px,9vw,100px) 0}
+.faq .wrap{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:500 1.2rem Fraunces,serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Bricolage Grotesque",sans-serif;color:var(--cocoa);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 20px;color:var(--muted);max-width:62ch}
+
+footer{padding:48px 0 28px;color:#f2e4ccb3;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.demo-note{border:1px dashed #f2e4cc59;border-radius:14px;padding:12px 16px;max-width:60ch}
+
+/* cart */
+.cartbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:660px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--caramel);color:var(--espresso);padding:10px 10px 10px 22px;border-radius:99px;font-weight:700;box-shadow:0 14px 40px #0008}
+.cartbar[hidden]{display:none}
+.cartbar span{white-space:nowrap}
+@media(max-width:380px){.cartbar{padding-left:16px;font-size:.92rem}.cartbar .btn{padding-left:14px;padding-right:14px}}
+.cartbar .btn{background:var(--espresso);border-color:var(--espresso);color:var(--crema);white-space:nowrap}
+.cartbar :focus-visible{outline-color:var(--espresso)}
+
+/* dialog */
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:26px;padding:0;background:var(--milk);color:var(--ink)}
+dialog::backdrop{background:#1f130dcc}
+.dlg{padding:clamp(20px,5vw,34px);display:grid;gap:16px}
+.dlg-head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.dlg h2{font-size:2rem;margin:0}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--bark);background:none;font-size:1.4rem;cursor:pointer;flex:none}
+.summary{list-style:none;padding:12px 16px;border-radius:14px;background:var(--crema)}
+.summary li{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.summary .total{border-top:1px solid #4a2e1f40;margin-top:6px;padding-top:8px;font-weight:700}
+.field{display:grid;gap:6px}
+.field label{font-weight:700}
+.field small{color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid #4a2e1f59;background:#fff}
+.field textarea{min-height:80px;resize:vertical}
+.field [aria-invalid=true]{border-color:#b3261e}
+.err{color:#b3261e;font-weight:600;font-size:.92rem}
+.err:empty{display:none}
+.row2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.done{padding:14px 16px;border-radius:14px;background:#e3f1df;color:#1d4a1a}
+.done a{font-weight:700}
+.done[hidden]{display:none}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.steps-h{font-family:inherit;font-size:.82rem;letter-spacing:.14em;margin-bottom:24px;line-height:1.4}
+.h-sm{font-size:clamp(2rem,5vw,3rem)}
+.fine{font-size:.85rem;color:#f2e4cca6;margin-top:6px}
+.ctas.flush{margin-top:0}
+.foot-logo{font:700 1.3rem Fraunces,serif;color:var(--crema)}
+.btn.dark{background:var(--bark);border-color:var(--bark);color:var(--milk)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">Menüye geç</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="9" ry="13" transform="rotate(30 16 16)" fill="#d9a066"/><path d="M11 6c5 6 5 14 10 20" stroke="#1f130d" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Kumru Kahve</a>
+    <nav aria-label="Ana menü"><a href="#menu">Menü</a><a href="#hakkimizda">Hakkımızda</a><a href="#bul">Saatler ve yol</a><a href="#sss">SSS</a></nav>
+    <span class="pill" id="pill"><i></i><span id="pill-text">Saatler yükleniyor</span></span>
+  </div>
+</header>
+
+<main>
+<section class="wrap hero" aria-labelledby="h1">
+  <div>
+    <p class="eyebrow">Moda · İstanbul · Kahve ve fırın</p>
+    <h1 id="h1">Kumru<br><em>Kahve</em></h1>
+    <p class="lede">Sabah erken açılan küçük bir mahalle kahvecisi. Siparişini yoldan ver, kapıdan girdiğinde fincanın hazır olsun.</p>
+    <div class="ctas"><a class="btn" href="#menu">Sipariş ver</a><a class="btn ghost" href="#bul">Saatler ve yol tarifi</a></div>
+    <ul class="facts">
+      <li><b>15 dk</b>gel-al hazırlık</li>
+      <li><b>4</b>süt seçeneği</li>
+      <li><b>07:30</b>hafta içi açılış</li>
+    </ul>
+  </div>
+  <div class="collage">
+    <figure><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=75" alt="Ahşap masalı, bitkilerle dolu kafe salonu" width="1200" height="800"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=75" alt="Barista fincana süt dökerek desen yapıyor" width="600" height="600"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=75" alt="Masada desenli iki sütlü kahve" width="600" height="600"></figure>
+  </div>
+</section>
+
+<section class="steps" aria-labelledby="steps-h">
+  <div class="wrap">
+    <h2 id="steps-h" class="eyebrow steps-h">Gel-al nasıl çalışır?</h2>
+    <ol>
+      <li><h3>Menüden seç</h3><p>Ürünleri + ile sepete ekle. Sepet ekranın altında görünür.</p></li>
+      <li><h3>Saatini belirle</h3><p>Adını ve geleceğin saati yaz. En erken 15 dakika sonrası seçilebilir.</p></li>
+      <li><h3>WhatsApp'tan gönder</h3><p>Sipariş metni hazır gelir, sen sadece gönderirsin. Ödeme kasada, kart ya da nakit.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="menu" class="light menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="menu-head">
+      <div><p class="eyebrow">Menü</p><h2 id="menu-h">Ne içersin?</h2></div>
+      <p>Espresso bazlı içecekler çift shot hazırlanır. Fiyatlar tek boy içindir; bitkisel süt +20 TL.</p>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Menü kategorileri"></div>
+    <ul class="items" id="items" aria-live="polite"></ul>
+    <p class="menu-note"><strong>Alerjen bilgisi:</strong> Fırın ürünlerimiz gluten, süt, yumurta ve fındık ile aynı mutfakta hazırlanır. Alerjin varsa sipariş notuna yaz ya da kasada sor.</p>
+  </div>
+</section>
+
+<section id="hakkimizda" class="light" aria-labelledby="about-h">
+  <div class="wrap about">
+    <div class="about-pics">
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=75" alt="Yakından kavrulmuş kahve çekirdekleri" width="700" height="900"></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=75" alt="Desenli latte, öğütülmüş kahve ve çekirdek dolu portafiltreler" width="600" height="800"></figure>
+    </div>
+    <div>
+      <p class="eyebrow">Hakkımızda</p>
+      <h2 id="about-h">Mahallenin sabah durağı.</h2>
+      <p>Kumru Kahve, Moda'da iskeleye inen yokuşta sekiz masalık bir dükkân. Sabah işe gidenler için hızlı bir espresso, öğleden sonra kitabını alıp gelenler için uzun bir filtre kahve.</p>
+      <p>Çekirdeklerimizi her hafta küçük partiler halinde alırız; filtre kahvede günün çekirdeğini tahtaya yazarız. Kruvasan ve kurabiyeler her sabah dükkânda pişer.</p>
+      <ul class="perks">
+        <li>Ücretsiz Wi-Fi<small>Şifre kasada</small></li>
+        <li>Prizli masalar<small>Pencere önündeki bar</small></li>
+        <li>Evcil hayvan dostu<small>Su kabı kapının yanında</small></li>
+        <li>Kart ve nakit<small>Temassız ödeme var</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="bul" class="wrap visit" aria-labelledby="visit-h">
+  <div class="card">
+    <p class="eyebrow">Çalışma saatleri</p>
+    <h2 id="visit-h" class="h-sm">Kapımız açık.</h2>
+    <table>
+      <caption class="sr">Haftalık çalışma saatleri</caption>
+      <tbody id="hours"></tbody>
+    </table>
+    <p class="status-line" id="status-line" aria-live="polite"></p>
+    <p class="fine">Saatler İstanbul saatine göre gösterilir. Resmî tatillerde saatler değişebilir.</p>
+  </div>
+  <div class="card">
+    <p class="eyebrow">Adres ve yol tarifi</p>
+    <p class="addr">Örnek Mahallesi, İskele Caddesi No: 4<br>Moda, Kadıköy / İstanbul</p>
+    <ul class="how">
+      <li><strong>Vapurla:</strong> Kadıköy iskelesinden Moda yönüne yaklaşık 15 dakika yürüyüş.</li>
+      <li><strong>Tramvayla:</strong> Kadıköy–Moda nostaljik tramvayında Moda durağına yakın.</li>
+      <li><strong>Arabayla:</strong> Sokakta park yeri kısıtlı; yakındaki otoparkları tercih et.</li>
+    </ul>
+    <div class="ctas flush">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Moda%2C%20Kad%C4%B1k%C3%B6y%2C%20%C4%B0stanbul" target="_blank" rel="noopener">Haritada aç</a>
+      <a class="btn ghost" id="wa-q" target="_blank" rel="noopener">WhatsApp'tan sor</a>
+    </div>
+  </div>
+</section>
+
+<section id="sss" class="light faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <p class="eyebrow">Sık sorulanlar</p>
+    <h2 id="faq-h">Merak edilenler</h2>
+    <details name="sss"><summary>Gel-al siparişim ne zaman hazır olur?</summary><p>Seçtiğin saatte hazır olur. En erken 15 dakika sonrası için sipariş verebilirsin. Yoğun saatlerde (08:00–09:30) birkaç dakika gecikme olabilir; WhatsApp'tan haber veririz.</p></details>
+    <details name="sss"><summary>Ödemeyi nasıl yapıyorum?</summary><p>Ödeme dükkânda, siparişi teslim alırken yapılır. Kredi kartı, banka kartı, temassız ve nakit geçerlidir.</p></details>
+    <details name="sss"><summary>Bitkisel süt seçenekleri neler?</summary><p>Yulaf ve badem sütü (+20 TL), ayrıca laktozsuz süt var. Sipariş ekranında süt tercihini seçebilirsin.</p></details>
+    <details name="sss"><summary>Bilgisayarla çalışabilir miyim?</summary><p>Elbette. Pencere önündeki barda prizler var. Hafta sonu öğleden sonra yoğun olabilir.</p></details>
+    <details name="sss"><summary>Siparişimi iptal etmek istersem?</summary><p>Aynı WhatsApp sohbetinden yazman yeterli. Hazırlık başlamadıysa ücret alınmaz.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong class="foot-logo">Kumru Kahve</strong><br>Moda, Kadıköy / İstanbul</div>
+    <p class="demo-note">Örnek sitedir: isim, fiyat, adres ve telefon gerçek değildir. Fotoğraflar temsilidir (Unsplash).</p>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar" hidden>
+  <span id="sum" aria-live="polite"></span>
+  <button type="button" class="btn" id="open-co">Siparişi tamamla</button>
+</div>
+
+<dialog id="co" aria-labelledby="co-h">
+  <form class="dlg" id="co-form" novalidate>
+    <div class="dlg-head"><h2 id="co-h">Gel-al siparişi</h2><button type="button" class="x" id="close-co" aria-label="Kapat">×</button></div>
+    <ul class="summary" id="co-sum"></ul>
+    <div class="field">
+      <label for="f-name">Adın</label>
+      <input id="f-name" name="name" autocomplete="given-name" maxlength="40" required aria-describedby="e-name">
+      <span class="err" id="e-name"></span>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="f-time">Teslim saati</label>
+        <select id="f-time" name="time" required aria-describedby="e-time"></select>
+        <span class="err" id="e-time"></span>
+      </div>
+      <div class="field">
+        <label for="f-milk">Süt tercihi</label>
+        <select id="f-milk" name="milk">
+          <option>İnek sütü</option><option>Laktozsuz süt</option><option>Yulaf sütü (+20 TL)</option><option>Badem sütü (+20 TL)</option>
+        </select>
+        <small>Sütlü içecekler için geçerli.</small>
+      </div>
+    </div>
+    <div class="field">
+      <label for="f-note">Not <small>(isteğe bağlı)</small></label>
+      <textarea id="f-note" name="note" maxlength="200" placeholder="Örn. şekersiz, ekstra sıcak, alerji bilgisi"></textarea>
+    </div>
+    <span class="err" id="e-cart"></span>
+    <button class="btn dark" type="submit">WhatsApp'ta gönder</button>
+    <p class="done" id="done" hidden role="status"></p>
+  </form>
+</dialog>
+
+<script>
+const PHONE = "905000000000";
+const DAYS = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+// [açılış, kapanış] dakika cinsinden; index 0 = Pazar
+const HOURS = [[540,1320],[450,1320],[450,1320],[450,1320],[450,1320],[450,1320],[510,1380]];
+const MENU = {
+  "Sıcak": [
+    ["Espresso",90,"Çift shot, kısa ve yoğun.",[]],
+    ["Americano",110,"Espresso ve sıcak su; sade sevenlere.",[]],
+    ["Cortado",125,"Eşit oranda espresso ve sıcak süt.",["Sütlü"]],
+    ["Flat white",145,"İnce köpüklü süt, belirgin kahve tadı.",["Sütlü"]],
+    ["Latte",140,"Bol süt, yumuşak içim, istersen şurup ekleriz.",["Sütlü"]],
+    ["Filtre kahve",110,"Günün çekirdeği, tahtaya yazılır.",[]],
+    ["Türk kahvesi",95,"Yanında su ve lokum ile.",[]],
+    ["Sıcak çikolata",135,"Bitter çikolata ve süt.",["Sütlü"]]
+  ],
+  "Soğuk": [
+    ["Buzlu latte",150,"Espresso, soğuk süt, buz.",["Sütlü"]],
+    ["Cold brew",145,"16 saat soğuk demleme, düşük asidite.",[]],
+    ["Buzlu americano",120,"Ferahlatıcı, sade.",[]],
+    ["Affogato",160,"Vanilyalı dondurmanın üstüne sıcak espresso.",["Sütlü"]],
+    ["Ev yapımı limonata",120,"Taze sıkım limon ve nane.",["Kahvesiz"]]
+  ],
+  "Yanına": [
+    ["Kumru sandviç",220,"İzmir usulü: sucuk, kaşar, domates, kumru ekmeğinde.",["Sıcak servis"]],
+    ["Tereyağlı kruvasan",130,"Her sabah dükkânda pişer.",["Gluten"]],
+    ["San Sebastian",210,"Kremalı yanık cheesecake, bir dilim.",["Gluten","Süt"]],
+    ["Çikolatalı kurabiye",70,"Bitter çikolata parçalı.",["Gluten"]],
+    ["Peynirli poğaça",55,"Beyaz peynir ve maydanoz.",["Gluten"]]
+  ]
+};
+const $ = id => document.getElementById(id);
+const hm = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+const tl = n => n.toLocaleString("tr-TR") + " TL";
+
+// İstanbul saatine göre şimdi: { day: 0-6 (0 = Pazar), min: gün içindeki dakika }
+function istanbulNow(d = new Date()) {
+  const p = {};
+  for (const x of new Intl.DateTimeFormat("en-GB", {timeZone: "Europe/Istanbul", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(d)) p[x.type] = x.value;
+  return {day: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday), min: +p.hour * 60 + +p.minute};
+}
+function openStatus(now) {
+  const h = HOURS[now.day];
+  if (h && now.min >= h[0] && now.min < h[1]) return {open: true, text: "Şu an açık · Kapanış " + hm(h[1])};
+  for (let i = 0; i < 8; i++) {
+    const day = (now.day + i) % 7, o = HOURS[day];
+    if (!o || (i === 0 && now.min >= o[0])) continue;
+    return {open: false, text: "Şu an kapalı · Açılış " + (i === 0 ? "bugün" : i === 1 ? "yarın" : DAYS[day]) + " " + hm(o[0])};
+  }
+  return {open: false, text: "Şu an kapalı"};
+}
+// Gel-al saatleri: 15 dk aralıklarla, en erken 15 dk sonra, kapanıştan 15 dk önceye kadar. En fazla 2 gün.
+function pickupSlots(now) {
+  const out = [];
+  for (let i = 0; i < 8 && out.length < 2; i++) {
+    const day = (now.day + i) % 7, h = HOURS[day];
+    if (!h) continue;
+    let start = h[0] + 15;
+    if (i === 0) start = Math.max(start, Math.ceil((now.min + 15) / 15) * 15);
+    const times = [];
+    for (let t = start; t <= h[1] - 15; t += 15) times.push(t);
+    if (times.length) out.push({label: i === 0 ? "Bugün" : i === 1 ? "Yarın" : DAYS[day], times});
+  }
+  return out;
+}
+// küçük öz-denetim
+console.assert(openStatus({day: 1, min: 480}).open, "Pzt 08:00 açık olmalı");
+console.assert(openStatus({day: 1, min: 1330}).text === "Şu an kapalı · Açılış yarın 07:30", "Pzt 22:10 → yarın 07:30");
+console.assert(openStatus({day: 0, min: 300}).text === "Şu an kapalı · Açılış bugün 09:00", "Paz 05:00 → bugün 09:00");
+console.assert(pickupSlots({day: 1, min: 1300})[0].label === "Yarın" && pickupSlots({day: 1, min: 1300})[0].times[0] === 465, "geç saatte yarına kaymalı");
+console.assert(pickupSlots({day: 2, min: 600})[0].times[0] === 615, "10:00 → ilk 10:15");
+
+/* saatler + durum */
+function renderHours() {
+  const now = istanbulNow(), st = openStatus(now);
+  $("pill").classList.toggle("open", st.open);
+  $("pill-text").textContent = st.open ? "Açık · Kapanış " + hm(HOURS[now.day][1]) : "Kapalı";
+  $("status-line").textContent = st.text;
+  $("hours").innerHTML = [1,2,3,4,5,6,0].map(d => {
+    const h = HOURS[d], today = d === now.day;
+    return `<tr${today ? ' class="today" aria-current="date"' : ""}><th scope="row">${DAYS[d]}</th><td>${h ? hm(h[0]) + " – " + hm(h[1]) : "Kapalı"}</td></tr>`;
+  }).join("");
+}
+renderHours();
+setInterval(renderHours, 60000);
+
+/* menü */
+const ITEMS = Object.values(MENU).flat();
+const price = Object.fromEntries(ITEMS.map(([n, p]) => [n, p]));
+const cart = {};
+let cat = "Sıcak";
+$("tabs").innerHTML = Object.keys(MENU).map(c => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${c}</button>`).join("");
+function renderItems() {
+  $("items").innerHTML = MENU[cat].map(([n, p, desc, tags], i) => `
+    <li class="item">
+      <h3>${n} <span class="price">${tl(p)}</span></h3>
+      <p>${desc}</p>
+      ${tags.length ? `<div class="tags">${tags.map(t => `<span>${t}</span>`).join("")}</div>` : ""}
+      <div class="qty" data-n="${n}">
+        <button type="button" data-d="-1" aria-label="${n}: bir azalt" ${cart[n] ? "" : "disabled"}>−</button>
+        <output aria-label="${n} adedi">${cart[n] || 0}</output>
+        <button type="button" class="add" data-d="1" aria-label="${n}: bir ekle">+</button>
+      </div>
+    </li>`).join("");
+}
+function cartList() { return Object.entries(cart); }
+function cartTotal() { return cartList().reduce((a, [n, q]) => a + price[n] * q, 0); }
+function updateCart() {
+  const list = cartList(), count = list.reduce((a, [, q]) => a + q, 0);
+  $("cartbar").hidden = !count;
+  $("sum").textContent = `${count} ürün · ${tl(cartTotal())}`;
+}
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  cat = b.dataset.c;
+  $("tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderItems();
+});
+$("items").addEventListener("click", e => {
+  const b = e.target.closest("button[data-d]"); if (!b) return;
+  const box = b.parentElement, n = box.dataset.n;
+  cart[n] = Math.min(20, Math.max(0, (cart[n] || 0) + +b.dataset.d));
+  if (!cart[n]) delete cart[n];
+  // yeniden çizmeden güncelle: klavye odağı yerinde kalır
+  box.querySelector("output").textContent = cart[n] || 0;
+  box.querySelector("[data-d='-1']").disabled = !cart[n];
+  updateCart();
+});
+renderItems();
+updateCart();
+
+/* sipariş penceresi */
+const dlg = $("co");
+function fillSlots() {
+  const sel = $("f-time"), prev = sel.value;
+  sel.innerHTML = `<option value="">Saat seç</option>` + pickupSlots(istanbulNow()).map(g =>
+    `<optgroup label="${g.label}">${g.times.map(t => `<option value="${g.label} ${hm(t)}">${g.label} ${hm(t)}</option>`).join("")}</optgroup>`).join("");
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+const isMilky = n => ITEMS.find(i => i[0] === n)[3].includes("Sütlü");
+const milkyCount = () => cartList().reduce((a, [n, q]) => a + (isMilky(n) ? q : 0), 0);
+const milkExtra = () => /\+20/.test($("f-milk").value) ? milkyCount() * 20 : 0;
+function renderSummary() {
+  const extra = milkExtra();
+  $("co-sum").innerHTML = cartList().map(([n, q]) => `<li><span>${q} × ${n}</span><span>${tl(price[n] * q)}</span></li>`).join("")
+    + (extra ? `<li><span>Bitkisel süt farkı</span><span>${tl(extra)}</span></li>` : "")
+    + `<li class="total"><span>Toplam</span><span>${tl(cartTotal() + extra)}</span></li>`;
+}
+$("f-milk").addEventListener("change", renderSummary);
+$("open-co").addEventListener("click", () => {
+  fillSlots(); renderSummary(); $("done").hidden = true;
+  dlg.showModal();
+});
+$("close-co").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+function setErr(input, errId, msg) {
+  $(errId).textContent = msg;
+  if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+  return !msg;
+}
+$("co-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("f-name").value.trim(), time = $("f-time").value, milk = $("f-milk").value, note = $("f-note").value.trim();
+  const ok = [
+    setErr($("f-name"), "e-name", name.length < 2 ? "Adını yaz (en az 2 harf)." : ""),
+    setErr($("f-time"), "e-time", time ? "" : "Teslim saatini seç."),
+    setErr(null, "e-cart", cartList().length ? "" : "Sepetin boş. Menüden ürün ekle.")
+  ].every(Boolean);
+  if (!ok) { (document.querySelector("#co-form [aria-invalid=true]") || $("f-name")).focus(); return; }
+  const hasMilk = milkyCount() > 0;
+  const lines = [
+    "Merhaba, gel-al siparişi vermek istiyorum:",
+    ...cartList().map(([n, q]) => `• ${q} × ${n}`),
+    hasMilk ? "Süt: " + milk : "",
+    "Teslim: " + time,
+    "Ad: " + name,
+    note ? "Not: " + note : "",
+    "Toplam: " + tl(cartTotal() + milkExtra())
+  ].filter(Boolean).join("\n");
+  const url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines);
+  window.open(url, "_blank", "noopener");
+  const done = $("done");
+  done.innerHTML = `WhatsApp açıldı. Mesajı gönderdiğinde siparişin hazırlanmaya başlar. Açılmadıysa <a href="${url}" target="_blank" rel="noopener">buraya dokun</a>.`;
+  done.hidden = false;
+});
+$("wa-q").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("Merhaba, bir sorum var:");
+</script>
+</body>
+</html>

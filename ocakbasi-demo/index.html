@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Közde Ocakbaşı, Üsküdar (örnek site)</title>
+<meta name="description" content="Közde Ocakbaşı: meşe kömüründe kebap ve ızgara. Fiyatlı menü, WhatsApp ile masa rezervasyonu, çalışma saatleri ve yol tarifi. Üsküdar, İstanbul.">
+<meta name="theme-color" content="#15100d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coal:#15100d;--coal2:#1e1612;--coal3:#2a1f19;--line:#3a2c23;
+  --cream:#f3e6d3;--mute:#bcaa94;--copper:#cf7f45;--ember:#e8612f;--red:#8e1b14;
+  --paper:#f1e5d1;--paper2:#e6d6bc;--ink:#241a14;--ink2:#5b4636;
+  --pad:clamp(18px,4.5vw,64px);--max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh,64px) + 8px)}
+#menu-list .cat{scroll-margin-top:calc(var(--hh,64px) + 64px)}
+body{font:400 17px/1.65 "DM Sans",system-ui,sans-serif;background:var(--coal);color:var(--cream);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.015em;overflow-wrap:break-word}
+h2{font-size:clamp(2.3rem,5.6vw,4.4rem)}
+h2 i,h1 i{font-style:italic;font-weight:500;color:var(--copper)}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:clamp(76px,10vw,140px) 0}
+.eyebrow{font:700 .78rem/1 "DM Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);margin-bottom:18px}
+.lead{color:var(--mute);max-width:56ch;margin-top:18px;font-size:1.08rem}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ember);color:#160b05;padding:10px 16px;font-weight:700}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:1.5px solid var(--ember);background:var(--ember);color:#1a0b04;font:700 1rem/1 "DM Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:#ff7a45;border-color:#ff7a45}
+.btn.line{background:transparent;color:var(--cream);border-color:rgba(243,230,211,.45)}
+.btn.line:hover{border-color:var(--cream);background:rgba(243,230,211,.08)}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(21,16,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.3rem/1 Fraunces,serif;white-space:nowrap}
+.brand svg{width:26px;height:26px;flex:none}
+.top nav{flex:1;min-width:0}
+.top nav ul{display:flex;justify-content:center;gap:clamp(14px,2.4vw,32px);list-style:none}
+.top nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--mute);padding:6px 0;white-space:nowrap}
+.top nav a:hover{color:var(--cream)}
+.top .btn{min-height:40px;padding:0 18px;font-size:.92rem}
+@media(max-width:820px){
+  .top .wrap{flex-wrap:wrap;height:auto;padding-top:12px;gap:0 12px}
+  .top nav{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad)}
+  .top nav ul{justify-content:flex-start;padding:10px 0 12px}
+  .top .btn{margin-left:auto}
+}
+@media(max-width:360px){.brand{font-size:1.1rem}.top .btn{padding:0 14px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;width:900px;height:900px;left:-300px;bottom:-520px;background:radial-gradient(closest-side,rgba(232,97,47,.32),rgba(142,27,20,.14) 55%,transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(64px,8vw,110px)}
+.hero h1{font-size:clamp(2.9rem,7.4vw,6.4rem);font-weight:700}
+.hero h1 span{display:block}
+.hero .sub{margin:26px 0 34px;max-width:42ch;color:#dccbb5;font-size:clamp(1.05rem,1.5vw,1.2rem)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:.95rem}
+.meta b{color:var(--cream);font-weight:700}
+.mosaic{position:relative;display:grid;grid-template-columns:1fr .62fr;grid-template-rows:auto auto;gap:14px}
+.mosaic figure{overflow:hidden;border-radius:6px;background:var(--coal3)}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic .a{grid-row:1/3;aspect-ratio:3/4}
+.mosaic .b{aspect-ratio:1;margin-top:40px}
+.mosaic .c{aspect-ratio:1;margin-bottom:40px}
+.stamp{position:absolute;left:-22px;bottom:30px;width:118px;height:118px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;text-align:center;font:600 .95rem/1.15 Fraunces,serif;transform:rotate(-8deg);box-shadow:0 0 0 6px var(--coal),0 0 0 7px var(--copper)}
+.stamp small{display:block;font:700 .62rem/1.3 "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f0c9a8;margin-top:4px}
+.fade{animation:fade 1s cubic-bezier(.2,.7,.2,1) both}
+.fade.d1{animation-delay:.12s}.fade.d2{animation-delay:.24s}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stamp{left:10px;bottom:-24px;width:104px;height:104px}}
+
+/* ocak */
+.ocak .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.ocak figure{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:var(--coal3)}
+.ocak figure img{width:100%;height:100%;object-fit:cover}
+.pillars{list-style:none;margin-top:36px;display:grid;gap:0}
+.pillars li{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:20px 0;border-top:1px solid var(--line)}
+.pillars li:last-child{border-bottom:1px solid var(--line)}
+.pillars svg{grid-row:span 2;width:36px;height:36px;color:var(--ember)}
+.pillars h3{font-size:1.35rem}
+.pillars p{color:var(--mute);font-size:.97rem}
+@media(max-width:860px){.ocak .wrap{grid-template-columns:1fr}.ocak figure{aspect-ratio:16/11;order:-1}}
+
+/* menu: paper */
+.menu{background:var(--paper);color:var(--ink);background-image:radial-gradient(rgba(91,70,54,.07) 1px,transparent 1px);background-size:5px 5px}
+.menu .eyebrow{color:var(--red)}
+.menu h2 i{color:var(--red)}
+.menu .lead{color:var(--ink2)}
+.menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.cats{position:sticky;top:var(--hh,64px);z-index:20;margin:44px calc(var(--pad) * -1) 0;padding:12px var(--pad);background:rgba(241,229,209,.96);backdrop-filter:blur(6px);border-block:1px solid var(--paper2)}
+.cats ul{display:flex;gap:8px;list-style:none;overflow-x:auto;scrollbar-width:none;max-width:var(--max);margin:0 auto}
+.cats a{display:block;white-space:nowrap;text-decoration:none;font-weight:500;font-size:.93rem;padding:9px 16px;border-radius:999px;border:1px solid #cdb999;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.cats a:hover{border-color:var(--ink)}
+.cats a[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.cats a:focus-visible{outline-color:var(--red)}
+.cat{display:grid;grid-template-columns:280px 1fr;gap:clamp(24px,5vw,80px);padding:clamp(48px,6vw,80px) 0;border-bottom:1px solid #d6c3a5}
+.cat:last-of-type{border-bottom:0}
+.cat-side h3{font-size:clamp(1.8rem,3.2vw,2.5rem)}
+.cat-side p{color:var(--ink2);font-size:.95rem;margin-top:10px}
+.cat-side figure{margin-top:22px;border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:var(--paper2)}
+.cat-side img{width:100%;height:100%;object-fit:cover}
+.items{list-style:none;display:grid;gap:22px}
+.item .l{display:flex;align-items:baseline;gap:12px}
+.item h4{font:600 1.2rem/1.25 Fraunces,serif}
+.item .l::after{content:"";order:2;flex:1;min-width:20px;border-bottom:2px dotted #b49d7c;transform:translateY(-4px)}
+.item .p{order:3;font:700 1.12rem/1 "DM Sans",sans-serif;color:var(--red);white-space:nowrap}
+.item .d{color:var(--ink2);font-size:.95rem;margin-top:4px;max-width:58ch}
+.badge{display:inline-block;margin-left:6px;vertical-align:2px;font:700 .66rem/1 "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:var(--red);color:#fbeee0}
+.badge.soft{background:transparent;color:var(--ink);border:1px solid #a88f6c}
+.menu-note{margin-top:32px;color:var(--ink2);font-size:.92rem}
+@media(max-width:860px){.cat{grid-template-columns:1fr}.cat-side figure{display:none}}
+@media(max-width:380px){.item .l{flex-wrap:wrap}.item .l::after{display:none}.item .p{flex-basis:100%;order:3;margin-top:2px}}
+
+/* reservation */
+.rez .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:start}
+.rez-info{position:sticky;top:96px}
+.rez-info ul{list-style:none;margin-top:28px;display:grid;gap:14px;color:var(--mute)}
+.rez-info li{display:flex;gap:12px}
+.rez-info li::before{content:"";flex:none;width:8px;height:8px;margin-top:.6em;border-radius:50%;background:var(--ember);box-shadow:0 0 10px rgba(232,97,47,.8)}
+.rez-info .phone{margin-top:28px;color:var(--mute);font-size:.95rem}
+.rez-info .phone a{color:var(--cream);font-weight:700}
+form.book{background:var(--coal2);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,3.5vw,40px);display:grid;gap:20px;position:relative;overflow:hidden}
+form.book::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--red),var(--ember),var(--copper))}
+form.book h3{font-size:1.8rem}
+.f{display:grid;gap:7px;min-width:0}
+.f label{font-weight:500;font-size:.93rem;color:#e3d4bf}
+.f input,.f select,.f textarea{width:100%;min-height:52px;padding:12px 14px;background:var(--coal);color:var(--cream);border:1px solid #4a392d;border-radius:6px;font:inherit;font-size:1rem;color-scheme:dark}
+.f textarea{min-height:88px;resize:vertical}
+.f select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--copper) 50%),linear-gradient(135deg,var(--copper) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.f select option:disabled{color:#776655}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--ember);outline-offset:0;border-color:var(--ember)}
+.f [aria-invalid="true"]{border-color:#ff6b57;box-shadow:0 0 0 1px #ff6b57}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hint{color:var(--mute);font-size:.85rem}
+.msg{min-height:1.4em;font-size:.95rem;color:#ffab96}
+.msg:empty{display:none}
+@media(max-width:860px){.rez .wrap{grid-template-columns:1fr}.rez-info{position:static}}
+@media(max-width:440px){.grid2{grid-template-columns:1fr}}
+
+/* visit */
+.visit{background:var(--coal2);border-top:1px solid var(--line)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:52px}
+.card{border-top:2px solid var(--copper);padding-top:22px}
+.card h3{font-size:1.5rem;margin-bottom:16px}
+.hours{display:grid;gap:0}
+.hours div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.hours dd{font-weight:700;white-space:nowrap}
+.hours .today dt,.hours .today dd{color:var(--ember)}
+.open-now{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:500;color:var(--mute)}
+.open-now i{width:10px;height:10px;border-radius:50%;background:#6b5a4c}
+.open-now.on i{background:#5fd38d;box-shadow:0 0 0 4px rgba(95,211,141,.18)}
+.open-now.off i{background:#ff6b57}
+address{font-style:normal;font-size:1.08rem;line-height:1.55}
+.route{list-style:none;display:grid;gap:14px;color:var(--mute)}
+.route b{display:block;color:var(--cream);font-weight:700}
+.visit .cta{margin-top:24px}
+.strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:clamp(52px,6vw,84px)}
+.strip figure{overflow:hidden;border-radius:6px;aspect-ratio:4/3;background:var(--coal3)}
+.strip figure:first-child{aspect-ratio:auto}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.strip figure:hover img{transform:scale(1.04)}
+@media(max-width:900px){.visit-grid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip figure:first-child{grid-column:1/-1;aspect-ratio:16/9}}
+
+footer{padding:48px 0 40px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;color:var(--mute);font-size:.93rem}
+.sample{margin-top:26px;padding:16px 18px;border:1px dashed #5a4636;border-radius:8px;color:var(--mute);font-size:.9rem}
+.sample strong{color:var(--cream)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#ana" aria-label="Közde Ocakbaşı, sayfa başı">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c1.5 4.5 6 6.8 6 12a6 6 0 0 1-12 0c0-2.6 1.3-4.3 2.7-5.6.3 2 1.3 3.2 2.6 3.6C14.8 9.8 15 6.2 16 3Z" fill="#e8612f"/><path d="M4 24h24M7 28h18" stroke="#cf7f45" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Közde
+    </a>
+    <nav aria-label="Ana menü">
+      <ul>
+        <li><a href="#ocak">Ocak</a></li>
+        <li><a href="#menu">Menü</a></li>
+        <li><a href="#rezervasyon">Rezervasyon</a></li>
+        <li><a href="#ziyaret">Adres</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#rezervasyon">Masa ayırt</a>
+  </div>
+</header>
+
+<main id="ana">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow fade">Üsküdar · İstanbul</p>
+        <h1 id="h1" class="fade d1"><span>Közde</span><span><i>Ocakbaşı</i></span></h1>
+        <p class="sub fade d2">Meşe kömürünün başında, gözünüzün önünde pişen kebap. Ocağın etrafındaki masada, sıcağı sıcağına.</p>
+        <div class="cta fade d2">
+          <a class="btn" href="#rezervasyon">Masa ayırt</a>
+          <a class="btn line" href="#menu">Menüyü gör</a>
+        </div>
+        <p class="meta"><span><b>Her gün</b> 12:00 – 00:00</span><span><b>Mutfak</b> 23:00'e kadar</span><span><b>Ocak başı</b> 14 kişilik</span></p>
+      </div>
+      <div class="mosaic">
+        <figure class="a"><img src="https://images.unsplash.com/photo-1632158929962-a929c9e87570?auto=format&fit=crop&w=1000&q=75" alt="Kömür ateşinin üzerinde pişen etler" fetchpriority="high"></figure>
+        <figure class="b"><img src="https://images.unsplash.com/photo-1626323109697-df55d20f06a8?auto=format&fit=crop&w=600&q=75" alt="Tabakta servis edilmiş ızgara et"></figure>
+        <figure class="c"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=75" alt="Izgarada et ve sebzeler"></figure>
+        <p class="stamp" aria-hidden="true"><span>Meşe<br>kömürü<small>Odun ateşi</small></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ocak" id="ocak" aria-labelledby="h-ocak">
+    <div class="wrap">
+      <figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=75" alt="Kömür ızgarasında şişler ve közlenen sebzeler" loading="lazy"></figure>
+      <div>
+        <p class="eyebrow">Ocak</p>
+        <h2 id="h-ocak">Ateşin başında, <i>usulünce</i></h2>
+        <p class="lead">Ocakbaşında usta ile misafir arasında tezgâh yoktur. Şişin çevrilişini, közün kızarışını izler, kebabınızı ateşten tabağa alırsınız.</p>
+        <ul class="pillars">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2c1 3 4 4.6 4 8.2a4 4 0 0 1-8 0c0-1.7.9-2.9 1.8-3.7.2 1.3.9 2.1 1.7 2.4C11.3 7 11.4 4.3 12 2Z"/><path d="M4 18h16M6.5 21.5h11"/></svg>
+            <h3>Meşe kömürü</h3><p>Ocak gün boyu meşe kömürüyle yanar; kebaba hafif, temiz bir is kokusu verir.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 21 15 9m0 0 2-5 4-1-1 4-5 2Z"/><path d="M7 13l4 4"/></svg>
+            <h3>Zırhla çekilen kıyma</h3><p>Adana ve Urfa'nın kıyması her sabah zırhla, elde çekilir.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+            <h3>Siparişle pişer</h3><p>Hiçbir şiş önceden pişirilip bekletilmez. Siparişiniz gelince ateşe girer.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec menu" id="menu" aria-labelledby="h-menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <p class="eyebrow">Menü</p>
+          <h2 id="h-menu">Ocaktan <i>sofraya</i></h2>
+        </div>
+        <p class="lead">Kebaplar közlenmiş domates, biber, soğan salatası ve lavaşla gelir. Fiyatlara KDV dahildir.</p>
+      </div>
+      <nav class="cats" aria-label="Menü kategorileri">
+        <ul>
+          <li><a href="#m-baslangic">Başlangıçlar</a></li>
+          <li><a href="#m-kebap">Ocaktan kebaplar</a></li>
+          <li><a href="#m-izgara">Izgaralar</a></li>
+          <li><a href="#m-firin">Lahmacun ve pide</a></li>
+          <li><a href="#m-tatli">Tatlılar</a></li>
+          <li><a href="#m-icecek">İçecekler</a></li>
+        </ul>
+      </nav>
+      <div id="menu-list"></div>
+      <p class="menu-note">Alerjiniz varsa lütfen siparişten önce bildirin. Acı seviyesi isteğe göre ayarlanır.</p>
+    </div>
+  </section>
+
+  <section class="sec rez" id="rezervasyon" aria-labelledby="h-rez">
+    <div class="wrap">
+      <div class="rez-info">
+        <p class="eyebrow">Rezervasyon</p>
+        <h2 id="h-rez">Ocağın başında <i>yeriniz</i> hazır olsun</h2>
+        <p class="lead">Formu doldurun, bilgileriniz WhatsApp mesajı olarak hazırlansın. Gönderdiğinizde masanızı onaylayıp size dönelim.</p>
+        <ul>
+          <li>Rezervasyonlar 12:00 ile 22:30 arası, en az 30 dakika sonrası için alınır.</li>
+          <li>Ocak başı masaları için hafta sonu erken yazmanızı öneririz.</li>
+          <li>13 kişi ve üzeri gruplar için menü birlikte belirlenir.</li>
+        </ul>
+        <p class="phone">Telefonla: <a href="tel:+905000000000">0500 000 00 00</a></p>
+      </div>
+      <form class="book" id="book" novalidate>
+        <h3>Masa ayırt</h3>
+        <div class="f">
+          <label for="r-name">Ad soyad</label>
+          <input id="r-name" name="name" autocomplete="name" required minlength="2">
+        </div>
+        <div class="grid2">
+          <div class="f">
+            <label for="r-size">Kişi sayısı</label>
+            <select id="r-size" name="size" required></select>
+          </div>
+          <div class="f">
+            <label for="r-seat">Oturma tercihi</label>
+            <select id="r-seat" name="seat">
+              <option>Fark etmez</option>
+              <option>Ocak başı</option>
+              <option>Salon</option>
+              <option>Teras (hava uygunsa)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="f">
+            <label for="r-date">Tarih</label>
+            <input id="r-date" name="date" type="date" required aria-describedby="r-date-hint">
+            <span class="hint" id="r-date-hint">En fazla 60 gün sonrası</span>
+          </div>
+          <div class="f">
+            <label for="r-time">Saat</label>
+            <select id="r-time" name="time" required aria-describedby="r-time-hint"></select>
+            <span class="hint" id="r-time-hint">İstanbul saatiyle</span>
+          </div>
+        </div>
+        <div class="f">
+          <label for="r-note">Not <span class="hint">(isteğe bağlı)</span></label>
+          <textarea id="r-note" name="note" maxlength="300" placeholder="Örneğin: doğum günü, bebek sandalyesi gerekli."></textarea>
+        </div>
+        <p class="msg" id="r-msg" role="alert"></p>
+        <button class="btn" type="submit">WhatsApp ile gönder</button>
+        <p class="hint">Mesaj, siz WhatsApp'ta gönder tuşuna basana kadar iletilmez. Bilgileriniz bu sayfada saklanmaz.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec visit" id="ziyaret" aria-labelledby="h-zi">
+    <div class="wrap">
+      <p class="eyebrow">Ziyaret</p>
+      <h2 id="h-zi">Saatler ve <i>yol tarifi</i></h2>
+      <div class="visit-grid">
+        <div class="card">
+          <h3>Çalışma saatleri</h3>
+          <dl class="hours" id="hours"></dl>
+          <p class="open-now" id="open-now" aria-live="polite"><i></i><span></span></p>
+        </div>
+        <div class="card">
+          <h3>Adres</h3>
+          <address>Örnek Sokak No: 7<br>Üsküdar, İstanbul</address>
+          <div class="cta">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%9Csk%C3%BCdar%20Meydan%C4%B1%2C%20%C4%B0stanbul" target="_blank" rel="noopener">Yol tarifi al</a>
+            <a class="btn line" href="tel:+905000000000">Ara</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Nasıl gelinir?</h3>
+          <ul class="route">
+            <li><b>Marmaray ve metro</b>Üsküdar istasyonundan çıkıp meydana doğru yaklaşık 5 dakika yürüyün.</li>
+            <li><b>Vapur</b>Eminönü, Karaköy ve Beşiktaş'tan gelen vapurlar Üsküdar iskelesine yanaşır.</li>
+            <li><b>Araçla</b>Yakındaki açık otoparkları kullanabilirsiniz; sokakta park yeri sınırlıdır.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="strip">
+        <figure><img src="https://images.unsplash.com/photo-1628294896516-344152572ee8?auto=format&fit=crop&w=1200&q=75" alt="Çelik tepside servis edilen yemekler" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1626323109697-df55d20f06a8?auto=format&fit=crop&w=700&q=75" alt="Tabakta ızgara et" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1632158929962-a929c9e87570?auto=format&fit=crop&w=700&q=75" alt="Izgarada pişen etler" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#ana">Közde Ocakbaşı</a>
+      <span>Örnek Sokak No: 7, Üsküdar · <a href="tel:+905000000000">0500 000 00 00</a></span>
+    </div>
+    <p class="sample"><strong>Bu bir örnek sitedir.</strong> İşletme adı, menü, fiyatlar, adres ve telefon numarası gerçek değildir. Fotoğraflar temsilidir (Unsplash).</p>
+  </div>
+</footer>
+
+<script>
+const WA = "905000000000";
+const waUrl = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+
+// ---- Menü verisi: [ad, fiyat (TL), açıklama, etiket?]
+const MENU = [
+  { id: "m-baslangic", t: "Başlangıçlar", d: "Masaya ilk gelenler. Paylaşmak için ideal.", img: "1628294896516-344152572ee8", alt: "Çelik tepside mezeler", items: [
+    ["Acılı ezme", 140, "Domates, biber, soğan, nar ekşisi; bıçakla doğranır.", "Acılı"],
+    ["Haydari", 150, "Süzme yoğurt, sarımsak, dereotu ve nane."],
+    ["Közlenmiş patlıcan salatası", 170, "Közde patlıcan, biber, sarımsak ve zeytinyağı."],
+    ["Sıcak humus", 180, "Tereyağında kızdırılmış pul biber ile."],
+    ["İçli köfte (2 adet)", 220, "Bulgur kabuğu, cevizli kıyma iç."],
+    ["Çoban salata", 150, "Domates, salatalık, biber, maydanoz."]
+  ]},
+  { id: "m-kebap", t: "Ocaktan kebaplar", d: "Lavaş, közlenmiş domates, biber ve soğan salatası ile.", img: "1632158929962-a929c9e87570", alt: "Kömür ateşinde pişen şişler", items: [
+    ["Adana kebap", 690, "Zırh kıyması, kuyruk yağı ve pul biber.", "Acılı"],
+    ["Urfa kebap", 690, "Adana'nın acısız hali; isot ile."],
+    ["Patlıcan kebabı", 760, "Patlıcan ve köfte sırayla şişte.", "Mevsiminde"],
+    ["Kuzu şiş", 820, "Marine edilmiş kuzu but, kuşbaşı."],
+    ["Ciğer şiş", 640, "Kuzu ciğeri, kuyruk yağı ile; sumaklı soğan."],
+    ["Tavuk şiş", 520, "Yoğurt ve salçalı marine but."],
+    ["Beyti", 780, "Lavaşa sarılır, domates sos ve yoğurtla gelir."],
+    ["Ali Nazik", 790, "Közlenmiş patlıcanlı yoğurt üstünde kuzu şiş."]
+  ]},
+  { id: "m-izgara", t: "Izgaralar", d: "Ateşin en harlı yerinde, kısa ve sert pişirme.", img: "1555939594-58d7cb561ad1", alt: "Izgarada et ve sebzeler", items: [
+    ["Kuzu pirzola", 980, "4 parça; kekik ve tuz ile."],
+    ["Dana antrikot", 1150, "250 g; tereyağı ve közde biberle."],
+    ["Izgara köfte", 560, "Dana-kuzu karışık; piyaz ile."],
+    ["Tavuk kanat", 480, "Közde, hafif acılı sos ile.", "Acılı"],
+    ["Karışık ızgara (2 kişilik)", 1950, "Adana, kuzu şiş, pirzola, tavuk ve köfte."]
+  ]},
+  { id: "m-firin", t: "Lahmacun ve pide", d: "Taş fırından, ince hamurla.", img: "1626323109697-df55d20f06a8", alt: "Tabakta servis edilmiş yemek", items: [
+    ["Lahmacun", 160, "İnce hamur, elde kıyılmış iç."],
+    ["Acılı lahmacun", 170, "Bol isot ve sivri biber.", "Acılı"],
+    ["Kıymalı pide", 380, "Kıyma, domates, biber."],
+    ["Kaşarlı pide", 340, "Bol kaşar, tereyağı."]
+  ]},
+  { id: "m-tatli", t: "Tatlılar", d: "Kebabın ardından.", items: [
+    ["Künefe", 260, "Hatay peyniri, tel kadayıf; közde pişer.", "Sıcak"],
+    ["Fıstıklı katmer (2 kişilik)", 340, "Kaymak ve Antep fıstığı ile."],
+    ["Fırın sütlaç", 180, "Kızarmış üstüyle, soğuk servis."],
+    ["İrmik helvası", 170, "Dondurma ile."]
+  ]},
+  { id: "m-icecek", t: "İçecekler", d: "", items: [
+    ["Yayık ayran", 70, "Köpüklü, bakır tasta."],
+    ["Şalgam", 70, "Acılı ya da acısız."],
+    ["Çay", 30, "İnce belli bardakta."],
+    ["Türk kahvesi", 90, "Lokum ile."],
+    ["Meşrubat", 80, "Kola, gazoz, meyve suyu."],
+    ["Su (0,5 L)", 30, ""]
+  ]}
+];
+const tl = n => n.toLocaleString("tr-TR") + " TL";
+document.getElementById("menu-list").innerHTML = MENU.map(c =>
+  '<section class="cat" id="' + c.id + '" aria-labelledby="' + c.id + '-h"><div class="cat-side"><h3 id="' + c.id + '-h">' + c.t + '</h3>' +
+  (c.d ? '<p>' + c.d + '</p>' : '') +
+  (c.img ? '<figure><img src="https://images.unsplash.com/photo-' + c.img + '?auto=format&fit=crop&w=700&q=75" alt="' + c.alt + '" loading="lazy"></figure>' : '') +
+  '</div><ul class="items">' + c.items.map(([n, p, d, b]) =>
+    '<li class="item"><div class="l"><h4>' + n + (b ? ' <span class="badge' + (b === "Acılı" ? "" : " soft") + '">' + b + '</span>' : '') + '</h4><span class="p">' + tl(p) + '</span></div>' +
+    (d ? '<p class="d">' + d + '</p>' : '') + '</li>').join("") + '</ul></section>'
+).join("");
+
+// Kategori çubuğunda görünen bölümü işaretle
+const catLinks = [...document.querySelectorAll(".cats a")];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  catLinks.forEach(a => {
+    const on = a.hash === "#" + e.target.id;
+    on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+    if (on) { const ul = a.closest("ul"); ul.scrollTo({ left: a.parentElement.offsetLeft - ul.offsetLeft - 16 }); }
+  });
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll(".cat").forEach(s => io.observe(s));
+
+// ---- İstanbul saati
+function istanbul(d) {
+  const p = {};
+  new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23", weekday: "short" })
+    .formatToParts(d).forEach(x => p[x.type] = x.value);
+  return { date: p.year + "-" + p.month + "-" + p.day, time: p.hour + ":" + p.minute, wd: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(p.weekday) };
+}
+const nextDay = s => new Date(Date.parse(s + "T00:00:00Z") + 864e5).toISOString().slice(0, 10);
+const FIRST = "12:00", LAST = "22:30", LEAD_MIN = 30, MAX_DAYS = 60;
+const SLOTS = [];
+for (let m = 12 * 60; m <= 22 * 60 + 30; m += 30) SLOTS.push(String(m / 60 | 0).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"));
+
+// earliest: İstanbul'da şimdi + 30 dk; max: son kabul edilen tarih
+function slotError(date, time, earliest, max) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return "Lütfen bir tarih seçin.";
+  if (!time) return "Lütfen bir saat seçin.";
+  if (time < FIRST || time > LAST) return "Rezervasyon saatleri 12:00 ile 22:30 arasıdır.";
+  if (date + "T" + time < earliest.date + "T" + earliest.time) return "Seçtiğiniz saat geçti ya da 30 dakikadan yakın. Lütfen daha ileri bir saat seçin.";
+  if (date > max) return "En fazla " + MAX_DAYS + " gün sonrası için rezervasyon alıyoruz.";
+  return "";
+}
+{
+  const e = { date: "2026-12-16", time: "19:10" };
+  console.assert(
+    slotError("2026-12-16", "19:00", e, "2027-02-14") !== "" &&
+    slotError("2026-12-15", "21:00", e, "2027-02-14") !== "" &&
+    slotError("2026-12-16", "19:30", e, "2027-02-14") === "" &&
+    slotError("2026-12-17", "12:00", e, "2027-02-14") === "" &&
+    slotError("2027-03-01", "12:00", e, "2027-02-14") !== "" &&
+    nextDay("2026-12-31") === "2027-01-01", "rezervasyon kontrolü");
+}
+
+const form = document.getElementById("book"), msgEl = document.getElementById("r-msg");
+const fName = form.elements.name, fSize = form.elements.size, fDate = form.elements.date, fTime = form.elements.time;
+fSize.innerHTML = Array.from({ length: 12 }, (_, i) => '<option value="' + (i + 1) + '"' + (i === 1 ? " selected" : "") + '>' + (i + 1) + ' kişi</option>').join("") +
+  '<option value="13+">13 kişi ve üzeri</option>';
+fTime.innerHTML = '<option value="">Saat seçin</option>' + SLOTS.map(s => '<option>' + s + '</option>').join("");
+
+function limits() {
+  const earliest = istanbul(new Date(Date.now() + LEAD_MIN * 6e4));
+  const min = earliest.time > LAST ? nextDay(earliest.date) : earliest.date;
+  const max = istanbul(new Date(Date.now() + MAX_DAYS * 864e5)).date;
+  return { earliest, min, max };
+}
+function refreshSlots(keep) {
+  const { earliest, min, max } = limits();
+  fDate.min = min; fDate.max = max;
+  if (!fDate.value) fDate.value = min;
+  [...fTime.options].forEach(o => { if (o.value) o.disabled = fDate.value + "T" + o.value < earliest.date + "T" + earliest.time; });
+  if (!keep && fTime.selectedOptions[0] && fTime.selectedOptions[0].disabled) fTime.value = "";
+}
+refreshSlots();
+fDate.addEventListener("change", () => { refreshSlots(); fDate.removeAttribute("aria-invalid"); });
+fTime.addEventListener("focus", refreshSlots);
+fTime.addEventListener("change", () => fTime.removeAttribute("aria-invalid"));
+fName.addEventListener("input", () => fName.removeAttribute("aria-invalid"));
+
+const trDate = s => new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long", timeZone: "UTC" }).format(new Date(s + "T12:00:00Z"));
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  refreshSlots(true);
+  [fName, fDate, fTime].forEach(f => f.removeAttribute("aria-invalid"));
+  const name = fName.value.trim();
+  let bad = null, text = "";
+  if (name.length < 2) { bad = fName; text = "Lütfen adınızı yazın."; }
+  else {
+    const { earliest, max } = limits();
+    text = slotError(fDate.value, fTime.value, earliest, max);
+    if (text) bad = (fDate.value < earliest.date || /tarih|gün sonrası/.test(text)) ? fDate : fTime;
+  }
+  if (bad) { bad.setAttribute("aria-invalid", "true"); msgEl.textContent = text; bad.focus(); return; }
+  msgEl.textContent = "";
+  const f = form.elements, note = f.note.value.trim();
+  const msg = "Merhaba, masa rezervasyonu yapmak istiyorum.\n" +
+    "Ad: " + name + "\nKişi sayısı: " + fSize.selectedOptions[0].text + "\nTarih: " + trDate(fDate.value) +
+    "\nSaat: " + fTime.value + "\nOturma: " + f.seat.value + (note ? "\nNot: " + note : "");
+  const w = window.open(waUrl(msg), "_blank", "noopener");
+  if (!w) location.href = waUrl(msg);
+});
+
+// Sabit başlık yüksekliği (mobilde menü iki satır olur)
+const headerEl = document.querySelector(".top");
+const setHH = () => document.documentElement.style.setProperty("--hh", headerEl.offsetHeight + "px");
+setHH(); addEventListener("resize", setHH);
+
+// ---- Çalışma saatleri
+const DAYS = ["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+const now = istanbul(new Date());
+document.getElementById("hours").innerHTML = DAYS.map((d, i) =>
+  '<div' + (i === now.wd ? ' class="today"' : '') + '><dt>' + d + (i === now.wd ? ' <span class="hint">(bugün)</span>' : '') + '</dt><dd>12:00 – 00:00</dd></div>').join("");
+const on = now.time >= "12:00";
+const openEl = document.getElementById("open-now");
+openEl.classList.add(on ? "on" : "off");
+openEl.querySelector("span").textContent = on ? "Şu an açık · mutfak 23:00'e kadar" : "Şu an kapalı · bugün 12:00'de açılıyor";
+</script>
+</body>
+</html>

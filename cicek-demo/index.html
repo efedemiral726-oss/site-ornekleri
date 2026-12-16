@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papatya Çiçek, Beşiktaş (örnek site)</title>
+<meta name="description" content="Papatya Çiçek: Beşiktaş'ta buket ve aranjman. Özel güne göre buket seç, teslimat gün ve saatini belirle, WhatsApp'tan sipariş ver.">
+<meta name="theme-color" content="#1f3f2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#2d5a3d;--leaf-d:#1f3f2b;--leaf-l:#e7efe4;--pink:#f4b6c6;--blush:#fdeef2;--rose:#a2385a;--cream:#fbf8f3;--ink:#1d2a22;--muted:#56665b;--line:#dbe4d8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;overflow-wrap:break-word}
+h1{font-size:clamp(2.3rem,6.4vw,4.8rem)}
+h2{font-size:clamp(1.9rem,4.4vw,3.2rem)}
+h3{font-size:1.35rem}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto;padding:96px 22px}
+.eyebrow{font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
+.lead{font-size:1.12rem;color:var(--muted);max-width:56ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid var(--leaf-d);background:var(--leaf-d);color:var(--cream);font:700 1rem Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--leaf);border-color:var(--leaf)}
+.btn.ghost{background:none;color:var(--leaf-d)}
+.btn.ghost:hover{background:var(--leaf-l)}
+.notice{background:var(--blush);color:var(--rose);text-align:center;font-size:.9rem;font-weight:600;padding:8px 16px}
+
+/* Üst */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;max-width:1180px;margin:auto;padding:18px 22px}
+.logo{display:flex;align-items:center;gap:10px;font:600 1.45rem Fraunces,Georgia,serif;text-decoration:none;color:var(--leaf-d)}
+.logo svg{width:34px;height:34px;flex:none}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600}
+.top nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--pink)}
+
+.hero{display:grid;gap:40px;align-items:center;max-width:1180px;margin:auto;padding:28px 22px 80px}
+.hero>*{min-width:0}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--muted);font-weight:600;font-size:.95rem}
+.hero li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pink);margin-right:8px}
+.arch{aspect-ratio:4/5;max-height:640px;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--leaf-l);justify-self:center;width:min(100%,500px)}
+@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;padding-top:48px}}
+
+/* Katalog */
+.catalog{background:#fff;border-block:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 10px}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);font:600 .95rem Figtree,system-ui,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--leaf)}
+.chip[aria-pressed=true]{background:var(--leaf-d);border-color:var(--leaf-d);color:var(--cream)}
+.count{color:var(--muted);font-size:.95rem;margin-bottom:26px}
+.grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.card{display:flex;flex-direction:column;background:var(--cream);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.card[hidden]{display:none}
+.card figure{aspect-ratio:4/5;overflow:hidden;background:var(--leaf-l)}
+.card img{transition:transform .6s}
+.card:hover img{transform:scale(1.04)}
+.card .body{display:flex;flex-direction:column;gap:10px;flex:1;padding:20px 20px 22px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.78rem;font-weight:700;color:var(--leaf-d);background:var(--leaf-l);padding:3px 10px;border-radius:999px}
+.card p{color:var(--muted);font-size:.97rem}
+.colors{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.88rem;color:var(--muted)}
+.colors i{width:14px;height:14px;border-radius:50%;border:1px solid #0002}
+.buy{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:8px}
+.price{font:600 1.45rem Fraunces,Georgia,serif;white-space:nowrap}
+.buy .btn{min-height:44px;padding:10px 18px}
+
+/* Teslimat */
+.delivery{background:var(--leaf-d);color:var(--cream)}
+.delivery .eyebrow{color:var(--pink)}
+.delivery .lead{color:#cfdccf}
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:44px}
+.steps article{border:1px solid #ffffff2e;border-radius:20px;padding:26px}
+.steps h3{color:var(--pink);margin-bottom:10px;font-size:1.25rem}
+.steps p,.steps li{color:#dfe8df}
+.steps ul{padding-left:18px}
+.delivery :focus-visible{outline-color:var(--pink)}
+
+/* Hakkımızda + bakım */
+.about{display:grid;gap:48px;align-items:center}
+.about>*{min-width:0}
+.about figure{max-width:440px;width:100%;justify-self:center}
+.about figure img{aspect-ratio:5/7;border-radius:24px}
+.about figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.care{list-style:none;padding:0;margin-top:30px;display:grid;gap:14px}
+.care li{background:#fff;border:1px solid var(--line);border-left:5px solid var(--pink);border-radius:14px;padding:16px 18px}
+.care b{display:block;color:var(--leaf-d)}
+@media(min-width:900px){.about{grid-template-columns:.8fr 1.2fr}}
+
+/* Saatler ve SSS */
+.info{display:grid;gap:56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border-top:1px solid var(--line)}
+.info>*{min-width:0}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:700;color:var(--leaf-d)}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.status.open::before{background:#3c9a55}
+table{width:100%;border-collapse:collapse;margin-top:22px}
+td{padding:11px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right}
+tr.today td{font-weight:700;color:var(--rose)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line);margin-top:22px}
+summary{display:flex;justify-content:space-between;gap:16px;padding:18px 2px;cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--rose);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 2px 20px;color:var(--muted)}
+
+footer{background:var(--blush)}
+.foot{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));padding-block:72px}
+.foot>*{min-width:0}
+address{font-style:normal;font-size:1.1rem;margin:16px 0 22px}
+.foot .actions{display:flex;flex-wrap:wrap;gap:10px}
+.fine{grid-column:1/-1;font-size:.88rem;color:var(--muted);border-top:1px solid #a2385a33;padding-top:22px}
+
+/* Sipariş penceresi */
+dialog{width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:0;border:0;border-radius:24px;background:var(--cream);color:var(--ink);box-shadow:0 30px 80px #0005}
+dialog::backdrop{background:#1f3f2b99}
+.dlg{padding:26px clamp(18px,4vw,32px) 28px}
+.dlg-head{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.dlg-head h2{font-size:clamp(1.4rem,5vw,1.9rem)}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink)}
+.picked{display:flex;gap:14px;align-items:center;margin:16px 0 6px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.picked img{width:64px;height:76px;border-radius:10px;flex:none}
+.field{margin-top:18px}
+.field>label,.field legend{display:block;font-weight:700;margin-bottom:6px}
+.field small{font-weight:400;color:var(--muted)}
+fieldset{border:0;padding:0;min-width:0}
+input[type=text],textarea,select{width:100%;padding:12px 14px;border:1.5px solid #b9c7b6;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+textarea{resize:vertical;min-height:84px}
+[aria-invalid=true]{border-color:#b3261e}
+.two{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.areas{display:grid;gap:8px}
+.areas label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-weight:600}
+.areas input{accent-color:var(--leaf-d);margin-top:5px;width:18px;height:18px;flex:none}
+.areas label:has(input:checked){border-color:var(--leaf-d);background:var(--leaf-l)}
+.areas span small{display:block}
+.counter{display:block;text-align:right;font-size:.85rem;color:var(--muted);margin-top:4px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:22px;padding-top:16px;border-top:2px dashed var(--pink);font-weight:700}
+.total b{font:600 1.7rem Fraunces,Georgia,serif;white-space:nowrap}
+.err{margin-top:14px;border-left:4px solid #b3261e;padding:8px 12px;color:#b3261e;font-weight:600;background:#fff}
+.err:empty{display:none}
+.dlg .btn{width:100%;margin-top:14px}
+.small{font-size:.88rem;color:var(--muted);margin-top:10px}
+
+@media(max-width:600px){.wrap{padding-block:72px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- YENİ MÜŞTERİ: isim, adres, fotoğraflar; script içindeki PHONE, HOURS, WINDOWS, AREAS ve BOUQUETS değerlerini değiştir. Fotoğraflar: Unsplash. -->
+<p class="notice">Bu bir örnek sitedir: işletme adı, fiyatlar, adres ve telefon gerçek değildir.</p>
+
+<header class="top">
+  <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#fff" stroke="#2d5a3d" stroke-width="1.5"><ellipse cx="20" cy="9" rx="5" ry="8"/><ellipse cx="20" cy="31" rx="5" ry="8"/><ellipse cx="9" cy="20" rx="8" ry="5"/><ellipse cx="31" cy="20" rx="8" ry="5"/></g><circle cx="20" cy="20" r="6" fill="#f4b6c6" stroke="#a2385a" stroke-width="1.5"/></svg>Papatya Çiçek</a>
+  <nav aria-label="Menü"><a href="#buketler">Buketler</a><a href="#teslimat">Teslimat</a><a href="#bakim">Bakım</a><a href="#saatler">Saatler</a><a href="#iletisim">İletişim</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Beşiktaş · Çiçekçi</p>
+    <h1>Taze buket, <em>aynı gün</em> kapıda.</h1>
+    <p class="lead">Papatya Çiçek her sabah gelen çiçeklerle buket ve aranjman hazırlar. Özel gününü seç, buketini beğen, teslimat saatini belirle; siparişin WhatsApp'tan bize ulaşsın.</p>
+    <div class="actions">
+      <a class="btn" href="#buketler">Buketleri gör</a>
+      <a class="btn ghost" id="wa-top" href="#">WhatsApp'tan yaz</a>
+    </div>
+    <ul><li>Beşiktaş içi ücretsiz teslimat</li><li>2 saatlik teslimat aralıkları</li><li>El yazısı kart notu</li></ul>
+  </div>
+  <div class="arch"><img src="https://images.unsplash.com/photo-1523693916903-027d144a2b7d?auto=format&fit=crop&w=800&q=75" alt="Krem kâğıda sarılı pembe güller, beyaz papatyalar ve turuncu küçük çiçeklerden buket"></div>
+</section>
+
+<section class="catalog" id="buketler">
+  <div class="wrap">
+    <p class="eyebrow">Katalog</p>
+    <h2>Hangi gün için?</h2>
+    <p class="lead">Özel güne göre süz. Çiçekler mevsime göre benzer renk ve boyda başkasıyla değişebilir; değişiklik olursa önce sana sorarız.</p>
+    <div class="filters" id="filters" role="group" aria-label="Özel güne göre süz"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="delivery" id="teslimat">
+  <div class="wrap">
+    <p class="eyebrow">Teslimat</p>
+    <h2>Ne zaman, nereye?</h2>
+    <p class="lead">Siparişi verirken gün ve 2 saatlik bir aralık seçersin. Kurye o aralıkta kapıda olur.</p>
+    <div class="steps">
+      <article><h3>Aynı gün</h3><p>Teslimat aralığının başlangıcından en az 2 saat önce verilen siparişler aynı gün çıkar. Pazartesi - Cumartesi 10:00 - 20:00, Pazar 12:00 - 18:00.</p></article>
+      <article><h3>Bölge ve ücret</h3><ul><li>Beşiktaş içi: ücretsiz</li><li>Şişli, Sarıyer, Kağıthane, Üsküdar: 150 TL</li><li>Diğer semtler: WhatsApp'tan sor</li></ul></article>
+      <article><h3>Kart notu</h3><p>Notunu el yazısıyla karta yazıp buketin üstüne iliştiririz. İsim yazmazsan kart imzasız gider.</p></article>
+      <article><h3>Alıcı yoksa</h3><p>Kurye adreste kimseyi bulamazsa sana WhatsApp'tan yazar. Senin onayınla komşuya, görevliye bırakır ya da aynı gün yeniden dener.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap about" id="bakim">
+  <figure>
+    <img loading="lazy" src="https://images.unsplash.com/photo-1762969217496-32d784e7e557?auto=format&fit=crop&w=800&q=75" alt="Toprak bir vazoda papatya, peygamber çiçeği ve kırmızı kır çiçekleri; yağlı boya tablo">
+    <figcaption>Vazoda kır çiçekleri, yağlı boya tablo.</figcaption>
+  </figure>
+  <div>
+    <p class="eyebrow">Papatya Çiçek</p>
+    <h2>Çiçeğin uzun yaşasın.</h2>
+    <p class="lead">Beşiktaş'ta küçük bir dükkânız. Buketleri sipariş gelince hazırlarız; vitrinde bekleyen hazır buket göndermeyiz. Eve geldiğinde şunlar çiçeğin ömrünü uzatır:</p>
+    <ul class="care">
+      <li><b>Sapları çapraz kes</b>Vazoya koymadan önce saplardan 2 cm, keskin bir bıçakla çapraz kes.</li>
+      <li><b>Suyu iki günde bir değiştir</b>Vazoyu çalkala, temiz ve ılık su koy. Suyun içinde yaprak kalmasın.</li>
+      <li><b>Güneşten ve meyveden uzak tut</b>Doğrudan güneş, kalorifer ve meyve tabağının yanı çiçeği çabuk soldurur.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap info" id="saatler">
+  <div>
+    <h2>Saatler</h2>
+    <p class="status" id="status">Pazartesi - Cumartesi 09:00 - 20:00</p>
+    <table><tbody id="hours"></tbody></table>
+  </div>
+  <div>
+    <h2>Sık sorulanlar</h2>
+    <details><summary>Sipariş ne zaman kesinleşir?</summary><p>WhatsApp mesajın bize ulaşınca uygunluğu kontrol edip onay yazarız. Ödeme bilgisi de bu mesajla gelir; onay gelmeden sipariş kesinleşmiş sayılmaz.</p></details>
+    <details><summary>Fotoğraftaki buketin aynısı mı gelir?</summary><p>Renk, boy ve tarz aynı olur. Günün çiçeğine göre bazı çiçekler benzerleriyle değişebilir; büyük bir değişiklik olacaksa önce sana sorarız.</p></details>
+    <details><summary>Siparişi değiştirebilir veya iptal edebilir miyim?</summary><p>Teslimattan en az 3 saat önce yazarsan gün, saat ve adresi değiştirebiliriz. Hazırlanmaya başlanmış buket iptal edilemez.</p></details>
+    <details><summary>Dükkândan gelip alabilir miyim?</summary><p>Evet. Siparişi WhatsApp'tan yazarken "dükkândan alacağım" demen yeterli; hazır olunca haber veririz.</p></details>
+    <details><summary>Nasıl ödeme yapıyorum?</summary><p>Sipariş onayıyla birlikte havale/EFT bilgisi gönderilir. Dükkândan alırken nakit veya kartla ödeyebilirsin.</p></details>
+  </div>
+</section>
+</main>
+
+<footer id="iletisim">
+  <div class="wrap foot">
+    <div>
+      <h2>Beşiktaş'tayız.</h2>
+      <address>Örnek Mahallesi, Lale Sokak No: 7<br>Beşiktaş, İstanbul</address>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Be%C5%9Fikta%C5%9F+%C4%B0stanbul" target="_blank" rel="noopener">Yol tarifi</a>
+        <a class="btn ghost" id="call" href="#">Ara</a>
+      </div>
+    </div>
+    <div>
+      <h2>Yazışalım.</h2>
+      <p class="lead">Katalogda olmayan bir şey mi istiyorsun? Renk ve bütçeni yaz, sana özel hazırlayalım.</p>
+      <div class="actions" style="margin-top:22px"><a class="btn" id="wa-foot" href="#">WhatsApp'tan yaz</a></div>
+    </div>
+    <p class="fine">Bu bir örnek sitedir: işletme adı, fiyatlar, adres ve telefon gerçek değildir. Fotoğraflar temsilidir (Unsplash).</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form class="dlg" id="order" novalidate>
+    <div class="dlg-head">
+      <h2 id="dlg-title">Sipariş</h2>
+      <button class="x" type="button" id="close" aria-label="Kapat">×</button>
+    </div>
+    <div class="picked"><img id="p-img" alt=""><div><b id="p-name"></b><br><span id="p-price"></span></div></div>
+
+    <div class="two">
+      <div class="field"><label for="name">Adın soyadın</label><input type="text" id="name" autocomplete="name" maxlength="60"></div>
+      <div class="field"><label for="recipient">Alıcının adı <small>(isteğe bağlı)</small></label><input type="text" id="recipient" maxlength="60"></div>
+    </div>
+    <fieldset class="field"><legend>Teslimat bölgesi</legend><div class="areas" id="areas"></div></fieldset>
+    <div class="field"><label for="address">Teslimat adresi</label><textarea id="address" autocomplete="street-address" maxlength="300" placeholder="Mahalle, sokak, bina ve daire no"></textarea></div>
+    <div class="two">
+      <div class="field"><label for="day">Teslimat günü</label><select id="day"></select></div>
+      <div class="field"><label for="win">Saat aralığı</label><select id="win"></select></div>
+    </div>
+    <div class="field"><label for="note">Kart notu <small>(isteğe bağlı)</small></label><textarea id="note" maxlength="200" aria-describedby="note-count"></textarea><span class="counter" id="note-count">0/200</span></div>
+
+    <p class="total">Toplam <b id="total"></b></p>
+    <p class="small" id="total-detail"></p>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">WhatsApp'tan gönder</button>
+    <p class="small">Sipariş, biz onay yazınca kesinleşir.</p>
+  </form>
+</dialog>
+
+<script>
+const PHONE = "905000000000"; // ülke koduyla, boşluksuz
+const LEAD = 120; // aynı gün teslimat için aralık başlangıcından en az kaç dakika önce
+// Pazar'dan başlar. Dükkân saatleri [açılış, kapanış] dakika
+const HOURS = [[660,1080],[540,1200],[540,1200],[540,1200],[540,1200],[540,1200],[540,1200]];
+// Teslimat aralıkları, gün (0 = Pazar) için
+const WINDOWS = wd => wd === 0 ? [[720,840],[840,960],[960,1080]] : [[600,720],[720,840],[840,960],[960,1080],[1080,1200]];
+const AREAS = [["Beşiktaş", 0, "Ücretsiz"], ["Şişli, Sarıyer, Kağıthane, Üsküdar", 150, "+150 TL"]];
+const OCCASIONS = {sevgili: "Sevgiliye", dogum: "Doğum günü", gecmis: "Geçmiş olsun", tebrik: "Tebrik", tesekkur: "Teşekkür"};
+// renkler: [ad, renk kodu]
+const BOUQUETS = [
+  {name: "Papatya Buketi", price: 1100, img: "1523693916903-027d144a2b7d", tags: ["dogum","sevgili","gecmis"],
+   desc: "Pembe güller, beyaz papatyalar ve turuncu kır çiçekleri, krem kâğıt sargıda. Dükkânın adını taşıyan buket.",
+   colors: [["pembe","#f08aa6"],["beyaz","#ffffff"],["turuncu","#f0a14a"]],
+   alt: "Krem kâğıda sarılı pembe güller, beyaz papatyalar ve turuncu küçük çiçeklerden buket"},
+  {name: "Pembe Bahçe Gülü", price: 1250, img: "1582794543139-8ac9cb0f7b11", tags: ["sevgili","dogum"],
+   desc: "Katmer katmer açan açık pembe bahçe gülleri ve yeşil yapraklar. Sade ve romantik.",
+   colors: [["açık pembe","#f2b3c0"],["yeşil","#4f7f52"]],
+   alt: "Açık pembe katmerli bahçe güllerinden buket, beyaz zemin önünde"},
+  {name: "Okaliptüslü Bahçe", price: 1450, img: "1487530811176-3780de880c2d", tags: ["dogum","tebrik"],
+   desc: "Beyaz ve şeftali güller, mor limonyum, pembe hiperikum dalları ve okaliptüs. Büyük, dolgun bir buket.",
+   colors: [["beyaz","#ffffff"],["şeftali","#f2b48c"],["mor","#8a5a9e"],["okaliptüs yeşili","#8fae9a"]],
+   alt: "Beyaz ve şeftali güller, mor çiçekler, pembe tohum dalları ve okaliptüs yapraklarından büyük karışık buket"},
+  {name: "Şeftali Vazo", price: 1350, img: "1572454591674-2739f30d8c40", tags: ["tebrik","tesekkur"],
+   desc: "Şeftali bahçe gülleri, mercan karanfil, mum çiçeği ve koyu yapraklar. Cam vazoyla gelir, ofise ve yeni eve uygun.",
+   colors: [["şeftali","#f6b892"],["mercan","#ef6a5b"],["koyu yeşil","#2f4a35"]],
+   alt: "Cam vazoda şeftali rengi güller, mercan karanfiller ve küçük pembe çiçeklerden aranjman"},
+  {name: "Mercan Gül ve Cipso", price: 950, img: "1589095181425-c038b3871b6a", tags: ["sevgili","tesekkur"],
+   desc: "Mercan ve pembe mini güller, beyaz cipso, geniş yeşil yaprak sargı. Küçük ama dikkat çekici.",
+   colors: [["mercan","#ef5a4f"],["pembe","#f29aa8"],["beyaz","#ffffff"]],
+   alt: "Bir elin diğerine uzattığı, mercan renkli mini güller ve beyaz cipsodan küçük buket"},
+  {name: "Pembe Lale Kavanoz", price: 750, img: "1561181286-d3fee7d55364", tags: ["gecmis","tesekkur"],
+   desc: "Beyaz kenarlı katmerli pembe laleler, kurdeleli cam kavanozda. Lale mevsiminde (kış ve bahar) hazırlanır.",
+   colors: [["fuşya","#d6336c"],["beyaz","#ffffff"],["yaprak yeşili","#6fa06b"]],
+   alt: "Kurdeleli cam kavanozda beyaz kenarlı pembe katmerli laleler"}
+];
+const DAY = 864e5;
+const DAYS = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const $ = id => document.getElementById(id);
+const clock = m => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
+const tl = n => new Intl.NumberFormat("tr-TR").format(n) + " TL";
+const photo = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=75`;
+
+// İstanbul'daki gün (UTC gece yarısı ms) ve dakika; cihazın saat diliminden bağımsız
+function istanbul(at = new Date()) {
+  const p = {};
+  new Intl.DateTimeFormat("en-GB", {timeZone: "Europe/Istanbul", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23"})
+    .formatToParts(at).forEach(x => p[x.type] = +x.value);
+  return {day: Date.UTC(p.year, p.month - 1, p.day), min: p.hour * 60 + p.minute};
+}
+const weekday = day => new Date(day).getUTCDay();
+// O gün için hâlâ seçilebilen aralıklar: geçmiş günler boş, bugün en az LEAD dakika sonrası
+const openWindows = (day, now) => day < now.day ? [] : WINDOWS(weekday(day)).filter(w => day > now.day || w[0] >= now.min + LEAD);
+const deliveryDays = now => [...Array(8).keys()].map(i => now.day + i * DAY).filter(d => openWindows(d, now).length).slice(0, 7);
+// Eksik veya geçersiz alan varsa [alan id, mesaj] döner
+function problem(v, now) {
+  if (!v.name.trim()) return ["name", "Adını yaz."];
+  if (v.address.trim().length < 10) return ["address", "Teslimat adresini mahalle, sokak ve numarasıyla yaz."];
+  if (!v.day) return ["day", "Teslimat günü seç."];
+  if (!v.win) return ["win", "Saat aralığı seç."];
+  if (!openWindows(+v.day, now).some(w => w[0] === +v.win)) return ["win", "Bu teslimat saati artık uygun değil, başka bir saat seç."];
+  return null;
+}
+{ // küçük öz-kontrol
+  const t = istanbul(new Date("2026-12-16T21:30:00Z")); // İstanbul'da 17 Aralık 00:30
+  const wed = Date.UTC(2026, 11, 16), sun = Date.UTC(2026, 11, 20);
+  const ok = {name: "A", address: "Lale Sokak No 7, Beşiktaş", day: String(wed), win: "840"};
+  console.assert(t.day === Date.UTC(2026, 11, 17) && t.min === 30, "İstanbul saati bozuk");
+  console.assert(openWindows(wed, {day: wed, min: 600}).map(w => w[0]).join() === "720,840,960,1080" && openWindows(wed, {day: wed + DAY, min: 0}).length === 0 && WINDOWS(weekday(sun)).length === 3, "teslimat aralıkları bozuk");
+  console.assert(problem(ok, {day: wed, min: 600}) === null && problem(ok, {day: wed, min: 721})[0] === "win" && problem({...ok, name: " "}, {day: wed, min: 0})[0] === "name", "doğrulama bozuk");
+}
+
+const dayLabel = (d, now) => (d === now.day ? "Bugün, " : d === now.day + DAY ? "Yarın, " : "") + new Date(d).toLocaleDateString("tr-TR", {timeZone: "UTC", day: "numeric", month: "long", weekday: "long"});
+const wa = text => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text);
+
+// Durum ve saat tablosu
+const now0 = istanbul(), today = HOURS[weekday(now0.day)];
+const isOpen = now0.min >= today[0] && now0.min < today[1];
+$("status").textContent = isOpen ? "Şu an açık, kapanış " + clock(today[1]) : "Şu an kapalı";
+$("status").classList.toggle("open", isOpen);
+$("hours").innerHTML = [1,2,3,4,5,6,0].map(d => `<tr${d === weekday(now0.day) ? ' class="today"' : ""}><td>${DAYS[d]}</td><td>${HOURS[d].map(clock).join(" - ")}</td></tr>`).join("");
+$("wa-top").href = $("wa-foot").href = wa("Merhaba, çiçek siparişi hakkında bilgi almak istiyorum.");
+$("call").href = "tel:+" + PHONE;
+
+// Katalog
+$("grid").innerHTML = BOUQUETS.map((b, i) => `<article class="card" data-tags="${b.tags.join(" ")}">
+  <figure><img loading="lazy" src="${photo(b.img)}" alt="${b.alt}"></figure>
+  <div class="body">
+    <div class="tags">${b.tags.map(t => `<span>${OCCASIONS[t]}</span>`).join("")}</div>
+    <h3>${b.name}</h3>
+    <p>${b.desc}</p>
+    <p class="colors">${b.colors.map(c => `<i style="background:${c[1]}" aria-hidden="true"></i>${c[0]}`).join(", ")}</p>
+    <div class="buy"><span class="price">${tl(b.price)}</span><button class="btn" type="button" data-i="${i}" aria-label="${b.name} sipariş ver">Sipariş ver</button></div>
+  </div></article>`).join("");
+$("filters").innerHTML = [["hepsi", "Hepsi"], ...Object.entries(OCCASIONS)].map(([k, v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === "hepsi"}">${v}</button>`).join("");
+const cards = [...document.querySelectorAll(".card")];
+function filter(k) {
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === k));
+  cards.forEach(c => c.hidden = k !== "hepsi" && !c.dataset.tags.split(" ").includes(k));
+  $("count").textContent = cards.filter(c => !c.hidden).length + " buket gösteriliyor";
+}
+$("filters").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) filter(c.dataset.k); });
+filter("hepsi");
+
+// Sipariş penceresi
+const dlg = $("dlg"), form = $("order");
+const fields = ["name", "recipient", "address", "day", "win", "note"];
+$("areas").innerHTML = AREAS.map((a, i) => `<label><input type="radio" name="area" value="${i}"${i ? "" : " checked"}><span>${a[0]}<small>${a[2]}</small></span></label>`).join("");
+let current = null, opener = null;
+const area = () => AREAS[+form.querySelector("input[name=area]:checked").value];
+function fillDays() {
+  const now = istanbul(), old = $("day").value;
+  $("day").innerHTML = deliveryDays(now).map(d => `<option value="${d}">${dayLabel(d, now)}</option>`).join("");
+  if ([...$("day").options].some(o => o.value === old)) $("day").value = old;
+  fillWindows();
+}
+function fillWindows() {
+  const old = $("win").value;
+  $("win").innerHTML = openWindows(+$("day").value, istanbul()).map(w => `<option value="${w[0]}">${clock(w[0])} - ${clock(w[1])}</option>`).join("");
+  if ([...$("win").options].some(o => o.value === old)) $("win").value = old;
+}
+function renderTotal() {
+  const fee = area()[1];
+  $("total").textContent = tl(current.price + fee);
+  $("total-detail").textContent = `Buket ${tl(current.price)} + teslimat ${fee ? tl(fee) : "ücretsiz"}`;
+}
+$("grid").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-i]");
+  if (!btn) return;
+  current = BOUQUETS[btn.dataset.i]; opener = btn;
+  $("dlg-title").textContent = "Sipariş: " + current.name;
+  $("p-img").src = photo(current.img);
+  $("p-name").textContent = current.name;
+  $("p-price").textContent = tl(current.price);
+  $("err").textContent = "";
+  fields.forEach(f => $(f).removeAttribute("aria-invalid"));
+  fillDays(); renderTotal();
+  dlg.showModal();
+});
+dlg.addEventListener("close", () => opener && opener.focus());
+$("close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); }); // arka plana tıklayınca kapan
+$("day").addEventListener("change", fillWindows);
+form.addEventListener("change", e => { if (e.target.name === "area") renderTotal(); });
+$("note").addEventListener("input", () => $("note-count").textContent = $("note").value.length + "/200");
+form.addEventListener("input", e => { if (e.target.getAttribute("aria-invalid")) { e.target.removeAttribute("aria-invalid"); $("err").textContent = ""; } });
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const v = Object.fromEntries(fields.map(f => [f, $(f).value]));
+  const now = istanbul();
+  const bad = problem(v, now);
+  fields.forEach(f => $(f).removeAttribute("aria-invalid"));
+  if (bad) {
+    if (bad[0] === "win") { fillDays(); } // saat geçtiyse listeyi tazele
+    $(bad[0]).setAttribute("aria-invalid", "true");
+    $("err").textContent = bad[1];
+    $(bad[0]).focus();
+    return;
+  }
+  const w = WINDOWS(weekday(+v.day)).find(x => x[0] === +v.win), a = area();
+  const lines = [
+    "Merhaba, çiçek siparişi vermek istiyorum.",
+    `Buket: ${current.name} (${tl(current.price)})`,
+    `Ad: ${v.name.trim()}`,
+    v.recipient.trim() && `Alıcı: ${v.recipient.trim()}`,
+    `Bölge: ${a[0]} (teslimat ${a[1] ? tl(a[1]) : "ücretsiz"})`,
+    `Adres: ${v.address.trim()}`,
+    `Teslimat: ${dayLabel(+v.day, now)}, ${clock(w[0])} - ${clock(w[1])}`,
+    v.note.trim() && `Kart notu: ${v.note.trim()}`,
+    `Toplam: ${tl(current.price + a[1])}`
+  ].filter(Boolean);
+  window.open(wa(lines.join("\n")), "_blank", "noopener");
+});
+</script>
+</body>
+</html>

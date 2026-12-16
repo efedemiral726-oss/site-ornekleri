@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demir Spor Salonu, Ataşehir (örnek site)</title>
+<meta name="description" content="Demir Spor Salonu: haftalık ders programı, üyelik paketleri ve WhatsApp ile ücretsiz deneme dersi. Ataşehir, İstanbul.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;--bg2:#141414;--bg3:#1d1d1d;--line:#2c2c2c;
+  --ink:#f5f5f0;--mute:#a8a8a0;--volt:#ffd60a;--red:#ff4433;
+  --pad:clamp(18px,4vw,56px);--max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 17px/1.6 Barlow,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;overflow-wrap:break-word}
+h2{font-size:clamp(2.4rem,7vw,5.2rem);font-style:italic}
+h2 em{font-style:italic;color:var(--volt)}
+:focus-visible{outline:3px solid var(--volt);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:clamp(72px,10vw,140px) 0}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 .82rem/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--volt);margin-bottom:18px}
+.kicker::before{content:"";width:28px;height:3px;background:currentColor}
+.lead{color:var(--mute);max-width:58ch;margin-top:18px;font-size:1.08rem}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--volt);color:#000;padding:10px 16px;font-weight:600}
+.skip:focus{top:12px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:2px solid var(--volt);background:var(--volt);color:#000;font:800 1.05rem/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .2s;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.btn:hover{background:transparent;color:var(--volt)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#000}
+.btn:focus-visible{clip-path:none}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(10,10,10,.94);border-color:var(--line);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.45rem/1 "Barlow Condensed",sans-serif;text-transform:uppercase;font-style:italic;white-space:nowrap}
+.logo b{display:grid;place-items:center;width:34px;height:34px;background:var(--volt);color:#000;font-style:normal;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}
+.top nav ul{display:flex;gap:26px;list-style:none}
+.top nav a{font-weight:600;font-size:.95rem;text-decoration:none;letter-spacing:.04em;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--volt)}
+.top .btn{min-height:42px;padding:0 18px;font-size:.95rem}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:currentColor;margin:auto;position:relative;transition:transform .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:960px){
+  .menu-btn{display:block}
+  .top .wrap>.btn{display:none}
+  .top nav{position:fixed;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  .top nav.open{display:block}
+  .top nav ul{flex-direction:column;gap:0;padding:8px var(--pad) 20px}
+  .top nav a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:1.1rem}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.6) 48%,rgba(10,10,10,.1) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 35%)}
+.hero .wrap{width:100%;padding-top:120px;padding-bottom:clamp(40px,7vw,90px)}
+.hero h1{font-size:clamp(3.1rem,12.5vw,10.5rem);font-style:italic;max-width:11ch}
+.hero h1 span{display:block}
+.hero h1 .v{color:var(--volt)}
+.hero p{max-width:44ch;margin:22px 0 32px;font-size:clamp(1.05rem,1.6vw,1.25rem);color:#dcdcd4}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,6vw,72px);border-top:1px solid rgba(255,255,255,.18)}
+.facts div{padding:18px 18px 0 0}
+.facts dt{font:800 clamp(1.5rem,3vw,2.3rem)/1 "Barlow Condensed",sans-serif;font-style:italic;color:var(--volt)}
+.facts dd{color:var(--mute);font-size:.92rem;margin-top:6px}
+@media(max-width:700px){.facts{grid-template-columns:1fr 1fr}.facts div{padding-bottom:8px}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.2s}.rise.d3{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+/* ticker */
+.band{background:var(--volt);color:#000;overflow:hidden;border-block:2px solid #000}
+.band ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;list-style:none;padding:16px var(--pad);font:800 clamp(1.1rem,2.2vw,1.5rem)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;font-style:italic}
+.band li{display:flex;align-items:center;gap:34px}
+.band li+li::before{content:"";width:9px;height:9px;background:#000;transform:rotate(45deg)}
+
+/* areas */
+.areas{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,72px);align-items:start;margin-top:56px}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stack figure{position:relative;overflow:hidden;background:var(--bg3)}
+.stack figure:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.stack figure:not(:first-child){aspect-ratio:4/5}
+.stack img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.stack figure:hover img{transform:scale(1.04)}
+.stack figcaption{position:absolute;left:0;bottom:0;background:#000;color:var(--ink);font:600 .8rem/1 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 12px}
+.list{list-style:none;counter-reset:n}
+.list li{counter-increment:n;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.list li:first-child{border-top:1px solid var(--line)}
+.list li::before{content:"0" counter(n);grid-row:span 2;font:800 1.5rem/1 "Barlow Condensed",sans-serif;font-style:italic;color:var(--volt)}
+.list h3{font-size:1.7rem}
+.list p{color:var(--mute);font-size:.98rem}
+@media(max-width:860px){.areas{grid-template-columns:1fr}}
+
+/* schedule */
+.sched{background:var(--bg2)}
+.sched-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:.9rem}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;display:inline-block}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:40px 0 0}
+.tab{min-height:64px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:800 1.15rem/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background .2s,color .2s,border-color .2s}
+.tab small{font:500 .72rem/1 Barlow,sans-serif;letter-spacing:.08em;color:var(--mute)}
+.tab:hover{border-color:var(--volt)}
+.tab[aria-selected="true"]{background:var(--volt);color:#000;border-color:var(--volt)}
+.tab[aria-selected="true"] small{color:#000}
+.tab .full{display:none}
+@media(min-width:760px){.tab .full{display:inline}.tab .short{display:none}}
+.panel{border:1px solid var(--line);border-top:3px solid var(--volt);background:var(--bg);margin-top:6px}
+.panel:focus-visible{outline-offset:-3px}
+.row{display:grid;grid-template-columns:120px 1fr auto;gap:6px 22px;align-items:center;padding:18px clamp(16px,2.5vw,28px);border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row time{font:800 1.5rem/1 "Barlow Condensed",sans-serif;font-style:italic}
+.row time small{display:block;font:500 .8rem/1.4 Barlow,sans-serif;font-style:normal;color:var(--mute)}
+.row h3{font-size:1.45rem;display:flex;align-items:center;gap:10px}
+.row h3 i{width:10px;height:10px;flex:none}
+.row p{color:var(--mute);font-size:.93rem}
+.lvl{font:600 .78rem/1 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:8px 10px;white-space:nowrap}
+.k-guc{background:var(--volt)}.k-kardiyo{background:var(--red)}.k-denge{background:#7ad3ff}.k-dovus{background:#fff}
+@media(max-width:600px){.row{grid-template-columns:1fr auto}.row time{grid-column:1/-1;display:flex;align-items:baseline;gap:10px}.row time small{display:inline}}
+.note{color:var(--mute);font-size:.9rem;margin-top:18px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--bg2);padding:clamp(24px,3vw,36px)}
+.plan.hot{border:2px solid var(--volt);background:linear-gradient(180deg,#1c1a0c,var(--bg2) 60%)}
+.tag{position:absolute;top:-14px;left:24px;background:var(--volt);color:#000;font:800 .85rem/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px}
+.plan h3{font-size:2.1rem;font-style:italic}
+.plan .for{color:var(--mute);font-size:.95rem;margin-top:6px;min-height:3em}
+.price{display:flex;align-items:baseline;gap:6px;margin:22px 0 4px;font:800 clamp(2.6rem,4.4vw,3.6rem)/1 "Barlow Condensed",sans-serif}
+.price span{font:500 1rem/1 Barlow,sans-serif;color:var(--mute)}
+.alt{color:var(--mute);font-size:.88rem}
+.plan ul{list-style:none;margin:22px 0 28px;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;font-size:.97rem}
+.plan li::before{content:"";flex:none;width:14px;height:8px;margin-top:7px;border-left:3px solid var(--volt);border-bottom:3px solid var(--volt);transform:rotate(-45deg)}
+.plan .btn{width:100%}
+@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:520px}}
+
+.compare{margin-top:72px}
+.compare h3{font-size:clamp(1.7rem,3.5vw,2.4rem);font-style:italic;margin-bottom:20px}
+.tbl{border:1px solid var(--line);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.97rem}
+caption{text-align:left}
+th,td{padding:15px clamp(10px,2vw,22px);border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+tr:last-child>*{border-bottom:0}
+thead th{font:800 1.2rem/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;background:var(--bg2)}
+thead th.hot{color:var(--volt)}
+tbody th{text-align:left;font-weight:500;color:#dcdcd4}
+td.hot{background:rgba(255,214,10,.06)}
+.y,.n{display:inline-block}
+.y{width:16px;height:9px;border-left:3px solid var(--volt);border-bottom:3px solid var(--volt);transform:rotate(-45deg) translateY(-2px)}
+.n{width:14px;height:2px;background:#5a5a55}
+.vt{font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:560px){table{font-size:.85rem}thead th{font-size:1rem}th,td{padding:12px 6px}tbody th{padding-left:12px}}
+
+/* trial */
+.trial{position:relative;background:var(--volt);color:#000;overflow:hidden}
+.trial-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.trial h2 em{color:#000;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:6px}
+.trial .kicker{color:#000}
+.trial .lead{color:#222}
+.steps{list-style:none;margin-top:30px;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start;font-weight:500}
+.steps b{flex:none;display:grid;place-items:center;width:32px;height:32px;background:#000;color:var(--volt);font:800 1.05rem/1 "Barlow Condensed",sans-serif}
+form.card{background:#0a0a0a;color:var(--ink);padding:clamp(24px,3.5vw,40px);display:grid;gap:18px}
+form.card h3{font-size:1.9rem;font-style:italic}
+.f{display:grid;gap:7px}
+.f label,.f legend{font-weight:600;font-size:.93rem}
+.f input,.f select,.f textarea{width:100%;min-height:50px;padding:12px 14px;background:var(--bg3);color:var(--ink);border:1px solid #3a3a3a;font:inherit;font-size:1rem;border-radius:0}
+.f textarea{min-height:84px;resize:vertical}
+.f select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--volt) 50%),linear-gradient(135deg,var(--volt) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--volt);outline-offset:0;border-color:var(--volt)}
+.f [aria-invalid="true"]{border-color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{color:#ff8a80;font-size:.88rem;min-height:1.2em}
+.small{color:var(--mute);font-size:.85rem}
+@media(max-width:860px){.trial-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+
+/* hours */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:56px}
+.hours{border:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);font-size:1.05rem}
+.hours div:last-child{border-bottom:0}
+.hours dt{font-weight:600}
+.hours dd{font:800 1.35rem/1 "Barlow Condensed",sans-serif;font-style:italic;white-space:nowrap}
+.hours .today{background:var(--bg2);box-shadow:inset 4px 0 0 var(--volt)}
+.status{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:600}
+.status i{width:12px;height:12px;border-radius:50%;background:#5a5a55}
+.status.open i{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.2)}
+.status.closed i{background:var(--red)}
+.addr{font-style:normal;font-size:1.15rem;line-height:1.5}
+.ways{list-style:none;margin:22px 0 28px;display:grid;gap:12px;color:var(--mute)}
+.ways li{padding-left:22px;position:relative}
+.ways li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:3px;background:var(--volt)}
+.photo-wide{margin-top:clamp(48px,6vw,80px);aspect-ratio:21/8;overflow:hidden;background:var(--bg3)}
+.photo-wide img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.info{grid-template-columns:1fr}.photo-wide{aspect-ratio:16/9}}
+
+/* faq */
+.faq{background:var(--bg2)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 4px;font-weight:600;font-size:1.1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);font:800 1.4rem/1 "Barlow Condensed",sans-serif;color:var(--volt);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:hover{color:var(--volt)}
+details p{color:var(--mute);padding:0 4px 24px;max-width:62ch}
+@media(max-width:860px){.faq-grid{grid-template-columns:1fr}}
+
+/* footer */
+footer{padding:56px 0 40px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+.demo-note{margin-top:28px;padding:16px 18px;border:1px dashed #4a4a45;color:var(--mute);font-size:.9rem}
+.demo-note strong{color:var(--ink)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:none;width:58px;height:58px;border-radius:50%;background:#25d366;color:#05300f;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.fab svg{width:30px;height:30px}
+.fab.show{display:flex}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#ana" aria-label="Demir Spor Salonu, sayfa başı"><b aria-hidden="true">D</b>Demir Spor</a>
+    <nav id="nav" aria-label="Ana menü">
+      <ul>
+        <li><a href="#alanlar">Salon</a></li>
+        <li><a href="#program">Ders programı</a></li>
+        <li><a href="#uyelik">Üyelik</a></li>
+        <li><a href="#saatler">Saatler</a></li>
+        <li><a href="#sss">SSS</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#deneme">Ücretsiz dene</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç"><span></span></button>
+  </div>
+</header>
+
+<main id="ana">
+  <section class="hero" aria-labelledby="h1">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=75" alt="Ağırlık makineleri ve dambıllarla dolu geniş spor salonu" fetchpriority="high">
+    <div class="wrap">
+      <p class="kicker rise">Ataşehir · İstanbul</p>
+      <h1 id="h1" class="rise d1"><span>Demir</span><span class="v">Spor</span><span>Salonu</span></h1>
+      <p class="rise d2">Serbest ağırlık, grup dersleri ve eğitmen desteği tek salonda. İlk dersin bizden: gel, salonu gör, sonra karar ver.</p>
+      <div class="cta rise d3">
+        <a class="btn" href="#deneme">Ücretsiz deneme dersi</a>
+        <a class="btn ghost" href="#program">Ders programı</a>
+      </div>
+      <dl class="facts">
+        <div><dt>7 gün</dt><dd>Haftanın her günü açık</dd></div>
+        <div><dt>06:00</dt><dd>Hafta içi açılış</dd></div>
+        <div><dt>8 branş</dt><dd>Grup dersi çeşidi</dd></div>
+        <div><dt>1 ders</dt><dd>Ücretsiz deneme</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <ul><li>Kuvvet</li><li>Kondisyon</li><li>Bisiklet</li><li>Boks</li><li>Pilates</li><li>Mobilite</li></ul>
+  </div>
+
+  <section class="sec" id="alanlar" aria-labelledby="h-alan">
+    <div class="wrap">
+      <p class="kicker">Salon</p>
+      <h2 id="h-alan">Antrenman için <em>her şey</em> burada</h2>
+      <p class="lead">Kalabalık saatlerde bile istasyon beklemeden çalışabilmen için salonu bölgelere ayırdık.</p>
+      <div class="areas">
+        <div class="stack">
+          <figure><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=75" alt="Makine ve serbest ağırlık bölümü" loading="lazy"><figcaption>Ana salon</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1?auto=format&fit=crop&w=800&q=75" alt="Rafta duran plakalı halter barı" loading="lazy"><figcaption>Kuvvet alanı</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=800&q=75" alt="Sıralı dambıl rafı" loading="lazy"><figcaption>Serbest ağırlık</figcaption></figure>
+        </div>
+        <ol class="list">
+          <li><h3>Kuvvet alanı</h3><p>Squat kafesleri, platformlar, bar ve plaka seti. Ağır çalışanlar için ayrı bir köşe.</p></li>
+          <li><h3>Makine ve kardiyo</h3><p>Koşu bandı, kürek, bisiklet ve tüm kas gruplarına yönelik makineler.</p></li>
+          <li><h3>Grup dersi stüdyosu</h3><p>Programdaki tüm dersler bu stüdyoda; ses sistemi ve havalandırması ayrı.</p></li>
+          <li><h3>Soyunma ve duş</h3><p>Kilitli dolap, duş ve saç kurutma makinesi. Havlu hizmeti Pro üyelikte.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sched" id="program" aria-labelledby="h-prog">
+    <div class="wrap">
+      <div class="sched-head">
+        <div>
+          <p class="kicker">Haftalık program</p>
+          <h2 id="h-prog">Ders <em>programı</em></h2>
+        </div>
+        <div class="legend" aria-label="Ders türleri">
+          <span><i class="k-guc"></i>Kuvvet</span>
+          <span><i class="k-kardiyo"></i>Kardiyo</span>
+          <span><i class="k-denge"></i>Esneklik</span>
+          <span><i class="k-dovus"></i>Dövüş</span>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Haftanın günleri" id="tabs"></div>
+      <div id="panels"></div>
+      <p class="note">Gruplar en fazla 14 kişi. Yerini ayırtmak için resepsiyona veya WhatsApp hattına yazman yeterli.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="uyelik" aria-labelledby="h-uye">
+    <div class="wrap">
+      <p class="kicker">Üyelik</p>
+      <h2 id="h-uye">Sana uyan <em>paketi</em> seç</h2>
+      <p class="lead">Taahhüt yok, aylık ödersin. 12 ay peşin ödemede aylık fiyat düşer. Tüm paketlere ücretsiz ilk ölçüm dahildir.</p>
+
+      <div class="plans">
+        <article class="plan" aria-labelledby="p1">
+          <h3 id="p1">Temel</h3>
+          <p class="for">Salonu kendi programıyla kullanan için.</p>
+          <p class="price">1.450 TL<span>/ ay</span></p>
+          <p class="alt">12 ay peşin: aylık 1.200 TL</p>
+          <ul>
+            <li>Salon ve kardiyo alanı, her gün</li>
+            <li>Soyunma odası ve dolap</li>
+            <li>İlk ölçüm ve salon tanıtımı</li>
+          </ul>
+          <a class="btn ghost" data-wa="Merhaba, Temel üyelik paketi hakkında bilgi almak istiyorum." href="https://wa.me/905000000000">Temel'i sor</a>
+        </article>
+        <article class="plan hot" aria-labelledby="p2">
+          <span class="tag">En çok seçilen</span>
+          <h3 id="p2">Plus</h3>
+          <p class="for">Grup derslerine de katılmak isteyen için.</p>
+          <p class="price">1.950 TL<span>/ ay</span></p>
+          <p class="alt">12 ay peşin: aylık 1.650 TL</p>
+          <ul>
+            <li>Temel paketteki her şey</li>
+            <li>Sınırsız grup dersi</li>
+            <li>Aylık ölçüm ve program güncelleme</li>
+            <li>Ayda 2 misafir girişi</li>
+          </ul>
+          <a class="btn" data-wa="Merhaba, Plus üyelik paketi hakkında bilgi almak istiyorum." href="https://wa.me/905000000000">Plus'ı sor</a>
+        </article>
+        <article class="plan" aria-labelledby="p3">
+          <h3 id="p3">Pro</h3>
+          <p class="for">Birebir eğitmenle hedefe odaklanan için.</p>
+          <p class="price">2.900 TL<span>/ ay</span></p>
+          <p class="alt">12 ay peşin: aylık 2.450 TL</p>
+          <ul>
+            <li>Plus paketteki her şey</li>
+            <li>Ayda 4 birebir eğitmen seansı</li>
+            <li>Kişisel beslenme önerileri</li>
+            <li>Havlu hizmeti</li>
+          </ul>
+          <a class="btn ghost" data-wa="Merhaba, Pro üyelik paketi hakkında bilgi almak istiyorum." href="https://wa.me/905000000000">Pro'yu sor</a>
+        </article>
+      </div>
+
+      <div class="compare">
+        <h3 id="h-kar">Paketleri karşılaştır</h3>
+        <div class="tbl" role="region" aria-labelledby="h-kar" tabindex="0">
+          <table>
+            <caption class="sr">Temel, Plus ve Pro üyelik paketlerinin özellik karşılaştırması</caption>
+            <thead>
+              <tr><th scope="col"><span class="sr">Özellik</span></th><th scope="col">Temel</th><th scope="col" class="hot">Plus</th><th scope="col">Pro</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Aylık fiyat</th><td class="vt">1.450 TL</td><td class="hot vt">1.950 TL</td><td class="vt">2.900 TL</td></tr>
+              <tr><th scope="row">Salon ve kardiyo alanı</th><td><i class="y"></i><span class="sr">Var</span></td><td class="hot"><i class="y"></i><span class="sr">Var</span></td><td><i class="y"></i><span class="sr">Var</span></td></tr>
+              <tr><th scope="row">Ölçüm</th><td class="vt">İlk ay</td><td class="hot vt">Her ay</td><td class="vt">Her ay</td></tr>
+              <tr><th scope="row">Grup dersleri</th><td><i class="n"></i><span class="sr">Yok</span></td><td class="hot vt">Sınırsız</td><td class="vt">Sınırsız</td></tr>
+              <tr><th scope="row">Misafir girişi</th><td><i class="n"></i><span class="sr">Yok</span></td><td class="hot vt">Ayda 2</td><td class="vt">Ayda 4</td></tr>
+              <tr><th scope="row">Birebir eğitmen seansı</th><td><i class="n"></i><span class="sr">Yok</span></td><td class="hot"><i class="n"></i><span class="sr">Yok</span></td><td class="vt">Ayda 4</td></tr>
+              <tr><th scope="row">Beslenme önerileri</th><td><i class="n"></i><span class="sr">Yok</span></td><td class="hot"><i class="n"></i><span class="sr">Yok</span></td><td><i class="y"></i><span class="sr">Var</span></td></tr>
+              <tr><th scope="row">Havlu hizmeti</th><td><i class="n"></i><span class="sr">Yok</span></td><td class="hot"><i class="n"></i><span class="sr">Yok</span></td><td><i class="y"></i><span class="sr">Var</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec trial" id="deneme" aria-labelledby="h-den">
+    <div class="wrap trial-grid">
+      <div>
+        <p class="kicker">Ücretsiz</p>
+        <h2 id="h-den">İlk ders <em>bizden</em></h2>
+        <p class="lead">Formu doldur, WhatsApp'tan bize iletelim. Sana uygun gün ve saati birlikte belirleyelim.</p>
+        <ol class="steps">
+          <li><b>1</b>Branşını ve sana uyan zamanı seç.</li>
+          <li><b>2</b>WhatsApp açılır, hazır mesajı gönder.</li>
+          <li><b>3</b>Eşofman ve su şişeni al, gel. Gerisi bizde.</li>
+        </ol>
+      </div>
+      <form class="card" id="trial-form" novalidate>
+        <h3>Deneme dersi iste</h3>
+        <div class="f">
+          <label for="t-name">Adın soyadın</label>
+          <input id="t-name" name="name" autocomplete="name" required minlength="2" aria-describedby="t-name-err">
+          <span class="err" id="t-name-err" aria-live="polite"></span>
+        </div>
+        <div class="f">
+          <label for="t-class">Denemek istediğin ders</label>
+          <select id="t-class" name="cls"></select>
+        </div>
+        <div class="two">
+          <div class="f">
+            <label for="t-day">Gün tercihi</label>
+            <select id="t-day" name="day">
+              <option>Hafta içi</option>
+              <option>Hafta sonu</option>
+              <option>Fark etmez</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="t-time">Saat tercihi</label>
+            <select id="t-time" name="time">
+              <option>Sabah</option>
+              <option>Öğle</option>
+              <option>Akşam</option>
+              <option>Fark etmez</option>
+            </select>
+          </div>
+        </div>
+        <div class="f">
+          <label for="t-note">Not <span class="small">(isteğe bağlı)</span></label>
+          <textarea id="t-note" name="note" maxlength="300" placeholder="Örneğin: dizimde eski bir sakatlık var."></textarea>
+        </div>
+        <button class="btn" type="submit">WhatsApp ile gönder</button>
+        <p class="small">Mesaj sen gönder tuşuna basana kadar iletilmez. Bilgilerin bu sayfada saklanmaz.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="saatler" aria-labelledby="h-saat">
+    <div class="wrap">
+      <p class="kicker">Saatler ve ulaşım</p>
+      <h2 id="h-saat">Ne zaman <em>açığız?</em></h2>
+      <div class="info">
+        <div>
+          <p class="status" id="status" aria-live="polite"><i></i><span>Çalışma saatleri</span></p>
+          <dl class="hours" id="hours">
+            <div data-days="0,1,2,3,4"><dt>Pazartesi – Cuma</dt><dd>06:00 – 23:00</dd></div>
+            <div data-days="5"><dt>Cumartesi</dt><dd>08:00 – 22:00</dd></div>
+            <div data-days="6"><dt>Pazar</dt><dd>09:00 – 20:00</dd></div>
+          </dl>
+          <p class="note">Resmî tatillerde salon 10:00 – 18:00 arası açıktır, grup dersi yapılmaz.</p>
+        </div>
+        <div>
+          <address class="addr">Örnek Caddesi No: 12, Kat 1<br>Ataşehir, İstanbul</address>
+          <ul class="ways">
+            <li>Metro durağına yürüme mesafesinde</li>
+            <li>Bina otoparkı üyelere ilk 2 saat ücretsiz</li>
+            <li>Bisiklet park yeri girişte</li>
+          </ul>
+          <div class="cta">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ata%C5%9Fehir%2C%20%C4%B0stanbul" target="_blank" rel="noopener">Haritada aç</a>
+            <a class="btn ghost" href="tel:+905000000000">Ara</a>
+          </div>
+        </div>
+      </div>
+      <div class="photo-wide"><img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1920&q=75" alt="Spor salonunda farklı ağırlıklarda dambıllar" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="sec faq" id="sss" aria-labelledby="h-sss">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="kicker">SSS</p>
+        <h2 id="h-sss">Sık sorulan <em>sorular</em></h2>
+        <p class="lead">Cevabını bulamadığın bir soru mu var? WhatsApp'tan yaz, gün içinde dönelim.</p>
+      </div>
+      <div>
+        <details><summary>Deneme dersi gerçekten ücretsiz mi?</summary><p>Evet. Bir grup dersine veya eğitmen eşliğinde bir salon antrenmanına ücretsiz katılırsın. Üye olmak zorunda değilsin.</p></details>
+        <details><summary>Daha önce hiç spor yapmadım, sorun olur mu?</summary><p>Olmaz. İlk gün eğitmen salonu ve makineleri tanıtır, seviyene göre başlangıç programı hazırlar. Derslerdeki "Başlangıç" etiketi yeni başlayanlar içindir.</p></details>
+        <details><summary>Üyeliğimi dondurabilir miyim?</summary><p>12 ay peşin üyeliklerde yılda bir kez 30 güne kadar dondurma hakkın var. Aylık üyelikte istediğin ay ödemeyi durdurman yeterli.</p></details>
+        <details><summary>Grup derslerine yer ayırtmam gerekiyor mu?</summary><p>Gruplar en fazla 14 kişi olduğu için ayırtmanı öneririz. Resepsiyona veya WhatsApp hattına dersin adını ve saatini yazman yeterli.</p></details>
+        <details><summary>Yanımda ne getirmeliyim?</summary><p>Spor kıyafeti, temiz spor ayakkabısı ve su şişesi. Havlu getirmeni rica ederiz; Pro üyelikte havlu salondan verilir.</p></details>
+        <details><summary>Ödemeyi nasıl yapabilirim?</summary><p>Resepsiyonda nakit veya kartla ödeyebilirsin. 12 ay peşin ödemede indirimli aylık fiyat uygulanır.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#ana"><b aria-hidden="true">D</b>Demir Spor</a>
+      <a class="btn" data-wa="Merhaba, Demir Spor Salonu hakkında bilgi almak istiyorum." href="https://wa.me/905000000000">WhatsApp'tan yaz</a>
+    </div>
+    <p class="demo-note"><strong>Bu bir örnek sitedir.</strong> İşletme adı, fiyatlar, ders programı, adres ve telefon numarası gerçek değildir. Fotoğraflar temsilidir (Unsplash).</p>
+  </div>
+</footer>
+
+<a class="fab" id="fab" data-wa="Merhaba, Demir Spor Salonu hakkında bilgi almak istiyorum." href="https://wa.me/905000000000" aria-label="WhatsApp ile yaz">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<script>
+const WA = "905000000000";
+const waUrl = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waUrl(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+
+// Istanbul saatine göre gün (0 = Pazartesi) ve "HH:MM"
+function istanbulNow(d = new Date()) {
+  const p = {};
+  new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Istanbul", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .formatToParts(d).forEach(x => p[x.type] = x.value);
+  return { day: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(p.weekday), time: p.hour + ":" + p.minute };
+}
+const HOURS = [["06:00","23:00"],["06:00","23:00"],["06:00","23:00"],["06:00","23:00"],["06:00","23:00"],["08:00","22:00"],["09:00","20:00"]];
+function isOpen(day, time) { const [a, b] = HOURS[day]; return time >= a && time < b; }
+console.assert(isOpen(0,"06:00") && !isOpen(0,"23:00") && !isOpen(5,"07:59") && isOpen(6,"19:59") && !isOpen(6,"20:00"), "isOpen");
+
+// Ders programı (k: tür, l: seviye)
+const DAYS = ["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+const SHORT = ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
+const C = {
+  kuvvet:   { n: "Kuvvet Temelleri", k: "guc", d: "Squat, deadlift ve press tekniği; küçük grupta." },
+  kettle:   { n: "Kettlebell", k: "guc", d: "Swing, clean ve taşıma ile tüm vücut kuvveti." },
+  hiit:     { n: "HIIT", k: "kardiyo", d: "Kısa ve yoğun aralıklarla 45 dakikada tam tur." },
+  bisiklet: { n: "Bisiklet", k: "kardiyo", d: "Müzik eşliğinde tempolu kondisyon bisikleti." },
+  kondisyon:{ n: "Kondisyon", k: "kardiyo", d: "İstasyon usulü dayanıklılık ve çeviklik." },
+  pilates:  { n: "Mat Pilates", k: "denge", d: "Karın, sırt ve duruş odaklı kontrollü çalışma." },
+  mobilite: { n: "Mobilite", k: "denge", d: "Eklem açıklığı ve esneme; ağır günlerin ertesi için." },
+  boks:     { n: "Boks", k: "dovus", d: "Kum torbası, mitt ve ayak çalışması. Eldiven salonda." }
+};
+const S = [
+  [["07:00","hiit","Tüm seviyeler",45],["12:30","mobilite","Başlangıç",40],["18:30","kuvvet","Başlangıç",60],["19:45","bisiklet","Tüm seviyeler",45],["21:00","boks","Orta",60]],
+  [["07:00","pilates","Başlangıç",50],["12:30","kondisyon","Orta",45],["18:30","boks","Başlangıç",60],["19:45","kettle","Orta",45],["21:00","mobilite","Tüm seviyeler",40]],
+  [["07:00","bisiklet","Tüm seviyeler",45],["12:30","hiit","Orta",45],["18:30","pilates","Başlangıç",50],["19:45","kuvvet","Orta",60],["21:00","kondisyon","İleri",45]],
+  [["07:00","kettle","Başlangıç",45],["12:30","pilates","Tüm seviyeler",50],["18:30","hiit","Tüm seviyeler",45],["19:45","boks","Orta",60],["21:00","bisiklet","Tüm seviyeler",45]],
+  [["07:00","mobilite","Tüm seviyeler",40],["12:30","bisiklet","Tüm seviyeler",45],["18:30","kondisyon","Orta",45],["19:45","kuvvet","Başlangıç",60]],
+  [["10:00","hiit","Tüm seviyeler",45],["11:30","boks","Başlangıç",60],["13:00","pilates","Tüm seviyeler",50],["16:00","kettle","Orta",45]],
+  [["10:30","mobilite","Tüm seviyeler",40],["12:00","bisiklet","Tüm seviyeler",45],["14:00","kuvvet","Başlangıç",60]]
+];
+const endTime = (t, m) => { const x = +t.slice(0,2) * 60 + +t.slice(3) + m; return String(Math.floor(x/60)).padStart(2,"0") + ":" + String(x%60).padStart(2,"0"); };
+
+const now = istanbulNow();
+const tabs = document.getElementById("tabs"), panels = document.getElementById("panels");
+DAYS.forEach((day, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "tab"; b.id = "tab-" + i;
+  b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "panel-" + i);
+  b.innerHTML = '<span class="short" aria-hidden="true">' + SHORT[i] + '</span><span class="full">' + day + '</span>' +
+    '<small>' + (i === now.day ? "Bugün" : S[i].length + " ders") + '</small>';
+  b.setAttribute("aria-label", day + (i === now.day ? ", bugün" : "") + ", " + S[i].length + " ders");
+  tabs.appendChild(b);
+  const p = document.createElement("div");
+  p.className = "panel"; p.id = "panel-" + i; p.tabIndex = 0;
+  p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "tab-" + i);
+  p.innerHTML = S[i].map(([t, key, lvl, min]) => {
+    const c = C[key];
+    return '<div class="row"><time>' + t + '<small>' + endTime(t, min) + "'e kadar · " + min + ' dk</small></time>' +
+      '<div><h3><i class="k-' + c.k + '" aria-hidden="true"></i>' + c.n + '</h3><p>' + c.d + '</p></div>' +
+      '<span class="lvl">' + lvl + '</span></div>';
+  }).join("");
+  panels.appendChild(p);
+});
+const tabEls = [...tabs.children];
+function select(i, focus) {
+  tabEls.forEach((t, j) => {
+    const on = i === j;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    document.getElementById("panel-" + j).hidden = !on;
+  });
+  if (focus) tabEls[i].focus();
+}
+tabs.addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) select(tabEls.indexOf(t)); });
+tabs.addEventListener("keydown", e => {
+  const i = tabEls.indexOf(document.activeElement); if (i < 0) return;
+  const m = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: 6 }[e.key];
+  if (m === undefined) return;
+  e.preventDefault(); select((m + 7) % 7, true);
+});
+select(now.day < 0 ? 0 : now.day);
+
+// Açık / kapalı durumu
+const st = document.getElementById("status");
+if (now.day >= 0) {
+  const open = isOpen(now.day, now.time);
+  st.classList.add(open ? "open" : "closed");
+  st.querySelector("span").textContent = open ? "Şu an açık · bugün " + HOURS[now.day][1] + "'e kadar" : "Şu an kapalı";
+  document.querySelectorAll("#hours [data-days]").forEach(r => { if (r.dataset.days.split(",").includes(String(now.day))) r.classList.add("today"); });
+}
+
+// Deneme formu
+const sel = document.getElementById("t-class");
+sel.innerHTML = "<option>Fark etmez, siz önerin</option>" + Object.values(C).map(c => "<option>" + c.n + "</option>").join("") + "<option>Salon antrenmanı (eğitmenle)</option>";
+const form = document.getElementById("trial-form"), nameIn = document.getElementById("t-name"), nameErr = document.getElementById("t-name-err");
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const name = nameIn.value.trim();
+  if (name.length < 2) {
+    nameIn.setAttribute("aria-invalid", "true");
+    nameErr.textContent = "Lütfen adını yaz.";
+    nameIn.focus(); return;
+  }
+  nameIn.removeAttribute("aria-invalid"); nameErr.textContent = "";
+  const f = form.elements, note = f.note.value.trim();
+  const msg = "Merhaba, ücretsiz deneme dersi almak istiyorum.\n" +
+    "Ad: " + name + "\nDers: " + f.cls.value + "\nGün: " + f.day.value + "\nSaat: " + f.time.value +
+    (note ? "\nNot: " + note : "");
+  const w = window.open(waUrl(msg), "_blank", "noopener");
+  if (!w) location.href = waUrl(msg);
+});
+
+// Menü ve başlık
+const menuBtn = document.querySelector(".menu-btn"), nav = document.getElementById("nav");
+function setMenu(open) { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); menuBtn.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç"); }
+menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+const header = document.getElementById("top"), fab = document.getElementById("fab");
+const onScroll = () => { const y = scrollY > 40; header.classList.toggle("solid", y); fab.classList.toggle("show", scrollY > innerHeight * .8); };
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>
+</body>
+</html>

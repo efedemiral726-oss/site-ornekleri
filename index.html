@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İşletme sitesi örnekleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400;100..125,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.55 Archivo,system-ui,sans-serif;background:#fff;color:#111}
+.wrap{max-width:1150px;margin:auto;padding:60px 20px}
+h1{font-size:clamp(2.3rem,7vw,5.5rem);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.02em}
+.lead{max-width:46ch;margin:18px 0 44px;font-size:1.2rem;color:#555}
+.grid{display:grid;gap:36px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.card{display:block;color:inherit;text-decoration:none}
+.card:focus-visible{outline:3px solid #111;outline-offset:6px}
+.ph{aspect-ratio:4/3;overflow:hidden;margin-bottom:14px;background:#eee;border-bottom:8px solid var(--c)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.05)}
+h2{font-size:1.5rem;font-weight:800}
+.card p{color:#555}
+footer{margin-top:60px;font-size:.9rem;color:#666}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>İşletmene yakışan site.</h1>
+  <p class="lead">Her işe ayrı bir tasarım. Birini aç, gez, telefonunda dene.</p>
+  <div class="grid" id="grid"></div>
+  <footer>Buradaki işletmeler örnektir; isim, fiyat ve adresler gerçek değildir. Fotoğraflar temsilidir.</footer>
+</div>
+<script>
+const SITES = [
+  ["berber-demo","Berber","Hizmet seç, saat ayır, WhatsApp'tan gönder.","1503951914875-452162b0f3f1","#111111"],
+  ["kafe-demo","Kafe","Menüden sepete ekle, gel-al sipariş ver.","1554118811-1e0d58224f24","#6b4226"],
+  ["guzellik-demo","Güzellik salonu","Hizmet listesi ve kolay randevu.","1580618672591-eb180b1a973f","#e0699a"],
+  ["spor-demo","Spor salonu","Ders programı ve üyelik paketleri.","1534438327276-14e5300c3a48","#ffc800"],
+  ["ocakbasi-demo","Restoran","Menü ve masa rezervasyonu.","1555939594-58d7cb561ad1","#8c2a1c"],
+  ["cicek-demo","Çiçekçi","Buket kataloğu ve kart notlu sipariş.","1487530811176-3780de880c2d","#2f6b4a"]
+];
+document.getElementById("grid").innerHTML = SITES.map(([dir,name,text,img,color]) =>
+  `<a class="card" href="${dir}/index.html"><div class="ph" style="--c:${color}"><img src="https://images.unsplash.com/photo-${img}?auto=format&fit=crop&w=700&q=75" alt=""></div><h2>${name}</h2><p>${text}</p></a>`).join("");
+</script>
+</body>
+</html>

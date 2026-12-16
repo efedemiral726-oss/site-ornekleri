@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efe Berber (örnek site)</title>
+<meta name="description" content="Efe Berber: saç, sakal ve bakım. Fiyatlar ve WhatsApp ile randevu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--paper:#fff;--grey:#707070;--line:#e4e4e4}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.6 Archivo,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2{font-stretch:125%;font-weight:900;line-height:.95;letter-spacing:-.03em}
+h2{font-size:clamp(2rem,5vw,3.8rem)}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-block;border:2px solid currentColor;background:none;color:inherit;font:700 .95rem Archivo,system-ui,sans-serif;padding:14px 26px;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover,.btn.full{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.full:hover{background:var(--paper);color:var(--ink)}
+
+.hero{display:grid;min-height:100svh;background:var(--ink);color:var(--paper)}
+.hero>div:first-child{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(22px,4vw,56px)}
+.hero nav{display:flex;flex-wrap:wrap;gap:24px;font-weight:600;font-size:.95rem}
+.hero nav a{text-decoration:none;border-bottom:2px solid transparent}
+.hero nav a:hover{border-color:currentColor}
+h1{font-size:clamp(3.8rem,9.5vw,9rem)}
+h1 span{display:block;animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+h1 span+span{animation-delay:.12s;color:#8d8d8d}
+@keyframes up{from{opacity:0;transform:translateY(.4em)}}
+.hero p{max-width:40ch;margin:26px 0 28px;color:#bdbdbd;font-size:1.1rem}
+.hero .btn{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.hero .btn:hover{background:none;color:var(--paper)}
+.photo{min-height:56svh}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1fr}h1{font-size:clamp(3.8rem,7.6vw,8rem)}}
+.hero>div{min-width:0}
+
+.gallery{position:relative}
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;background:var(--ink);padding:6px}
+.strip figure{position:relative;flex:0 0 min(78vw,420px);height:520px;scroll-snap-align:start;overflow:hidden}
+.strip figure:nth-child(even){flex-basis:min(86vw,600px)}
+.strip img{transition:transform .6s}
+.strip figure:hover img{transform:scale(1.05)}
+.arrows{position:absolute;right:18px;bottom:18px;display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border:0;background:var(--paper);color:var(--ink);font-size:1.3rem;cursor:pointer}
+figcaption{position:absolute;left:0;bottom:0;background:var(--paper);padding:8px 16px;font-weight:700}
+
+.wrap{max-width:1180px;margin:auto;padding:110px 22px}
+.book{display:grid;gap:56px;align-items:start;margin-top:44px}
+@media(min-width:960px){.book{grid-template-columns:1fr 360px}.ticket{position:sticky;top:24px}}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:800;font-size:1.15rem;margin-bottom:12px}
+fieldset+fieldset{margin-top:48px}
+input[type=checkbox],input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.menu label{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:22px 16px;border-top:1px solid var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.menu label:last-child{border-bottom:1px solid var(--ink)}
+.menu b{font-stretch:125%;font-size:clamp(1.1rem,2.6vw,1.7rem);line-height:1.2}
+.menu small{display:block;font-stretch:100%;font-weight:400;font-size:.9rem;color:var(--grey)}
+.menu strong{font-size:1.2rem;white-space:nowrap}
+.menu i{width:34px;height:34px;border:2px solid currentColor;display:grid;place-items:center;font:700 1.3rem/1 Archivo,sans-serif;font-style:normal}
+.menu i::after{content:"+"}
+.menu input:checked+label{background:var(--ink);color:var(--paper)}
+.menu input:checked+label small{color:#bdbdbd}
+.menu input:checked+label i::after{content:"✓"}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{border:1px solid var(--line);padding:10px 18px;cursor:pointer;min-width:92px;text-align:center;font-weight:600}
+.pills small{display:block;font-weight:400;color:var(--grey)}
+.pills input:checked+label{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pills input:checked+label small{color:#bdbdbd}
+.pills input:disabled+label{opacity:.3;cursor:default}
+input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+.ticket{border:2px solid var(--ink);padding:26px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:18px 0}
+.ticket dt{color:var(--grey)}
+.ticket dd{text-align:right;font-weight:600}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--ink);padding-top:14px;font-weight:800}
+.sum b{font-stretch:125%;font-size:2.2rem}
+.text{width:100%;margin:18px 0 10px;padding:14px;border:1px solid var(--ink);border-radius:0;font:inherit}
+.ticket .btn{width:100%;margin-top:8px}
+.note{font-size:.85rem;color:var(--grey);margin-top:12px}
+
+footer{background:var(--ink);color:var(--paper)}
+.foot{display:grid;gap:56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.foot>div{min-width:0}
+.foot h2{font-size:clamp(1.8rem,3.4vw,2.8rem)}
+address{font-style:normal;font-size:1.3rem;margin:24px 0}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+td{padding:11px 0;border-bottom:1px solid #ffffff26;color:#a8a8a8}
+td:last-child{text-align:right}
+tr.today td{color:var(--paper);font-weight:800;border-color:var(--paper)}
+.fine{grid-column:1/-1;color:#8a8a8a;font-size:.85rem}
+@media(max-width:759px){.wrap{padding-block:76px}.strip figure{height:420px}.menu label{gap:12px;padding:18px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.err{margin-top:12px;border-left:4px solid #b3261e;padding:8px 12px;color:#b3261e;font-weight:600}
+.err:empty{display:none}
+.dock{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 18px;background:var(--ink);color:var(--paper);font-weight:800}
+.dock[hidden]{display:none}
+.dock a{background:var(--paper);color:var(--ink);padding:10px 16px;text-decoration:none}
+.dock *{white-space:nowrap}
+@media(min-width:960px){.dock{display:none}}
+@media(max-width:959px){footer{padding-bottom:64px}}
+@media(max-width:400px){.dock{font-size:.85rem;gap:10px;padding:12px}.dock a{padding:10px 12px}}
+/* Koyu zeminde odak çerçevesi görünsün */
+.hero .btn:focus-visible,.dock a:focus-visible{outline-color:var(--paper)}
+.btn.full:focus-visible{outline-color:var(--ink)}
+.arrows button:focus-visible{outline-color:var(--ink);outline-offset:-6px}
+.strip:focus-visible{outline-color:var(--paper);outline-offset:-6px}
+.menu .more{margin-top:4px;max-width:52ch}
+.about{display:grid;gap:40px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.about>*{min-width:0}
+.about p{font-size:1.15rem;max-width:52ch}
+.about ul{list-style:none;padding:0;border-top:1px solid var(--ink)}
+.about li{padding:16px 0;border-bottom:1px solid var(--line)}
+.about li b{display:block;font-stretch:125%}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-top:1px solid var(--ink)}
+.faq details:last-of-type{border-bottom:1px solid var(--ink)}
+.faq h2{margin-bottom:40px}
+summary{display:flex;justify-content:space-between;gap:16px;padding:20px 4px;cursor:pointer;font-weight:800;font-size:1.15rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 4px 22px;max-width:65ch;color:#3a3a3a}
+</style>
+</head>
+<body>
+<!-- YENİ MÜŞTERİ: isim, adres, fotoğraf; script içindeki PHONE, HOURS ve SERVICES değerlerini değiştir. Fotoğraflar: Unsplash (ücretsiz lisans). -->
+<header class="hero">
+  <div>
+    <nav aria-label="Menü"><a href="#kareler">Kareler</a><a href="#hakkinda">Dükkân</a><a href="#randevu">Fiyat ve randevu</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a></nav>
+    <div>
+      <h1><span>Efe</span><span>Berber</span></h1>
+      <p>Kadıköy'de saç, sakal ve bakım. Hizmetini seç, saatini ayır, geldiğinde koltuk senin.</p>
+      <a class="btn" href="#randevu">Randevu al</a>
+    </div>
+    <p id="status" style="margin:0">Pazartesi - Cumartesi</p>
+  </div>
+  <div class="photo"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1400&q=75" alt="Berber koltuğunda oturan müşteri"></div>
+</header>
+
+<main>
+<div class="gallery" id="kareler">
+<div class="strip" id="strip" tabindex="0" aria-label="Dükkândan fotoğraflar">
+  <figure><img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=75" alt="Berber usturayla tıraş yapıyor"><figcaption>Ustura</figcaption></figure>
+  <figure><img loading="lazy" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=75" alt="Tuğla duvar önünde berber koltukları"><figcaption>Dükkân</figcaption></figure>
+  <figure><img loading="lazy" src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=900&q=75" alt="Makasla saç kesimi"><figcaption>Makas</figcaption></figure>
+  <figure><img loading="lazy" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=75" alt="Tıraş makineleri, makas ve tarak"><figcaption>Takımlar</figcaption></figure>
+  <figure><img loading="lazy" src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=900&q=75" alt="Berber müşterinin saçına fön çekiyor"><figcaption>Fön</figcaption></figure>
+</div>
+<div class="arrows"><button type="button" data-dir="-1" aria-label="Önceki fotoğraf">←</button><button type="button" data-dir="1" aria-label="Sonraki fotoğraf">→</button></div>
+</div>
+
+<section class="wrap about" id="hakkinda">
+  <div>
+    <h2>Tek koltuk, acele yok.</h2>
+  </div>
+  <div>
+    <p>Efe Berber, Kadıköy'de küçük bir mahalle dükkânı. Randevulu çalışıyoruz; böylece her müşteriye ayrılan süre gerçekten onun oluyor. Ne istediğini kesimden önce konuşuruz, sonra aynada birlikte bakarız.</p>
+    <ul>
+      <li><b>Randevulu çalışma</b>Saatini buradan seçersin, geldiğinde sıra beklemezsin.</li>
+      <li><b>Temizlik</b>Her müşteriye yeni jilet ve temiz havlu. Tarak ve makas her kullanımdan sonra dezenfekte edilir.</li>
+      <li><b>Ödeme</b>Nakit veya kartla, hizmetten sonra.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap" id="randevu">
+  <h2>Seç, ayırt, gel.</h2>
+  <form id="form" class="book" novalidate>
+    <div>
+      <fieldset class="menu"><legend>Ne yaptıracaksın?</legend><div id="pick"></div></fieldset>
+      <fieldset><legend>Hangi gün?</legend><div class="pills" id="days"></div></fieldset>
+      <fieldset><legend>Saat kaçta?</legend><div class="pills" id="times"></div><p class="note" id="times-note" aria-live="polite"></p></fieldset>
+    </div>
+    <aside class="ticket" id="ticket" aria-label="Randevu özeti">
+      <b>Randevu fişin</b>
+      <dl aria-live="polite">
+        <dt>Hizmet</dt><dd id="t-service"></dd>
+        <dt>Zaman</dt><dd id="t-when"></dd>
+        <dt>Süre</dt><dd id="t-time"></dd>
+      </dl>
+      <p class="sum">Toplam <b id="t-total"></b></p>
+      <label for="name" class="note">Adın soyadın</label>
+      <input class="text" id="name" autocomplete="name" required maxlength="60">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn full">WhatsApp'tan gönder</button>
+      <button class="btn" type="button" id="ics">Takvimime ekle</button>
+      <p class="note">Randevu, berber onaylayınca kesinleşir.</p>
+    </aside>
+  </form>
+</section>
+
+<section class="wrap faq" id="sss">
+  <h2>Sık sorulanlar</h2>
+  <details><summary>Randevu ne zaman kesinleşir?</summary><p>WhatsApp mesajın berbere ulaşır, berber onaylayınca kesinleşir. Onay gelmeden saati dolu sayma.</p></details>
+  <details><summary>Randevusuz gelebilir miyim?</summary><p>Boş koltuk varsa evet, ama önce randevulu müşteriler alınır. Beklememek için saatini buradan ayır.</p></details>
+  <details><summary>Geç kalırsam ne olur?</summary><p>10 dakikaya kadar bekleriz. Daha geç kalacaksan WhatsApp'tan yaz, uygun bir saate kaydıralım.</p></details>
+  <details><summary>Randevumu nasıl iptal ederim?</summary><p>WhatsApp'tan yazman yeterli. En az 2 saat önce haber verirsen o saati başka birine açabiliriz.</p></details>
+  <details><summary>"Takvimime ekle" ne işe yarar?</summary><p>Randevunun gün ve saatini telefonunun takvimine hatırlatma olarak ekler. Berbere bir şey göndermez; randevu için WhatsApp mesajı gerekir.</p></details>
+  <details><summary>Çocuk kesimi kaç yaşa kadar?</summary><p>12 yaş ve altı için geçerli. İlk kesiminde veli çocuğun yanında kalabilir.</p></details>
+</section>
+</main>
+
+<div class="dock" id="dock" hidden><span id="dock-sum"></span><a href="#ticket">Randevuyu tamamla</a></div>
+
+<footer id="iletisim">
+  <div class="wrap foot">
+    <div>
+      <h2>Kadıköy'deyiz.</h2>
+      <address>Örnek Mahallesi, Çınar Sokak No: 1<br>Kadıköy, İstanbul</address>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kad%C4%B1k%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener">Yol tarifi</a>
+      <a class="btn" id="call" href="#">Ara</a>
+    </div>
+    <div>
+      <h2>Saatler</h2>
+      <table><tbody id="hours"></tbody></table>
+    </div>
+    <p class="fine">Bu bir örnek sitedir: işletme adı, fiyatlar, adres ve telefon gerçek değildir. Fotoğraflar temsilidir.</p>
+  </div>
+</footer>
+
+<script>
+const PHONE = "905000000000"; // ülke koduyla, boşluksuz
+// Pazar'dan başlar. [açılış, kapanış] dakika; null = kapalı
+const HOURS = [null, [540,1260], [540,1260], [540,1260], [540,1260], [540,1260], [540,1320]];
+// [ad, fiyat TL, açıklama, dakika, ayrıntı]
+const SERVICES = [
+  ["Saç kesimi",300,"Yıkama dahil",30,"Önce şekle birlikte karar verilir. Makas ve makineyle kesim, yıkama, şekillendirme."],
+  ["Sakal tıraşı",200,"Sıcak havlu ve ustura",20,"Sakal şekillendirme ya da sıfır tıraş. Tek kullanımlık jilet ve bakım yağı."],
+  ["Saç + sakal",450,"İkisi tek randevuda",45,"Saç kesimi ve sakal tıraşının tamamı; ayrı ayrı almaktan 50 TL daha uygun."],
+  ["Çocuk kesimi",200,"12 yaş ve altı",25,"Sakin ve kısa tutulan kesim. Veli yanında kalabilir."],
+  ["Cilt bakımı",250,"Temizlik ve maske",30,"Yüz temizliği, siyah nokta bandı, nemlendirici maske."]];
+const DAYS = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const $ = id => document.getElementById(id);
+const clock = m => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
+// Saat başı randevular; kapanıştan bir saat öncesi son randevu
+const slots = day => { const h = HOURS[day], out = []; if (h) for (let m = h[0]; m <= h[1]-60; m += 60) out.push(m); return out; };
+console.assert(slots(0).length === 0 && slots(1)[0] === 540 && slots(1).at(-1) === 1200, "saat listesi bozuk");
+
+const istNow = () => new Date(new Date().toLocaleString("en-US", {timeZone: "Europe/Istanbul"}));
+// Randevu geçmişte kalmamalı ve kapanıştan önce bitmeli
+const fits = (date, start, mins, at) => new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, start) > at && start + mins <= HOURS[date.getDay()][1];
+console.assert(fits(new Date(2030,0,7), 1140, 120, new Date(2030,0,1)) && !fits(new Date(2030,0,7), 1200, 90, new Date(2030,0,1)) && !fits(new Date(2030,0,7), 600, 30, new Date(2030,0,8)), "randevu kontrolü bozuk");
+const now = istNow();
+const minute = now.getHours()*60 + now.getMinutes();
+const today = HOURS[now.getDay()];
+$("status").textContent = today && minute >= today[0] && minute < today[1] ? "Şu an açık, kapanış " + clock(today[1]) : "Şu an kapalı";
+
+const pill = (name, value, title, sub = "") => `<input type="radio" id="${name}${value}" name="${name}" value="${value}" required><label for="${name}${value}">${title}<small>${sub}</small></label>`;
+$("pick").innerHTML = SERVICES.map((s,i) => `<input type="checkbox" id="s${i}" name="service" value="${i}"><label for="s${i}"><b>${s[0]}<small>${s[2]}, ${s[3]} dk</small><small class="more">${s[4]}</small></b><strong>${s[1]} TL</strong><i aria-hidden="true"></i></label>`).join("");
+$("hours").innerHTML = [1,2,3,4,5,6,0].map(d => `<tr${d === now.getDay() ? ' class="today"' : ""}><td>${DAYS[d]}</td><td>${HOURS[d] ? HOURS[d].map(clock).join(" - ") : "Kapalı"}</td></tr>`).join("");
+
+const dates = [...Array(10).keys()].map(i => { const d = new Date(now); d.setDate(d.getDate()+i); return {d, i}; })
+  .filter(({d,i}) => slots(d.getDay()).some(m => i > 0 || m > minute));
+const label = d => d.toLocaleDateString("tr-TR", {day:"numeric", month:"long"});
+$("days").innerHTML = dates.map(({d,i}) => pill("day", i, label(d), DAYS[d.getDay()])).join("");
+
+const form = $("form");
+const picked = name => form.querySelector(`input[name=${name}]:checked`);
+const boxes = [...form.querySelectorAll("input[name=service]")];
+function showTimes() {
+  const day = dates.find(x => x.i == picked("day")?.value) || dates[0];
+  const old = picked("time")?.value;
+  $("times").innerHTML = slots(day.d.getDay()).map(m => pill("time", m, clock(m))).join("");
+  form.querySelectorAll("input[name=time]").forEach(t => {
+    t.disabled = !fits(day.d, +t.value, booking().mins, istNow());
+    t.checked = !t.disabled && t.value === old;
+  });
+  $("times-note").textContent = form.querySelector("input[name=time]:not(:disabled)") ? "" : "Bu gün seçtiğin hizmetlere yetecek boş saat kalmadı, başka gün seç.";
+}
+// Seçili randevunun özeti
+function booking() {
+  const list = boxes.filter(b => b.checked).map(b => SERVICES[b.value]);
+  const day = picked("day") && dates.find(x => x.i == picked("day").value).d;
+  const time = picked("time") ? +picked("time").value : null;
+  return { names: list.map(s => s[0]).join(", "), total: list.reduce((a,s) => a + s[1], 0), mins: list.reduce((a,s) => a + s[3], 0), day, time };
+}
+function render() {
+  const b = booking();
+  $("err").textContent = "";
+  $("dock").hidden = !b.names || ticketSeen;
+  $("dock-sum").textContent = `${b.total} TL, ${b.mins} dk`;
+  $("t-service").textContent = b.names || "Seçilmedi";
+  $("t-when").textContent = [b.day && label(b.day), b.time !== null && clock(b.time)].filter(Boolean).join(", ") || "Seçilmedi";
+  $("t-time").textContent = b.mins + " dk";
+  $("t-total").textContent = b.total + " TL";
+}
+// Eksik veya geçersiz bir şey varsa mesajını döndürür
+function problem() {
+  const b = booking();
+  if (!b.names) return "En az bir hizmet seç.";
+  if (!b.day) return "Bir gün seç.";
+  if (b.time === null) return "Bir saat seç.";
+  if (!fits(b.day, b.time, b.mins, istNow())) return "Bu saat artık uygun değil, başka saat seç.";
+  if (!$("name").value.trim()) return "Adını yaz.";
+  return "";
+}
+const valid = () => !($("err").textContent = problem());
+let ticketSeen = false;
+new IntersectionObserver(([e]) => { ticketSeen = e.isIntersecting; $("dock").hidden = !booking().names || ticketSeen; }).observe($("ticket"));
+showTimes(); render();
+document.querySelector(".arrows").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b) $("strip").scrollBy({left: b.dataset.dir * $("strip").clientWidth * .8, behavior: "smooth"});
+});
+
+// 2 = "Saç + sakal"; tek tek seçimlerle (0, 1) birlikte alınamaz, yoksa iki kez ücret yazar
+const CLASH = {0: [2], 1: [2], 2: [0, 1]};
+form.addEventListener("change", e => {
+  const had = picked("time");
+  if (e.target.name === "service" && e.target.checked) (CLASH[e.target.value] || []).forEach(i => boxes[i].checked = false);
+  if (e.target.name === "day" || e.target.name === "service") showTimes();
+  render();
+  if (had && !picked("time")) $("err").textContent = "Seçtiğin saat bu randevuya uymuyor, yeni saat seç.";
+});
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (!valid()) return;
+  const b = booking();
+  const msg = `Merhaba, randevu almak istiyorum.\nAd: ${$("name").value.trim()}\nHizmet: ${b.names}\nGün: ${label(b.day)} ${DAYS[b.day.getDay()]}\nSaat: ${clock(b.time)}\nSüre: ${b.mins} dk, toplam: ${b.total} TL`;
+  window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+$("ics").addEventListener("click", () => {
+  if (!valid()) return;
+  const b = booking();
+  // İstanbul UTC+3 (yaz saati yok): UTC'ye çevir ki telefon hangi saat diliminde olursa olsun doğru saat çıksın
+  const at = m => new Date(Date.UTC(b.day.getFullYear(), b.day.getMonth(), b.day.getDate(), 0, m - 180)).toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//efeberber//TR","BEGIN:VEVENT",`UID:${Date.now()}@efeberber`,`DTSTAMP:${stamp}`,`DTSTART:${at(b.time)}`,`DTEND:${at(b.time + b.mins)}`,`SUMMARY:Efe Berber: ${b.names.replaceAll(",", "\\,")}`,"LOCATION:Örnek Mahallesi Çınar Sokak No: 1\\, Kadıköy\\, İstanbul","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"}));
+  a.download = "randevu.ics"; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); // hemen silinirse bazı tarayıcılar indirmeyi iptal ediyor
+});
+$("call").href = "tel:+" + PHONE;
+</script>
+</body>
+</html>
