@@ -77,3 +77,26 @@ dialog{width:min(92%,480px);border:0;color:#1b1b26}dialog::backdrop{background:#
 .link{padding:0;text-align:left;color:inherit;text-decoration:underline;text-decoration-color:#0003;text-underline-offset:4px;overflow-wrap:anywhere}
 .rota dialog textarea,.rota dialog label{width:100%}.rota dialog .action{margin-top:14px}
 #flt{margin:0 0 12px}#flt button{background:#ecf5ef}#flt .on{background:var(--accent);color:#fff}
+
+/* tasarım cilası */
+html{scroll-behavior:smooth}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);background:#ffffffd9}.eksen header{background:#141520d9}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}.eksen :focus-visible{outline-color:#d4ff51}
+dialog[open]{animation:enter .3s both}
+.action{box-shadow:0 8px 20px #0000001f}
+/* Atlas */
+#library article{transition:transform .25s,box-shadow .25s}#library article:hover{transform:translateY(-6px);box-shadow:0 18px 36px #2a1f6a22}
+.poster{height:170px;font-size:15px}.progress i{height:12px}.progress span{font-weight:600}
+.atlas .more article{border:1px solid #e5e3f6}.atlas .steps li{border:1px solid #e5e3f6}
+/* Rota */
+#flt{justify-content:flex-start;gap:8px}.row b{display:flex;align-items:center;gap:12px;font-size:16px;letter-spacing:0;margin:0}.row:hover{background:#f6faf8}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#d8ece4;color:#135d52;font-style:normal;font-weight:700;flex:none}
+.row select{border:0;border-radius:40px;font-weight:600;padding:8px 14px}.row select[data-s="0"]{background:#fdebc9;color:#7a4b00}.row select[data-s="1"]{background:#d3f0df;color:#0e5b44}.row select[data-s="2"]{background:#e6ebea;color:#4b5a57}
+#activity b{display:inline;font-size:inherit;margin:0;letter-spacing:0}#activity p{font-size:15px}
+#metrics article{transition:transform .25s}#metrics article:hover{transform:translateY(-3px)}
+/* Eksen */
+.strip{display:flex;gap:14px;flex-wrap:wrap;margin:36px 0 8px}.strip span{border:1px solid #ffffff40;border-radius:60px;padding:9px 18px;font-weight:600;font-size:15px}.strip span:nth-child(odd){background:#d4ff51;color:#151515;border-color:#d4ff51}
+#works a{display:block;transition:transform .3s;font-weight:600;font-size:19px}#works a:hover{transform:translateY(-6px);opacity:1}#works img{aspect-ratio:4/3;object-fit:cover;border-radius:20px;transition:box-shadow .3s}#works a:hover img{box-shadow:0 20px 40px #0008}
+.eksen .more h2{font-size:clamp(28px,4vw,46px)}.eksen .steps li{border:1px solid #ffffff1f}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.row{grid-template-columns:1fr auto}.row span{grid-column:2;grid-row:1}.row select{grid-column:1/-1}}

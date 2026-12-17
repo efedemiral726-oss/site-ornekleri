@@ -70,7 +70,7 @@ if($('#rows')){
  $('#taskform').onsubmit=e=>{e.preventDefault();tasks.push([$('#taskin').value,0]);$('#taskin').value='';drawTasks()}
  drawTasks();console.assert($('#taskcount').textContent==='1 / 3 tamam','görev sayacı hatalı')
  function list(){
- $('#rows').innerHTML=rows.map(([name,n,status,m],i)=>m<$('#period').selectedIndex*3||(flt&&states[status]!==flt)||!name.toLocaleLowerCase('tr').includes($('#q').value.toLocaleLowerCase('tr'))?'':'<div class="row"><b><button class="link" data-d="'+i+'">'+esc(name)+'</button></b><span>'+money(n)+'</span><select aria-label="Teklif durumu" data-i="'+i+'">'+states.map((s,j)=>'<option '+(status===j?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('')||'<p>Müşteri bulunamadı.</p>'
+ $('#rows').innerHTML=rows.map(([name,n,status,m],i)=>m<$('#period').selectedIndex*3||(flt&&states[status]!==flt)||!name.toLocaleLowerCase('tr').includes($('#q').value.toLocaleLowerCase('tr'))?'':'<div class="row"><b><i class="av">'+esc(name[0])+'</i><button class="link" data-d="'+i+'">'+esc(name)+'</button></b><span>'+money(n)+'</span><select aria-label="Teklif durumu" data-s="'+status+'" data-i="'+i+'">'+states.map((s,j)=>'<option '+(status===j?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('')||'<p>Müşteri bulunamadı.</p>'
  all('[data-i]').forEach(s=>s.onchange=()=>{rows[s.dataset.i][2]=s.selectedIndex;render()})
  all('[data-d]').forEach(b=>b.onclick=()=>{
   const r=rows[b.dataset.d]
