@@ -58,6 +58,7 @@ if($('#library')){
  render()
 }
 if($('#rows')){
+ $('#glass').onclick=e=>{const on=document.body.classList.toggle('glass');e.target.setAttribute('aria-pressed',on)}
  const states=['Bekliyor','Kazanıldı','Kapatıldı'],colors=['#fac477','#18856c','#b7c8c6'],months=['Tem','Ağu','Eyl','Eki','Kas','Ara']
  const rows=[['Kumru Kahve',8500,0,5],['Kuzey Berber',6500,1,5],['Papatya Çiçek',7500,1,5],['Lale Güzellik',9000,0,5],['Demir Spor',12000,1,4],['Mira Mobilya',5500,2,4],['Eksen Studio',8200,1,3],['Kent Teknik',4800,1,2],['Yaka Tasarım',9700,1,1],['Nova Ofis',6000,1,0]]
  const money=n=>n.toLocaleString('tr-TR')+' ₺'

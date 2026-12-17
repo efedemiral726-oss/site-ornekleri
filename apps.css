@@ -123,3 +123,17 @@ dialog[open]{animation:enter .3s both}
 .otp{display:flex;gap:10px;margin:14px 0}.otp input{width:52px;height:60px;text-align:center;font-size:26px;font-weight:700;border:2px solid #171717;border-radius:6px;padding:0;transition:transform .4s,border-color .3s,background .3s}
 .otp.ok input{border-color:#0e7a4f;background:#dff6e9;transform:scale(1.06)}.otp.ok input:nth-child(n+2){margin-left:-12px}#otpm{margin:0;font-weight:700;color:#0e7a4f;min-height:1.4em}
 .eksen header nav a{display:inline-block;transition:transform .12s ease-out;transform-origin:center bottom;padding:6px 10px}
+/* buzlu cam (Rota) */
+.rota header .action{margin-left:8px}.rota #glass{background:#fff;color:#171717}.rota.glass #glass{background:#171717;color:#fff}
+.rota.glass{background:radial-gradient(circle at 15% 10%,#ffb86b 0,transparent 38%),radial-gradient(circle at 85% 20%,#7fd6c2 0,transparent 40%),radial-gradient(circle at 50% 90%,#9db4ff 0,transparent 45%),#e9eef3;background-attachment:fixed}
+.rota.glass header,.rota.glass footer{background:#ffffff40;backdrop-filter:blur(18px);border-color:#ffffff90}
+.rota.glass article,.rota.glass #customers,.rota.glass dialog,.rota.glass .steps li{background:#ffffff4d;backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid #ffffffa6;border-radius:24px;box-shadow:0 10px 40px #1b3a4a1f}
+.rota.glass #metrics article:first-child{background:#135d52d9;color:#d3ffa1}
+.rota.glass .row{border-color:#ffffff80}.rota.glass .row:hover{background:#ffffff40}.rota.glass .row select,.rota.glass #flt button,.rota.glass input,.rota.glass select{background:#ffffff80;border:1px solid #ffffffb0}.rota.glass #flt .on{background:#171717}
+/* koyu hap menü (Eksen) */
+.eksen header nav{background:#000000a6;backdrop-filter:blur(14px);border:1px solid #ffffff2e;border-radius:60px;padding:4px 14px;gap:6px}
+/* koyu doğrulama kartı (Atlas) */
+.atlas dialog:has(.otp){background:#111;color:#fff;border-radius:28px;text-align:center;padding:36px 28px}.atlas dialog:has(.otp) #close{color:#fff}.atlas dialog:has(.otp) h2{margin:6px 0 10px;font-size:28px}
+.atlas dialog:has(.otp) p{margin:0 auto 10px;color:#ffffffb3}.atlas .otp{justify-content:center;margin:22px 0}
+.atlas .otp input{background:#1d1d1d;color:#fff;border:1px solid #3a3a3a;border-radius:16px;width:56px;height:64px}.atlas .otp input:focus{border-color:#fff;outline:0}
+.atlas .otp.ok input{background:#12301f;border-color:#3ddc84;color:#3ddc84}.atlas dialog #otpm{color:#3ddc84}
