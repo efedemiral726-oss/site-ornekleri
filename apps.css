@@ -74,3 +74,5 @@ dialog{width:min(92%,480px);border:0;color:#1b1b26}dialog::backdrop{background:#
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.task{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #e3e9e7;overflow-wrap:anywhere}.task input{width:20px;height:20px;padding:0;accent-color:var(--accent);flex:none}
 #taskform{display:flex;gap:10px;margin-top:14px}#taskform input{flex:1;min-width:0}#activity p{max-width:none;margin:0;padding:11px 0;border-top:1px solid #e3e9e7;overflow-wrap:anywhere}#activity p:first-child{border:0}
 .eksen .steps li,.eksen .more details,.eksen .more article{background:#1f2030;color:#fbf8ee}.eksen .steps b{color:#ff8a6c}
+.link{padding:0;text-align:left;color:inherit;text-decoration:underline;text-decoration-color:#0003;text-underline-offset:4px;overflow-wrap:anywhere}
+.rota dialog textarea,.rota dialog label{width:100%}.rota dialog .action{margin-top:14px}

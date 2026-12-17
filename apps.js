@@ -25,6 +25,7 @@ if($('#library')){
  }
  function render(){
   $('#publish').hidden=$('#role').selectedIndex!==2
+  $('[data-tab=saved]').textContent='Kaydettiklerim'+(saved.size?' ('+saved.size+')':'')
   $('#heading').textContent=tab==='all'?'Kaynaklar':'Kaydettiklerim'
   $('#library').innerHTML=data.map(([n,t,p],i)=>{
    if((tab==='saved'&&!saved.has(i))||(type!=='Tümü'&&t!==type)||!n.toLocaleLowerCase('tr').includes($('#q').value.toLocaleLowerCase('tr')))return ''
@@ -68,8 +69,13 @@ if($('#rows')){
  $('#taskform').onsubmit=e=>{e.preventDefault();tasks.push([$('#taskin').value,0]);$('#taskin').value='';drawTasks()}
  drawTasks();console.assert($('#taskcount').textContent==='1 / 3 tamam','görev sayacı hatalı')
  function list(){
- $('#rows').innerHTML=rows.map(([name,n,status,m],i)=>m<$('#period').selectedIndex*3||!name.toLocaleLowerCase('tr').includes($('#q').value.toLocaleLowerCase('tr'))?'':'<div class="row"><b>'+esc(name)+'</b><span>'+money(n)+'</span><select aria-label="Teklif durumu" data-i="'+i+'">'+states.map((s,j)=>'<option '+(status===j?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('')||'<p>Müşteri bulunamadı.</p>'
+ $('#rows').innerHTML=rows.map(([name,n,status,m],i)=>m<$('#period').selectedIndex*3||!name.toLocaleLowerCase('tr').includes($('#q').value.toLocaleLowerCase('tr'))?'':'<div class="row"><b><button class="link" data-d="'+i+'">'+esc(name)+'</button></b><span>'+money(n)+'</span><select aria-label="Teklif durumu" data-i="'+i+'">'+states.map((s,j)=>'<option '+(status===j?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('')||'<p>Müşteri bulunamadı.</p>'
  all('[data-i]').forEach(s=>s.onchange=()=>{rows[s.dataset.i][2]=s.selectedIndex;render()})
+ all('[data-d]').forEach(b=>b.onclick=()=>{
+  const r=rows[b.dataset.d]
+  modal(r[0],'<p>Teklif: <b>'+money(r[1])+'</b> · Durum: <b>'+states[r[2]]+'</b></p><label>Müşteri notu<textarea id="note" maxlength="200">'+esc(r[4]||'')+'</textarea></label><button class="action" id="savenote">Notu kaydet</button>')
+  $('#savenote').onclick=()=>{r[4]=$('#note').value;dlg.close()}
+ })
  }
  $('#q').oninput=list;$('#period').onchange=render
  $('#add').onclick=()=>{
