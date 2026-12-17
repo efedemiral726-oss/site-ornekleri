@@ -9,17 +9,17 @@
 :root{--g:.28;--blur:22px;--ink:#1d1424;--mut:#1d1424a8;--line:#ffffff8c;--acc:#d6336c;--acc2:#7c3aed}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:15px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);min-height:100dvh;background:#3a1530 url(../media/1582794543139-8ac9cb0f7b11.jpg) center/cover fixed}
-body:before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,#ffffff30,#2a0f3a40);pointer-events:none}
-body.dark{--ink:#fff;--mut:#ffffffb0;--line:#ffffff33}body.dark:before{background:linear-gradient(135deg,#0a0414c9,#1a0830a6)}
+body{font:15px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);min-height:100dvh;background:radial-gradient(600px 400px at 10% 10%,#7c3aed99,transparent),radial-gradient(700px 500px at 90% 20%,#d6336c88,transparent),radial-gradient(600px 500px at 60% 100%,#0ea5e977,transparent),#fdf2f8;background-attachment:fixed}
+
+body.dark{--ink:#fff;--mut:#ffffffb3;--line:#ffffff2e;background:radial-gradient(600px 420px at 8% 8%,#7c3aedaa,transparent),radial-gradient(700px 520px at 92% 18%,#d6336c99,transparent),radial-gradient(650px 520px at 55% 100%,#0ea5e988,transparent),#070510;background-attachment:fixed}
 .glass{background:rgb(255 255 255/var(--g));backdrop-filter:blur(var(--blur)) saturate(1.6);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.6);border:1px solid var(--line);border-radius:26px;box-shadow:0 18px 50px #1d0a2a33,inset 0 1px 0 #ffffffb3}
-body.dark .glass{background:rgb(20 10 34/calc(var(--g) + .2));box-shadow:0 18px 50px #0008,inset 0 1px 0 #ffffff26}
+body.dark .glass{background:linear-gradient(145deg,#ffffff1c,#ffffff08);box-shadow:0 20px 60px #0009,inset 0 1px 0 #ffffff33}
 .app{position:relative;display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px;max-width:1500px;margin:auto;min-height:100dvh}
 nav.rail{position:sticky;top:20px;height:calc(100dvh - 40px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px}
 .logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;margin-bottom:14px;box-shadow:0 8px 20px #d6336c55}
 .tab{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 4px;border:0;background:none;color:var(--mut);font:600 11px system-ui;border-radius:18px;cursor:pointer;transition:.25s}
 .tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tab:hover{background:#ffffff40;color:var(--ink)}.tab[aria-selected=true]{background:#fff;color:var(--acc);box-shadow:0 10px 24px #d6336c30}body.dark .tab[aria-selected=true]{background:#ffffff26;color:#ff8fb8}
+.tab:hover{background:#ffffff40;color:var(--ink)}.tab[aria-selected=true]{background:#fff;color:#d6336c;box-shadow:0 10px 24px #d6336c30}body.dark .tab[aria-selected=true]{background:#ffffff26;color:#ff8fb8}
 .tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sp{flex:1}
 main{min-width:0;display:grid;gap:20px;align-content:start}
@@ -38,9 +38,10 @@ main{min-width:0;display:grid;gap:20px;align-content:start}
 .ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px}
 .card{padding:22px;min-width:0}.card h2{font-size:17px;letter-spacing:-.01em;margin-bottom:4px}.card .sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+#lmap{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line)}
 #chart{width:100%;height:auto;display:block;overflow:visible}#chart text{fill:var(--mut);font:600 11px system-ui}.tip{position:absolute;pointer-events:none;background:#1d1424;color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;transform:translate(-50%,-130%);white-space:nowrap;opacity:0;transition:opacity .15s}
 .cw{position:relative}
-.donut{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.donut i{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font-style:normal;flex:none}.donut i span{width:98px;height:98px;border-radius:50%;background:#ffffffd9;display:grid;place-items:center;font-weight:800;font-size:22px;color:#1d1424}body.dark .donut i span{background:#1a0d2cf0;color:#fff}
+.donut{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.donut i{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font-style:normal;flex:none}.donut i span{width:98px;height:98px;border-radius:50%;background:#ffffffd9;display:grid;place-items:center;font-weight:800;font-size:22px;color:#1d1424}body.dark .donut i span{background:#120a22;color:#fff}
 .lg p{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}.lg u{width:11px;height:11px;border-radius:50%}
 .list{display:grid;gap:10px}.row{display:flex;align-items:center;gap:12px;padding:8px;border-radius:18px;transition:.2s}.row:hover{background:#ffffff40}
 .row img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none}.row b{display:block;font-size:14.5px}.row small{color:var(--mut)}.row .r{margin-left:auto;text-align:right;font-weight:700;white-space:nowrap}
@@ -61,7 +62,7 @@ select.st{border:0;border-radius:20px;padding:6px 12px;font:700 12.5px system-ui
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="dark">
 <div class="app">
 <nav class="rail glass" role="tablist" aria-label="Sayfalar">
  <div class="logo" aria-hidden="true">P</div>
@@ -76,7 +77,7 @@ select.st{border:0;border-radius:20px;padding:6px 12px;font:700 12.5px system-ui
   <div class="grow"><h1 id="hello">Günaydın, Papatya Çiçek</h1><small>Örnek veriler · Beşiktaş şubesi</small></div>
   <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Sipariş veya buket ara" aria-label="Ara"></label>
   <label class="ctl blur">Cam<input id="bl" type="range" min="4" max="40" value="22" aria-label="Cam bulanıklığı"></label>
-  <button class="sw" id="theme" role="switch" aria-checked="false" aria-label="Koyu tema"><i></i></button>
+  <button class="sw" id="theme" role="switch" aria-checked="true" aria-label="Koyu tema"><i></i></button>
  </header>
 
  <section class="page on" id="ov" aria-label="Genel bakış">
@@ -85,6 +86,7 @@ select.st{border:0;border-radius:20px;padding:6px 12px;font:700 12.5px system-ui
    <article class="card glass"><h2>Haftalık ciro</h2><p class="sub">Son 7 gün, örnek veri. Noktanın üstüne gel.</p><div class="cw"><svg id="chart" viewBox="0 0 600 240" role="img" aria-label="Haftalık ciro grafiği"></svg><div class="tip" id="tip"></div></div></article>
    <article class="card glass"><h2>Sipariş durumu</h2><p class="sub">Bugünkü siparişler</p><div class="donut"><i id="donut"><span id="dn"></span></i><div class="lg" id="lg"></div></div></article>
   </div>
+  <article class="card glass"><h2>Canlı teslimat</h2><p class="sub">3 kurye yolda, örnek harita. Konumlar kurgusaldır.</p><svg id="lmap" data-map="dark" role="img" aria-label="Örnek teslimat haritası"></svg></article>
   <div class="cols">
    <article class="card glass"><h2>Bugün teslim edilecekler</h2><p class="sub">Durumu değiştirmek için Siparişler sayfasını kullan</p><div class="list" id="today"></div></article>
    <article class="card glass"><h2>Çok satanlar</h2><p class="sub">Bu hafta</p><div class="list" id="top"></div></article>
@@ -103,6 +105,7 @@ select.st{border:0;border-radius:20px;padding:6px 12px;font:700 12.5px system-ui
  <p class="note">Örnek site: işletme adı, fiyatlar ve veriler kurgusaldır. Gerçek sipariş veya ödeme alınmaz. Fotoğraflar temsilidir. <a href="../index.html#projeler" style="color:inherit">Tüm projeler</a></p>
 </main>
 </div>
+<script src="../map.js"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],tl=n=>n.toLocaleString('tr-TR')+' ₺'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
