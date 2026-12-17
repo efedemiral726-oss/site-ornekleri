@@ -9,3 +9,10 @@ document.addEventListener('click',e=>{
  requestAnimationFrame(()=>{dot.style.transform='translate('+(q.left+36-x)+'px,'+(q.top+q.height/2-y)+'px) scale(.35)';dot.style.opacity='.25'})
  setTimeout(()=>{dot.remove();bar.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:260})},620)
 })
+
+// Bölümler kaydırınca yumuşakça belirir. JS kapalıysa veya "hareketi azalt" açıksa her şey zaten görünür.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+ document.head.insertAdjacentHTML('beforeend','<style>.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.rv.rv-in{opacity:1;transform:none}</style>')
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target)}}),{threshold:0,rootMargin:"0px 0px -4% 0px"})
+ document.querySelectorAll('main > section, body > section').forEach((s,i)=>{if(i>0){s.classList.add('rv');io.observe(s)}})
+}

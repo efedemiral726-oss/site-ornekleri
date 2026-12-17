@@ -126,7 +126,8 @@ const SITES = [
   ["cicek-demo","Çiçekçi","Buket kataloğu ve kart notlu sipariş.","#2f6b4a","Katalog ve sipariş"],
   ["eksen-demo","Tasarım stüdyosu","Proje galerisi, süreç ve proje talebi formu.","#ff542c","Web uygulaması"],
   ["rota-demo","Müşteri takibi","Teklif aşamaları, görevler ve satış grafiği.","#135d52","Web uygulaması"],
-  ["atlas-demo","Üyelikli kütüphane","Üyelik türleri, kayıtlı kaynaklar ve ilerleme.","#573ee0","Web uygulaması"]
+  ["atlas-demo","Üyelikli kütüphane","Üyelik türleri, kayıtlı kaynaklar ve ilerleme.","#573ee0","Web uygulaması"],
+  ["panel-demo","Cam panel yönetimi","Canlı grafik, sipariş durumu, stok ve koyu tema.","#d6336c","Web uygulaması"]
 ];
 document.getElementById("grid").innerHTML = SITES.map(([dir,name,text,color,pkg]) =>
   `<a class="card" href="${dir}/index.html"><div class="ph" style="--c:${color}"><img src="img/${dir}.jpg" alt="${name} örnek sitesi" loading="lazy" width="1280" height="840"></div><h2>${name}</h2><p>${text}</p><span class="tag">${pkg}</span></a>`).join("");
