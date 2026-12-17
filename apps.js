@@ -8,6 +8,18 @@ function modal(title,body){
 $('#close').onclick=()=>dlg.close()
 for(const d of all('.sculpt,.art'))for(let i=0;i<14;i++)d.insertAdjacentHTML('beforeend','<i style="--i:'+i+'"></i>')
 function activate(b){for(let el of b.parentElement.children){el.classList.toggle('on',b===el);el.setAttribute('aria-pressed',el===b)}}
+const codeOk=s=>/^\d{4}$/.test(s)
+console.assert(codeOk('1234')&&!codeOk('12a4')&&!codeOk('123'),'kod kontrolü hatalı')
+function otp(i){
+ const box=all('.otp input')
+ box[0].focus()
+ box.forEach((b,n)=>{
+  b.oninput=()=>{b.value=b.value.replace(/\D/g,'');if(b.value&&box[n+1])box[n+1].focus()
+   const v=box.map(x=>x.value).join('')
+   if(codeOk(v)){$('.otp').classList.add('ok');$('#otpm').textContent='✓ Doğrulandı';setTimeout(()=>{$('#role').selectedIndex=1;render();read(i)},800)}}
+  b.onkeydown=e=>{if(e.key==='Backspace'&&!b.value&&box[n-1])box[n-1].focus()}
+ })
+}
 if($('#library')){
  const data=[
  ['İlk prototip','Ders',0,'Kâğıda üç ekran çiz. İlk ekrana bir ürün, ikincisine ayrıntılar, sonuncuya sepet ekle. Geçişleri oklarla bağla ve bir arkadaşından ürünü bulup sepete eklemesini iste. Nerede takıldığını not al.'],
@@ -20,7 +32,7 @@ if($('#library')){
  let type='Tümü',tab='all'
  function read(i){
   const [name,t,plus,txt]=data[i]
-  if(plus&&!$('#role').selectedIndex){modal('Plus içeriği','<p>Bu kaynak Plus üyelerine açık. Demo üyeliğini değiştirerek içeriği inceleyebilirsin.</p><button class="action" id="upgrade">Plus görünümünü dene</button>');$('#upgrade').onclick=()=>{$('#role').selectedIndex=1;render();read(i)};return}
+  if(plus&&!$('#role').selectedIndex){modal('Plus içeriği','<p>Bu kaynak Plus üyelerine açık. Demo üyeliğini değiştirerek içeriği inceleyebilirsin.</p><p>Demo doğrulaması: herhangi 4 rakam gir.</p><div class="otp"><input inputmode="numeric" maxlength="1" aria-label="Kod 1"><input inputmode="numeric" maxlength="1" aria-label="Kod 2"><input inputmode="numeric" maxlength="1" aria-label="Kod 3"><input inputmode="numeric" maxlength="1" aria-label="Kod 4"></div><p id="otpm" role="status"></p>');otp(i);return}
   modal(name,'<p>'+esc(txt)+'</p><button class="action" id="finish">Okumayı bitir</button>');$('#finish').onclick=()=>{done.add(i);dlg.close();render()}
  }
  function render(){
@@ -87,6 +99,10 @@ if($('#rows')){
  render()
 }
 if($('#works')){
+ const nv=$('header nav')
+ nv.onpointermove=e=>all('header nav a').forEach(a=>{const r=a.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));a.style.transform='scale('+(1+.45*Math.max(0,1-d/90))+')'})
+ nv.onpointerleave=()=>all('header nav a').forEach(a=>a.style.transform='')
+
  const projects=[['kafe','Kumru Kahve','Web'],['cicek','Papatya Çiçek','Kimlik'],['berber','Kuzey Berber','Web']]
  all('#types button').forEach(b=>b.onclick=()=>{
   activate(b)
