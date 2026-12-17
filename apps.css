@@ -76,3 +76,4 @@ dialog{width:min(92%,480px);border:0;color:#1b1b26}dialog::backdrop{background:#
 .eksen .steps li,.eksen .more details,.eksen .more article{background:#1f2030;color:#fbf8ee}.eksen .steps b{color:#ff8a6c}
 .link{padding:0;text-align:left;color:inherit;text-decoration:underline;text-decoration-color:#0003;text-underline-offset:4px;overflow-wrap:anywhere}
 .rota dialog textarea,.rota dialog label{width:100%}.rota dialog .action{margin-top:14px}
+#flt{margin:0 0 12px}#flt button{background:#ecf5ef}#flt .on{background:var(--accent);color:#fff}

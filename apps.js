@@ -38,7 +38,7 @@ if($('#library')){
  $('#role').onchange=$('#q').oninput=render
  all('#types button').forEach(b=>b.onclick=()=>{type=b.textContent;activate(b);render()})
  all('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;activate(b);render()})
- $('#start').onclick=()=>read(0)
+ $('#start').onclick=()=>read(Math.max(0,data.findIndex((_,i)=>!done.has(i))))
  $('#publish').onclick=()=>{
   modal('Kaynak ekle','<form><label>Başlık<input required maxlength="50" name="title"></label><label>Rehber metni<textarea required name="text"></textarea></label><label>Erişim<select name="access"><option>Tüm üyeler</option><option>Plus üyeler</option></select></label><button class="action">Ekle</button></form>')
   $('form').onsubmit=e=>{e.preventDefault();let a=e.target.elements;data.push([a.title.value,'Rehber',a.access.selectedIndex,a.text.value]);dlg.close();$('#q').value='';$('[data-tab=all]').click();$('#types button').click();$('#library article:last-child').scrollIntoView()}
@@ -49,6 +49,7 @@ if($('#rows')){
  const states=['Bekliyor','Kazanıldı','Kapatıldı'],colors=['#fac477','#18856c','#b7c8c6'],months=['Tem','Ağu','Eyl','Eki','Kas','Ara']
  const rows=[['Kumru Kahve',8500,0,5],['Kuzey Berber',6500,1,5],['Papatya Çiçek',7500,1,5],['Lale Güzellik',9000,0,5],['Demir Spor',12000,1,4],['Mira Mobilya',5500,2,4],['Eksen Studio',8200,1,3],['Kent Teknik',4800,1,2],['Yaka Tasarım',9700,1,1],['Nova Ofis',6000,1,0]]
  const money=n=>n.toLocaleString('tr-TR')+' ₺'
+ let flt=''
  function render(){
  const start=$('#period').selectedIndex*3,display=rows.filter(r=>r[3]>=start)
  const totals=months.map((m,i)=>display.reduce((s,r)=>s+(r[2]===1&&r[3]===i?r[1]:0),0))
@@ -69,7 +70,7 @@ if($('#rows')){
  $('#taskform').onsubmit=e=>{e.preventDefault();tasks.push([$('#taskin').value,0]);$('#taskin').value='';drawTasks()}
  drawTasks();console.assert($('#taskcount').textContent==='1 / 3 tamam','görev sayacı hatalı')
  function list(){
- $('#rows').innerHTML=rows.map(([name,n,status,m],i)=>m<$('#period').selectedIndex*3||!name.toLocaleLowerCase('tr').includes($('#q').value.toLocaleLowerCase('tr'))?'':'<div class="row"><b><button class="link" data-d="'+i+'">'+esc(name)+'</button></b><span>'+money(n)+'</span><select aria-label="Teklif durumu" data-i="'+i+'">'+states.map((s,j)=>'<option '+(status===j?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('')||'<p>Müşteri bulunamadı.</p>'
+ $('#rows').innerHTML=rows.map(([name,n,status,m],i)=>m<$('#period').selectedIndex*3||(flt&&states[status]!==flt)||!name.toLocaleLowerCase('tr').includes($('#q').value.toLocaleLowerCase('tr'))?'':'<div class="row"><b><button class="link" data-d="'+i+'">'+esc(name)+'</button></b><span>'+money(n)+'</span><select aria-label="Teklif durumu" data-i="'+i+'">'+states.map((s,j)=>'<option '+(status===j?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('')||'<p>Müşteri bulunamadı.</p>'
  all('[data-i]').forEach(s=>s.onchange=()=>{rows[s.dataset.i][2]=s.selectedIndex;render()})
  all('[data-d]').forEach(b=>b.onclick=()=>{
   const r=rows[b.dataset.d]
@@ -78,6 +79,7 @@ if($('#rows')){
  })
  }
  $('#q').oninput=list;$('#period').onchange=render
+ all('#flt button').forEach(b=>b.onclick=()=>{flt=b.textContent==='Tümü'?'':b.textContent;activate(b);list()})
  $('#add').onclick=()=>{
   modal('Örnek müşteri ekle','<form><label>İşletme adı<input required name="company" maxlength="44"></label><label>Teklif tutarı (TL)<input type="number" required min="1" max="999999" name="amount"></label><button class="action">Listeye ekle</button></form>')
   $('form').onsubmit=e=>{e.preventDefault();let f=e.target.elements;rows.unshift([f.company.value,+f.amount.value,0,5]);$('#q').value='';dlg.close();render();$('#customers').scrollIntoView()}
@@ -92,7 +94,7 @@ if($('#works')){
  })
  $('#types button').click()
  all('.brief').forEach(b=>b.onclick=()=>{
-  modal('Proje talebi','<form><label>Proje türü<select name="kind"><option>Web tasarımı</option><option>Görsel kimlik</option></select></label><label>Projenizi anlatın<textarea name="note" required maxlength="450"></textarea></label><button class="action">Talebi önizle</button></form>')
-  $('form').onsubmit=e=>{e.preventDefault();let f=e.target.elements;modal(f.kind.value,'<p>'+esc(f.note.value)+'</p>Bu bir demodur. Talep gönderilmedi.')}
+  modal('Proje talebi','<form><label>Proje türü<select name="kind"><option>Web tasarımı</option><option>Görsel kimlik</option></select></label><label>Bütçe aralığı<select name="budget"><option>Henüz belirsiz</option><option>Küçük, tek sayfa</option><option>Orta, çok sayfa</option></select></label><label>Projenizi anlatın<textarea name="note" required maxlength="450"></textarea></label><button class="action">Talebi önizle</button></form>')
+  $('form').onsubmit=e=>{e.preventDefault();let f=e.target.elements;modal(f.kind.value,'<p>'+esc(f.note.value)+'</p><p>Bütçe: '+esc(f.budget.value)+'</p>Bu bir demodur. Talep gönderilmedi.')}
  })
 }
