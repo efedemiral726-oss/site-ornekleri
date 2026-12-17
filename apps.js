@@ -16,20 +16,21 @@ if($('#library')){
  ['Mobil navigasyon','Rehber',0,'En sık kullanılan işlemleri listele. Her biri için kullanıcıya anlamlı bir isim ver. Menüyü tek elle dene ve geri dönüşün kolay olduğunu kontrol et.'],
  ['Tipografi atölyesi','Ders',1,'Aynı metni iki farklı satır uzunluğuyla dene. Başlık, alt başlık ve paragraf için tutarlı boyutlar belirle. Türkçe harflerin görüntülenmesini kontrol et.'],
  ['Yayın kontrolü','Rehber',0,'Mobil taşmaları, klavye sırasını, görsel alternatiflerini ve form uyarılarını dene. Boş sayfa ve bağlantı hatalarını kontrol et.']]
- const saved=new Set(),colors=['#5743c8','#136d68','#c14d32','#4b5796','#862e72','#2c6987']
+ const saved=new Set(),done=new Set(),colors=['#5743c8','#136d68','#c14d32','#4b5796','#862e72','#2c6987']
  let type='Tümü',tab='all'
  function read(i){
   const [name,t,plus,txt]=data[i]
   if(plus&&!$('#role').selectedIndex){modal('Plus içeriği','<p>Bu kaynak Plus üyelerine açık. Demo üyeliğini değiştirerek içeriği inceleyebilirsin.</p><button class="action" id="upgrade">Plus görünümünü dene</button>');$('#upgrade').onclick=()=>{$('#role').selectedIndex=1;render();read(i)};return}
-  modal(name,'<p>'+esc(txt)+'</p><button class="action" id="finish">Okumayı bitir</button>');$('#finish').onclick=()=>dlg.close()
+  modal(name,'<p>'+esc(txt)+'</p><button class="action" id="finish">Okumayı bitir</button>');$('#finish').onclick=()=>{done.add(i);dlg.close();render()}
  }
  function render(){
   $('#publish').hidden=$('#role').selectedIndex!==2
   $('#heading').textContent=tab==='all'?'Kaynaklar':'Kaydettiklerim'
   $('#library').innerHTML=data.map(([n,t,p],i)=>{
    if((tab==='saved'&&!saved.has(i))||(type!=='Tümü'&&t!==type)||!n.toLocaleLowerCase('tr').includes($('#q').value.toLocaleLowerCase('tr')))return ''
-   return '<article><div class="poster" style="--bg:'+colors[i%6]+'">'+t+(p?' · Plus':'')+'<button data-save="'+i+'" aria-label="'+(saved.has(i)?'Kaydı kaldır':'Kaydet')+'" aria-pressed="'+saved.has(i)+'">'+(saved.has(i)?'★':'☆')+'</button></div><h3>'+esc(n)+'</h3><button data-open="'+i+'">'+(p&&!$('#role').selectedIndex?'Erişimi incele':'Kaynağı aç')+' →</button></article>'
+   return '<article><div class="poster" style="--bg:'+colors[i%6]+'">'+t+(p?' · Plus':'')+'<button data-save="'+i+'" aria-label="'+(saved.has(i)?'Kaydı kaldır':'Kaydet')+'" aria-pressed="'+saved.has(i)+'">'+(saved.has(i)?'★':'☆')+'</button></div><h3>'+esc(n)+(done.has(i)?' ✓':'')+'</h3><button data-open="'+i+'">'+(p&&!$('#role').selectedIndex?'Erişimi incele':'Kaynağı aç')+' →</button></article>'
   }).join('')||'<p>Kaynak bulunamadı. Filtreleri değiştir veya yıldızla bir kaynak kaydet.</p>'
+  $('#progress').innerHTML='<span>'+done.size+' / '+data.length+' kaynak tamamlandı</span><i><b style="width:'+done.size/data.length*100+'%"></b></i>';console.assert(done.size<=data.length,'ilerleme hatalı')
   all('[data-open]').forEach(b=>b.onclick=()=>read(+b.dataset.open))
   all('[data-save]').forEach(b=>b.onclick=()=>{let i=+b.dataset.save;saved.has(i)?saved.delete(i):saved.add(i);render()})
  }
@@ -55,8 +56,17 @@ if($('#rows')){
  $('#bars').innerHTML=months.map((m,i)=>i<start?'':'<div title="'+money(totals[i])+'">'+(totals[i]/1000).toLocaleString('tr-TR')+' bin<i style="height:'+totals[i]/Math.max(1,...totals)*68+'%"></i>'+m+'</div>').join('')
  let x=counts[0]/display.length*100,y=x+counts[1]/display.length*100
  $('#donut').innerHTML='<i style="background:conic-gradient('+colors[0]+' '+x+'%,'+colors[1]+' 0 '+y+'%,'+colors[2]+' 0)"><span>'+display.length+'</span></i><div>'+states.map((t,i)=>'<p><u style="background:'+colors[i]+'"></u>'+t+' · '+counts[i]+'</p>').join('')+'</div>'
+ $('#activity').innerHTML=display.slice(0,5).map(r=>'<p><b>'+esc(r[0])+'</b> · '+money(r[1])+' · '+states[r[2]]+'</p>').join('')
  list()
  }
+ const tasks=[['Kumru Kahve teklifini takip et',0],['Demir Spor ile görüşme notlarını gir',1],['Yeni müşteri listesini gözden geçir',0]]
+ function drawTasks(){
+  $('#tasks').innerHTML=tasks.map((t,i)=>'<label class="task"><input type="checkbox" data-t="'+i+'"'+(t[1]?' checked':'')+'>'+esc(t[0])+'</label>').join('')
+  $('#taskcount').textContent=tasks.filter(t=>t[1]).length+' / '+tasks.length+' tamam'
+  all('[data-t]').forEach(c=>c.onchange=()=>{tasks[c.dataset.t][1]=+c.checked;drawTasks()})
+ }
+ $('#taskform').onsubmit=e=>{e.preventDefault();tasks.push([$('#taskin').value,0]);$('#taskin').value='';drawTasks()}
+ drawTasks();console.assert($('#taskcount').textContent==='1 / 3 tamam','görev sayacı hatalı')
  function list(){
  $('#rows').innerHTML=rows.map(([name,n,status,m],i)=>m<$('#period').selectedIndex*3||!name.toLocaleLowerCase('tr').includes($('#q').value.toLocaleLowerCase('tr'))?'':'<div class="row"><b>'+esc(name)+'</b><span>'+money(n)+'</span><select aria-label="Teklif durumu" data-i="'+i+'">'+states.map((s,j)=>'<option '+(status===j?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('')||'<p>Müşteri bulunamadı.</p>'
  all('[data-i]').forEach(s=>s.onchange=()=>{rows[s.dataset.i][2]=s.selectedIndex;render()})
