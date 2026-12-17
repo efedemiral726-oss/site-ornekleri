@@ -137,3 +137,13 @@ dialog[open]{animation:enter .3s both}
 .atlas dialog:has(.otp) p{margin:0 auto 10px;color:#ffffffb3}.atlas .otp{justify-content:center;margin:22px 0}
 .atlas .otp input{background:#1d1d1d;color:#fff;border:1px solid #3a3a3a;border-radius:16px;width:56px;height:64px}.atlas .otp input:focus{border-color:#fff;outline:0}
 .atlas .otp.ok input{background:#12301f;border-color:#3ddc84;color:#3ddc84}.atlas dialog #otpm{color:#3ddc84}
+/* canlı harita */
+#map{width:100%;height:auto;display:block;border-radius:6px;margin-top:14px}.mapnote{margin:10px 0 0;font-size:14px;color:#555;max-width:none}
+/* Atlas gece/gündüz anahtarı */
+#mode{width:64px;height:34px;border-radius:40px;background:#e8e4f7;border:2px solid #171717;padding:2px;display:flex;align-items:center;transition:background .3s}#mode i{width:26px;height:26px;border-radius:50%;background:#ffd23f;display:grid;place-items:center;font-style:normal;transition:transform .35s cubic-bezier(.5,1.6,.5,1)}
+#mode[aria-checked=true]{background:#2a2550}#mode[aria-checked=true] i{transform:translateX(28px);background:#f2efff}
+.atlas.dark{background:#12101e;color:#f2efff;--ink:#f2efff}.atlas.dark header,.atlas.dark footer{background:#12101ee6;border-color:#ffffff40}.atlas.dark strong{color:#fff}
+.atlas.dark article,.atlas.dark .steps li,.atlas.dark .more details{background:#1c1830;border-color:#ffffff40;color:#f2efff}.atlas.dark .banner{background:#1c1830;border-color:#ffffff40}
+.atlas.dark nav button,.atlas.dark input,.atlas.dark select{background:#1c1830;border-color:#ffffff59;color:#f2efff}.atlas.dark nav .on{background:#f2efff;color:#12101e}.atlas.dark .progress i{background:#2a2550}.atlas.dark .progress b{background:#ffd23f}
+.atlas.dark #library article>button{color:#ffd23f}.atlas.dark #library article:hover{box-shadow:6px 6px 0 #ffd23f}.atlas.dark a{color:#f2efff}
+#mode i{color:#171717}

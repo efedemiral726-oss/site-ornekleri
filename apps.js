@@ -20,6 +20,7 @@ function otp(i){
   b.onkeydown=e=>{if(e.key==='Backspace'&&!b.value&&box[n-1])box[n-1].focus()}
  })
 }
+if($('#mode'))$('#mode').onclick=e=>{const d=document.body.classList.toggle('dark');e.currentTarget.setAttribute('aria-checked',d);e.currentTarget.firstChild.textContent=d?'☾':'☀'}
 if($('#library')){
  const data=[
  ['İlk prototip','Ders',0,'Kâğıda üç ekran çiz. İlk ekrana bir ürün, ikincisine ayrıntılar, sonuncuya sepet ekle. Geçişleri oklarla bağla ve bir arkadaşından ürünü bulup sepete eklemesini iste. Nerede takıldığını not al.'],
