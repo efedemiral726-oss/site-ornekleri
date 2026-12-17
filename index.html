@@ -1,35 +1,158 @@
 <!doctype html>
-<html lang="tr"><head>
-<meta charset="utf-8"><meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Efe · Küçük işletmeler için web tasarımı</title>
-<meta name="description" content="İşletmeniz için mobil uyumlu web siteleri. Randevu, menü ve ürün kataloğu örneklerini deneyin, Efe’den teklif isteyin.">
-<meta property="og:title" content="Efe · İşletmenize özel web tasarımı">
-<meta property="og:description" content="Dokuz web sitesi ve uygulama demosunu deneyin.">
-<meta property="og:image" content="https://efedemiral726-oss.github.io/site-ornekleri/img/portfoy.jpg">
-<link rel="stylesheet" href="main.css"><link rel="stylesheet" href="studio.css">
-</head><body class="home">
-<header><nav><a class="logo" href="#">efe<span>.</span></a><div><a href="#projeler">Projeler</a><a href="#hizmet">Hizmetler</a><a href="#ben">Hakkımda</a></div><a class="btn" href="#teklif">Teklif al →</a></nav></header>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İşletme sitesi örnekleri · Efe</title>
+<meta name="description" content="Berber, kafe, güzellik salonu, spor salonu, restoran ve çiçekçi için örnek siteler. Beğendiğini aç, telefonunda dene, benzerini iste.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="İşletmene yakışan site · Efe">
+<meta property="og:description" content="Küçük işletmeler ve web uygulamaları için 9 örnek. Birini aç, telefonunda dene, benzerini iste.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&h=630&q=75">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Crect%20width%3D'100'%20height%3D'100'%20rx%3D'18'%20fill%3D'%23111'%2F%3E%3Ctext%20x%3D'50'%20y%3D'70'%20font-size%3D'60'%20font-family%3D'Arial'%20font-weight%3D'700'%20fill%3D'%23fff'%20text-anchor%3D'middle'%3EE%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400;100..125,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.55 Archivo,system-ui,sans-serif;background:#fff;color:#111}
+.wrap{max-width:1150px;margin:auto;padding:60px 20px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;max-width:1150px;margin:auto;padding:18px 20px 0}
+.who{font-weight:800;font-stretch:125%;text-decoration:none;color:inherit}
+.who span{font-weight:400;font-stretch:100%;color:#555}
+.btn{display:inline-block;background:#111;color:#fff;border:2px solid #111;padding:12px 22px;font-weight:800;text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff;color:#111}
+.btn.ghost{background:#fff;color:#111}
+.btn.ghost:hover{background:#111;color:#fff}
+.btn:focus-visible,.card:focus-visible,a:focus-visible{outline:3px solid #111;outline-offset:4px}
+h1{font-size:clamp(2.3rem,7vw,5.5rem);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.02em}
+.lead{max-width:46ch;margin:18px 0 44px;font-size:1.2rem;color:#555}
+.grid{display:grid;gap:36px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.card{display:block;color:inherit;text-decoration:none}
+.ph{aspect-ratio:4/3;overflow:hidden;margin-bottom:14px;background:#eee;border-bottom:8px solid var(--c)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.05)}
+.item{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.item .card{width:100%}
+.phone{background:none;border:2px solid #111;padding:8px 16px;font:800 .9rem Archivo,sans-serif;cursor:pointer}.phone:hover{background:#111;color:#fff}
+#pd{border:0;padding:0;background:#111;width:min(94vw,420px);max-height:94dvh;margin:auto;overflow:hidden}#pd::backdrop{background:#000a}
+.ph-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;color:#fff}.ph-bar button{background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
+#pf{display:block;width:100%;height:min(780px,80dvh);border:0;background:#fff}
+h2{font-size:1.5rem;font-weight:800}
+.card p{color:#555}
+.tag{display:inline-block;margin-top:8px;font-size:.85rem;font-weight:800;border:1px solid #ccc;padding:2px 10px;color:#333}
+.sec{border-top:1px solid #e5e5e5}
+.sec>h2{font-size:clamp(1.8rem,4vw,2.8rem);font-stretch:125%;line-height:1.1}
+.sec>.lead{margin-bottom:32px}
+.pk{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));padding:0;list-style:none}
+.pk>li{border:2px solid #111;padding:24px}
+.pk h3{font-size:1.25rem;font-weight:800}
+.pk .ex{margin-top:6px;font-size:.9rem;color:#666}
+.pk ul{margin-top:12px;padding-left:1.2em}
+.note{margin-top:20px;color:#555}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px}
+.links a{color:#111;font-weight:700}
+.links span{color:#444}
+#secilen{margin-bottom:18px;padding:12px 16px;background:#f3f3f3;border-left:4px solid #111}
+footer{max-width:1150px;margin:auto;padding:0 20px 60px;font-size:.9rem;color:#666}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="who" href="#">Efe <span>· küçük işletmelere web sitesi</span></a>
+  <a class="btn" href="#teklif">Teklif al</a>
+</div>
 <main>
-<section class="hero">
-<div><h1>İşletmenize<br>yakışan <i>bir site.</i></h1>
-<p>Ben Efe. İşletmeler için mobil uyumlu siteler tasarlıyor, üyelik ve müşteri takibi için etkileşimli arayüzler geliştiriyorum.</p>
-<a class="btn blue" href="#projeler">Örnekleri incele ↓</a> <a class="more" href="#teklif">Teklif al →</a></div>
-<div class="feature"><a id="featured"><img id="cover" alt="" width="1100" height="840"><img id="phone" alt="" width="390" height="844"></a><div class="caption"><a id="title"></a><button id="prev" aria-label="Önceki proje">←</button><button id="next" aria-label="Sonraki proje">→</button></div></div>
+<div class="wrap" id="projeler">
+  <h1>İşletmene yakışan site.</h1>
+  <p class="lead">Her işe ayrı bir tasarım. Birini aç, gez, telefonunda dene. Beğendiğinin benzerini senin işletmen için yapayım.</p>
+  <div class="grid" id="grid"></div>
+  <dialog id="pd" aria-label="Telefon önizlemesi"><div class="ph-bar"><b id="pn"></b><button id="pc" aria-label="Kapat">×</button></div><iframe id="pf" title="Telefon önizlemesi" src="about:blank"></iframe></dialog>
+</div>
+
+<section class="wrap sec" id="paketler" aria-labelledby="h-paket">
+  <h2 id="h-paket">Ne yapıyorum?</h2>
+  <p class="lead">Dört çeşit site yapıyorum. Hepsi telefonda rahat açılır, müşteri tek dokunuşla arar ya da WhatsApp'tan yazar.</p>
+  <ul class="pk">
+    <li>
+      <h3>Tanıtım sayfası</h3>
+      <p class="ex">En sade hali</p>
+      <ul><li>Tek sayfa: işletme, hizmetler, fotoğraflar</li><li>Çalışma saatleri ve harita</li><li>Ara ve WhatsApp butonları</li></ul>
+    </li>
+    <li>
+      <h3>Randevu ve menü</h3>
+      <p class="ex">Örnekler: Berber, Güzellik salonu, Spor salonu, Restoran</p>
+      <ul><li>Tanıtım sayfasındaki her şey</li><li>Fiyatlı hizmet listesi ya da menü</li><li>Randevu veya rezervasyon formu, WhatsApp'a düşer</li></ul>
+    </li>
+    <li>
+      <h3>Katalog ve sipariş</h3>
+      <p class="ex">Örnekler: Kafe, Çiçekçi</p>
+      <ul><li>Randevu ve menüdeki her şey</li><li>Ürün kataloğu ve sepet</li><li>Sipariş WhatsApp'tan işletmeye gelir</li></ul>
+    </li>
+    <li>
+      <h3>Web uygulaması</h3>
+      <p class="ex">Örnekler: Tasarım stüdyosu, Müşteri takibi, Üyelikli kütüphane</p>
+      <ul><li>Üyelik, liste, filtre ve form ekranları</li><li>Örnek verilerle çalışan prototip</li><li>Önce prototipi deneyin, sonra gerçeğine geçilir</li></ul>
+    </li>
+  </ul>
+  <p class="note">Fiyat işletmeye ve istediklerine göre değişir. Ne istediğini yaz, sana teklif göndereyim.</p>
 </section>
-<section id="projeler"><h2>Projeleri keşfedin</h2><div id="filter"></div><div id="cards"></div><p class="small">İşletme adları, fiyatlar ve adresler kurgusaldır. Demolar gerçek sipariş veya randevu oluşturmaz.</p></section>
-<section id="hizmet"><h2>Hizmetler</h2><div class="cols">
-<article><h3>Tanıtım sayfası</h3><p>İşletmenizi, çalışma saatlerinizi, fotoğraflarınızı ve yol tarifini tek sayfada sunun.</p></article>
-<article><h3>Randevu ve menü</h3><p>Müşteriler hizmetleri ve fiyatları görüp istedikleri saati WhatsApp üzerinden iletsin. Son onayı siz verin.</p></article>
-<article><h3>Katalog ve sipariş</h3><p>Müşteriler ürünleri sepete ekleyip sipariş listesini WhatsApp üzerinden size göndersin.</p></article><article><h3>Web uygulaması tasarımı</h3><p>Üyelik, kaynak paylaşımı ve müşteri takibi için örnek verilerle çalışan prototipleri deneyin.</p></article></div></section>
-<section id="ben" class="split"><div><h2>Hakkımda</h2><p>Bilişim teknolojileri öğrencisiyim. Web siteleri ve ÖğrenciX gibi mobil uygulamalar geliştiriyorum.</p></div>
-<div><details open><summary>Süreç nasıl ilerliyor?</summary><p>Önce istediğiniz özellikleri belirleyip fiyatı ve teslim tarihini netleştiriyoruz. Taslağı telefonda inceleyip geri bildirim veriyorsunuz. Onayınızla yayına alıyorum.</p></details>
-<details><summary>Fiyata neler dahil?</summary><p>Sayfa sayısını, tasarımı ve kaç tur değişiklik yapılacağını teklifte belirtiyorum. Alan adı, ücretli servisler ve düzenli bakım ayrıca değerlendirilir.</p></details>
-<details><summary>Alan adı kime ait olacak?</summary><p>Alan adını kendi adınıza alırsınız. Yayın ayarlarını birlikte tamamlarız.</p></details></div></section>
-<section id="teklif" class="split"><div><h2>Teklif alın</h2><p>Form e-posta uygulamanızda bir taslak açar. Mesajı oradan siz gönderirsiniz.</p><a class="mail" href="mailto:efedemiral726@gmail.com">efedemiral726@gmail.com</a></div>
-<form id="quote"><label>İşletme adı<input name="business" required maxlength="90" placeholder="İşletmenizin adı"></label>
-<label>Beğendiğiniz örnek<select id="choice"><option value="">Henüz karar vermedim</option></select></label>
-<label>İhtiyaçlarınız<textarea name="note" required maxlength="550" rows="4" placeholder="Örneğin fiyat listesi, fotoğraf galerisi ve randevu talebi"></textarea></label>
-<button class="btn blue">E-posta taslağı aç →</button><button type="button" id="copy">Metni kopyala</button><p id="status" role="status"></p><textarea id="fallback" aria-label="Teklif metni" hidden readonly></textarea></form></section>
-</main><footer>© Efe <a href="#">Başa dön ↑</a></footer>
-<script src="app.js"></script><script src="studio.js"></script></body></html>
+
+<section class="wrap sec" id="teklif" aria-labelledby="h-teklif">
+  <h2 id="h-teklif">Teklif al</h2>
+  <p class="lead">İşletmenin adını ve hangi örneği beğendiğini yaz. Ücretsiz, bağlayıcı değil.</p>
+  <p id="secilen" hidden></p>
+  <div class="cta" id="cta"></div>
+  <div class="links" id="links"></div>
+</section>
+</main>
+<footer>Buradaki işletmeler örnektir; isim, fiyat ve adresler gerçek değildir. Fotoğraflar temsilidir.</footer>
+<script>
+// İletişim bilgilerin. Boş bıraktığın buton sayfada görünmez.
+const ILETISIM = {
+  whatsapp: "", // ülke koduyla, boşluksuz, örnek: 905xxxxxxxxx
+  eposta: "efedemiral726@gmail.com",
+  bionluk: "",  // Bionluk profil adresinin tamamı, https:// ile
+  linkedin: ""  // LinkedIn profil adresinin tamamı, https:// ile
+};
+// [klasör, ad, açıklama, renk, paket]
+const SITES = [
+  ["berber-demo","Berber","Hizmet seç, saat ayır, WhatsApp'tan gönder.","#111111","Randevu ve menü"],
+  ["kafe-demo","Kafe","Menüden sepete ekle, gel-al sipariş ver.","#6b4226","Katalog ve sipariş"],
+  ["guzellik-demo","Güzellik salonu","Hizmet listesi ve kolay randevu.","#e0699a","Randevu ve menü"],
+  ["spor-demo","Spor salonu","Ders programı ve üyelik paketleri.","#ffc800","Randevu ve menü"],
+  ["ocakbasi-demo","Restoran","Menü ve masa rezervasyonu.","#8c2a1c","Randevu ve menü"],
+  ["cicek-demo","Çiçekçi","Buket kataloğu ve kart notlu sipariş.","#2f6b4a","Katalog ve sipariş"],
+  ["eksen-demo","Tasarım stüdyosu","Proje galerisi, süreç ve proje talebi formu.","#ff542c","Web uygulaması"],
+  ["rota-demo","Müşteri takibi","Teklif aşamaları, görevler ve satış grafiği.","#135d52","Web uygulaması"],
+  ["atlas-demo","Üyelikli kütüphane","Üyelik türleri, kayıtlı kaynaklar ve ilerleme.","#573ee0","Web uygulaması"]
+];
+document.getElementById("grid").innerHTML = SITES.map(([dir,name,text,color,pkg]) =>
+  `<a class="card" href="${dir}/index.html"><div class="ph" style="--c:${color}"><img src="img/${dir}.jpg" alt="${name} örnek sitesi" loading="lazy" width="1280" height="840"></div><h2>${name}</h2><p>${text}</p><span class="tag">${pkg}</span></a>`).join("");
+document.getElementById("grid").querySelectorAll(".card").forEach((c,i)=>{const b=document.createElement("button");b.className="phone";b.textContent="Telefonda gör";b.onclick=()=>{const f=document.getElementById("pf");f.src=SITES[i][0]+"/index.html";document.getElementById("pn").textContent=SITES[i][1];document.getElementById("pd").showModal()};const w=document.createElement("div");w.className="item";c.replaceWith(w);w.append(c,b)});
+document.getElementById("pc").onclick=()=>document.getElementById("pd").close();
+document.getElementById("pd").onclose=()=>document.getElementById("pf").src="about:blank";
+
+// Bir örnekten "Benzerini iste" ile gelindiyse o örneği mesaja ekle
+const secili = SITES.find(s => s[0] === new URLSearchParams(location.search).get("ornek"));
+const mesaj = "Merhaba Efe, işletmem için bir web sitesi istiyorum." + (secili ? ` ${secili[1]} örneğine benzer olsun.` : "");
+if (secili) {
+  const el = document.getElementById("secilen");
+  el.textContent = `${secili[1]} örneğine benzer bir site için yazıyorsun. Mesaj buna göre hazır.`;
+  el.hidden = false;
+}
+const cta = [], links = [];
+if (ILETISIM.whatsapp) cta.push(`<a class="btn" href="https://wa.me/${ILETISIM.whatsapp}?text=${encodeURIComponent(mesaj)}" target="_blank" rel="noopener">WhatsApp'tan yaz</a>`);
+if (ILETISIM.eposta) {
+  const konu = "Web sitesi teklifi" + (secili ? ` (${secili[1]} örneği)` : "");
+  cta.push(`<a class="btn${ILETISIM.whatsapp ? " ghost" : ""}" href="mailto:${ILETISIM.eposta}?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(mesaj)}">E-posta gönder</a>`);
+  links.push(`<span>E-posta: ${ILETISIM.eposta}</span>`);
+}
+if (ILETISIM.bionluk) links.push(`<a href="${ILETISIM.bionluk}" target="_blank" rel="noopener">Bionluk profilim</a>`);
+if (ILETISIM.linkedin) links.push(`<a href="${ILETISIM.linkedin}" target="_blank" rel="noopener">LinkedIn profilim</a>`);
+document.getElementById("cta").innerHTML = cta.join("") || "<p>İletişim bilgileri yakında burada olacak.</p>";
+document.getElementById("links").innerHTML = links.join("");
+</script>
+</body>
+</html>
